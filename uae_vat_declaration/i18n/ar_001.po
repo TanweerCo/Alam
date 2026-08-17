@@ -1,0 +1,2134 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* uae_vat_declaration
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-10 10:49+0000\n"
+"PO-Revision-Date: 2026-07-10 10:49+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: uae_vat_declaration
+#: model:mail.template,body_html:uae_vat_declaration.commercial_license_expiry_email_template
+msgid ""
+"\n"
+"                \n"
+"                <p>مرحبًا ${object.name},</p>\n"
+"                <p>تنبيه: رخصتك التجارية (${object.commercial_license}) ستنتهي في ${object.commercial_license_expiry_date}.</p>\n"
+"                <p>يرجى تجديدها في أقرب وقت ممكن.</p>\n"
+"                <p>تحياتنا،</p>\n"
+"                <p>فريق الإدارة</p>\n"
+"                \n"
+"            "
+msgstr "\n                \n                <p>مرحبًا ${object.name},</p>\n                <p>تنبيه: رخصتك التجارية (${object.commercial_license}) ستنتهي في ${object.commercial_license_expiry_date}.</p>\n                <p>يرجى تجديدها في أقرب وقت ممكن.</p>\n                <p>تحياتنا،</p>\n                <p>فريق الإدارة</p>\n                \n            "
+
+#. module: uae_vat_declaration
+#: model:ir.actions.report,print_report_name:uae_vat_declaration.report_vat_declaration_pdf
+msgid "'VAT Declaration'"
+msgstr "'إقرار ضريبة القيمة المضافة'"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "11 Total<br/>المجموع"
+msgstr "11 الإجمالي<br/>المجموع"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid ""
+"12 Total value of due Tax the period <br/> إجمالي قيمة الضريبة المستحقة عن "
+"الفترة (درهم)"
+msgstr "12 إجمالي قيمة الضريبة المستحقة عن الفترة <br/> إجمالي قيمة الضريبة المستحقة عن الفترة (درهم)"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid ""
+"13 Total value of recoverable Tax the period <br/> إجمالي قيمة الضريبة "
+"القابلة للاسترداد للفترة (درهم)"
+msgstr "13 إجمالي قيمة الضريبة القابلة للاسترداد عن الفترة <br/> إجمالي قيمة الضريبة القابلة للاسترداد للفترة (درهم)"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid ""
+"14 Payable tax for the period <br/> الضريبة المستحقة الدفع عن الفترة (درهم)"
+msgstr "14 الضريبة المستحقة الدفع عن الفترة <br/> الضريبة المستحقة الدفع عن الفترة (درهم)"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "8 Total<br/>المجموع"
+msgstr "8 الإجمالي<br/>المجموع"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_comprehensive_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporate_tax_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporit_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_financial_position_template
+msgid ""
+"<span style=\" color: #000000; font-size: 9pt; text-align: left;\">Corporate"
+" Tax NO :</span>"
+msgstr "<span style=\" color: #000000; font-size: 9pt; text-align: left;\">رقم ضريبة الشركات:</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_comprehensive_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporate_tax_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporit_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_financial_position_template
+msgid ""
+"<span style=\" color: #000000; font-size: 9pt; text-align: left;\">Legal "
+"Name in Arabic :</span>"
+msgstr "<span style=\" color: #000000; font-size: 9pt; text-align: left;\">الاسم القانوني باللغة العربية:</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_comprehensive_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporate_tax_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporit_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_financial_position_template
+msgid ""
+"<span style=\" color: #000000; font-size: 9pt; text-align: left;\">Legal "
+"Name in English :</span>"
+msgstr "<span style=\" color: #000000; font-size: 9pt; text-align: left;\">الاسم القانوني باللغة الإنجليزية:</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_comprehensive_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporate_tax_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporit_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_financial_position_template
+msgid ""
+"<span style=\" color: #000000; font-size: 9pt; text-align: left;\">Ref "
+":</span>"
+msgstr "<span style=\" color: #000000; font-size: 9pt; text-align: left;\">المرجع:</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_comprehensive_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporate_tax_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporit_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_financial_position_template
+msgid ""
+"<span style=\" color: #000000; font-size: 9pt;\">الاسم  القانوني باللغة "
+"العربية</span>"
+msgstr "<span style=\" color: #000000; font-size: 9pt;\">الاسم القانوني باللغة العربية</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_comprehensive_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporate_tax_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporit_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_financial_position_template
+msgid ""
+"<span style=\" color: #000000; font-size: 9pt;\">الاسم القانوني باللغة "
+"الانجليزية</span>"
+msgstr "<span style=\" color: #000000; font-size: 9pt;\">الاسم القانوني باللغة الإنجليزية</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_comprehensive_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporate_tax_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporit_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_financial_position_template
+msgid "<span style=\" color: #000000; font-size: 9pt;\">رقم المرجع</span>"
+msgstr "<span style=\" color: #000000; font-size: 9pt;\">رقم المرجع</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_comprehensive_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporate_tax_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporit_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_financial_position_template
+msgid "<span style=\" color: #000000; font-size: 9pt;\">رقم ضريبة الشركات</span>"
+msgstr "<span style=\" color: #000000; font-size: 9pt;\">رقم ضريبة الشركات</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "<span style=\"font-size: 9pt;\"> رقم التسجيل الضريبي</span>"
+msgstr "<span style=\"font-size: 9pt;\">رقم التسجيل الضريبي</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "<span style=\"font-size: 9pt;\">Date :</span>"
+msgstr "<span style=\"font-size: 9pt;\">التاريخ:</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "<span style=\"font-size: 9pt;\">Effective Reggester Date :</span>"
+msgstr "<span style=\"font-size: 9pt;\">تاريخ التسجيل الفعلي:</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "<span style=\"font-size: 9pt;\">Legal Name in Arabic :</span>"
+msgstr "<span style=\"font-size: 9pt;\">الاسم القانوني باللغة العربية:</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "<span style=\"font-size: 9pt;\">Legal Name in English :</span>"
+msgstr "<span style=\"font-size: 9pt;\">الاسم القانوني باللغة الإنجليزية:</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "<span style=\"font-size: 9pt;\">Ref :</span>"
+msgstr "<span style=\"font-size: 9pt;\">المرجع:</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "<span style=\"font-size: 9pt;\">Tax Registration Number(TRN) :</span>"
+msgstr "<span style=\"font-size: 9pt;\">رقم التسجيل الضريبي (TRN):</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "<span style=\"font-size: 9pt;\">الاسم  القانوني باللغة العربية</span>"
+msgstr "<span style=\"font-size: 9pt;\">الاسم القانوني باللغة العربية</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "<span style=\"font-size: 9pt;\">الاسم القانوني باللغة الانجليزية</span>"
+msgstr "<span style=\"font-size: 9pt;\">الاسم القانوني باللغة الإنجليزية</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "<span style=\"font-size: 9pt;\">التاريخ</span>"
+msgstr "<span style=\"font-size: 9pt;\">التاريخ</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "<span style=\"font-size: 9pt;\">تاريخ التسجيل الفعلي</span>"
+msgstr "<span style=\"font-size: 9pt;\">تاريخ التسجيل الفعلي</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "<span style=\"font-size: 9pt;\">رقم المرجع</span>"
+msgstr "<span style=\"font-size: 9pt;\">رقم المرجع</span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid ""
+"<span>\n"
+"                                        Authorised Signatory\n"
+"                                    </span>\n"
+"                                    <br/>\n"
+"                                    <span>\n"
+"                                        المفوضين بالتوقيع\n"
+"                                    </span>"
+msgstr "<span>\n                                        المفوض بالتوقيع\n                                    </span>\n                                    <br/>\n                                    <span>\n                                        المفوضون بالتوقيع\n                                    </span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid ""
+"<span>\n"
+"                                        Profit Margin Scheme\n"
+"                                    </span>\n"
+"                                    <br/>\n"
+"                                    <span>\n"
+"                                        هامش الربح\n"
+"                                    </span>"
+msgstr "<span>\n                                        نظام هامش الربح\n                                    </span>\n                                    <br/>\n                                    <span>\n                                        هامش الربح\n                                    </span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid ""
+"<span>\n"
+"                                    Do you wish to request a refund for the above amount of excess recoverable tax ?\n"
+"                                </span>\n"
+"                                <br/>\n"
+"                                <span>\n"
+"                                    هل ترغب في إسترداد المبلغ المذكور أعلاه من الضريبة الزائدة القابلة للاسترداد\n"
+"                                </span>"
+msgstr "<span>\n                                    هل ترغب في طلب استرداد مبلغ الضريبة الزائدة القابلة للاسترداد المذكور أعلاه؟\n                                </span>\n                                <br/>\n                                <span>\n                                    هل ترغب في استرداد المبلغ المذكور أعلاه من الضريبة الزائدة القابلة للاسترداد\n                                </span>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporate_tax_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporit_template
+msgid "<strong>Cost of Revenue (AED):</strong>"
+msgstr "<strong>تكلفة الإيرادات (درهم):</strong>"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporate_tax_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporit_template
+msgid "<strong>Net Operating Income (AED):</strong>"
+msgstr "<strong>صافي الدخل التشغيلي (درهم):</strong>"
+
+#. module: uae_vat_declaration
+#: model:ir.model,name:uae_vat_declaration.model_account_account
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_comprehensive_tax_line__account_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__account_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__account_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_financial_position_tax_line__account_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__account_id
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_vat_declaration_pdf_template
+msgid "Account"
+msgstr "الحساب "
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_corporate_tax_form
+msgid "Account Details"
+msgstr "تفاصيل الحساب"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__move_id
+msgid "Account Move"
+msgstr "قيد محاسبي"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__message_needaction
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__message_needaction
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__message_needaction
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__message_needaction
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__activity_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__activity_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__activity_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__activity_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__activity_exception_decoration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__activity_exception_decoration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__activity_exception_decoration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__activity_exception_decoration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__activity_state
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__activity_state
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__activity_state
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__activity_state
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__activity_type_icon
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__activity_type_icon
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__activity_type_icon
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__activity_type_icon
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_corporate_tax_form
+msgid "Add a Line"
+msgstr "إضافة سطر"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_corporate_tax_form
+msgid "Add a Section"
+msgstr "إضافة قسم"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "Adjstment(AED)<br/>تسوية(درهم )"
+msgstr "التسوية (درهم)<br/>تسوية (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration_line__adjustment
+msgid "Adjustment"
+msgstr "التسوية"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__vat_declaration__line_type1__none
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__vat_declaration__line_type2__none
+msgid "All"
+msgstr "الكل"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__amount
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration_line__amount
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_vat_declaration_pdf_template
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_comprehensive_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporate_tax_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporit_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_financial_position_template
+msgid "Amount (AED)"
+msgstr "المبلغ (درهم)"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "Amount (AED) المبلغ درهم"
+msgstr "المبلغ (درهم) المبلغ درهم"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "Amount(AED)<br/>المبلغ درهم"
+msgstr "المبلغ (درهم)<br/>المبلغ درهم"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__assets
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__assets
+msgid "Assets"
+msgstr "الأصول"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__message_attachment_count
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__message_attachment_count
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__message_attachment_count
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__message_attachment_count
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: uae_vat_declaration
+#: model:ir.actions.act_window,name:uae_vat_declaration.action_authorised_signatory
+#: model:ir.model,name:uae_vat_declaration.model_authorised_signatory
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__signatore_id
+msgid "Authorised Signatory"
+msgstr "المفوض بالتوقيع"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__average_number_employees_period
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__average_number_employees_period
+msgid "Average number of employees during the Tax Period"
+msgstr "متوسط عدد الموظفين خلال الفترة الضريبية"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__asset_cash
+msgid "Bank and Cash"
+msgstr "البنك والنقد"
+
+#. module: uae_vat_declaration
+#: model:ir.actions.server,name:uae_vat_declaration.cron_check_commercial_license_expiry_ir_actions_server
+msgid "Check Commercial License Expiry"
+msgstr "التحقق من انتهاء الرخصة التجارية"
+
+#. module: uae_vat_declaration
+#: model:ir.actions.server,name:uae_vat_declaration.cron_check_vat_due_dates_ir_actions_server
+msgid "Check VAT Due Dates"
+msgstr "التحقق من تواريخ استحقاق ضريبة القيمة المضافة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__client_entertainment_expenses
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__client_entertainment_expenses
+msgid "Client Entertainment Expenses (AED)"
+msgstr "مصروفات ضيافة العملاء (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_res_company__commercial_license
+msgid "Commercial License"
+msgstr "الرخصة التجارية"
+
+#. module: uae_vat_declaration
+#: model:mail.template,name:uae_vat_declaration.commercial_license_expiry_email_template
+msgid "Commercial License Expiry Notification"
+msgstr "إشعار انتهاء الرخصة التجارية"
+
+#. module: uae_vat_declaration
+#: model:ir.model,name:uae_vat_declaration.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__company_vat
+msgid "Company VAT"
+msgstr "ضريبة القيمة المضافة للشركة"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_comprehensive_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporit_template
+msgid "Comprehensive Tax - الضريبة الشاملة"
+msgstr "الضريبة الشاملة - الضريبة الشاملة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__name
+msgid "Configration line"
+msgstr "سطر الإعداد"
+
+#. module: uae_vat_declaration
+#: model:ir.actions.act_window,name:uae_vat_declaration.action_corporate_tax
+#: model:ir.model,name:uae_vat_declaration.model_corporate_tax
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_account_account__corporate_tax_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__corporate_tax
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__name
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__total_corporate_tax
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__total_corporate_tax_amount
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_res_company__corporate_tax
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__company_corprate_tax
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__vat_registration__tax_type__corporate_tax
+#: model:ir.ui.menu,name:uae_vat_declaration.menu_corporate_tax_list
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_corporate_tax_form
+msgid "Corporate Tax"
+msgstr "ضريبة الشركات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_res_company__corporit_tax_date
+msgid "Corporate Tax Date"
+msgstr "تاريخ ضريبة الشركات"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_corporate_tax_form
+msgid "Corporate Tax Details"
+msgstr "تفاصيل ضريبة الشركات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__corporate_tax_due_date
+msgid "Corporate Tax Due Date"
+msgstr "تاريخ استحقاق ضريبة الشركات"
+
+#. module: uae_vat_declaration
+#: model:ir.model,name:uae_vat_declaration.model_corporate_tax_line
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__corporate_tax_line
+msgid "Corporate Tax Line"
+msgstr "سطر ضريبة الشركات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__corporate_tax_number
+msgid "Corporate Tax Number"
+msgstr "رقم ضريبة الشركات"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_corporate_tax_tree
+msgid "Corporate Taxes"
+msgstr "ضرائب الشركات"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporate_tax_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporit_template
+msgid "Corporte Tax - ضريبة الشركات"
+msgstr "ضريبة الشركات - ضريبة الشركات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__expense_direct_cost
+msgid "Cost of Revenue"
+msgstr "تكلفة الإيرادات"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_corporate_tax_form
+msgid "Create Line"
+msgstr "إنشاء سطر"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__create_uid
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_comprehensive_tax_line__create_uid
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__create_uid
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__create_uid
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_financial_position_tax_line__create_uid
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__create_uid
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__create_uid
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration_line__create_uid
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__create_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_comprehensive_tax_line__create_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__create_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__create_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_financial_position_tax_line__create_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__create_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__create_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration_line__create_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__creation_date
+msgid "Creation Date"
+msgstr "تاريخ الإنشاء"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__liability_credit_card
+msgid "Credit Card"
+msgstr "بطاقة الائتمان"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_comprehensive_tax_line__currency_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__currency_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__currency_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_financial_position_tax_line__currency_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__asset_current
+msgid "Current Assets"
+msgstr "الأصول المتداولة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__assets_current
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__assets_current
+msgid "Current Assets (AED)"
+msgstr "الأصول المتداولة (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__current_datetime
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__current_datetime
+msgid "Current Date and Time"
+msgstr "التاريخ والوقت الحاليان"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__liability_current
+msgid "Current Liabilities"
+msgstr "الالتزامات المتداولة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_comprehensive_tax_line__current_period
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__current_period
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_financial_position_tax_line__current_period
+msgid "Current Period"
+msgstr "الفترة الحالية"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__equity_unaffected
+msgid "Current Year Earnings"
+msgstr "أرباح السنة الحالية"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_vat_declaration_pdf_template
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__date_of_submission
+msgid "Date Of Submission"
+msgstr "تاريخ التقديم"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "Date of Submission <br/> تاريخ التقديم"
+msgstr "تاريخ التقديم <br/> تاريخ التقديم"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__expense_depreciation
+msgid "Depreciation"
+msgstr "الاستهلاك"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__depreciation_and_amortisation
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__depreciation_and_amortisation
+msgid "Depreciation And Amortisation (AED)"
+msgstr "الاستهلاك والإطفاء (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration_line__description
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration_line__description_eng_arabic
+msgid "Description"
+msgstr "الوصف"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_account_tax__description_in_arabic
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration_line__description_in_arabic
+msgid "Description in Arabic"
+msgstr "الوصف باللغة العربية"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "Description<br/>وصف"
+msgstr "الوصف<br/>وصف"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "Details"
+msgstr "التفاصيل"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,help:uae_vat_declaration.field_account_tax__type_tax_use
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_declaration_line__line_type
+msgid ""
+"Determines where the tax is selectable. Note: 'None' means a tax can't be "
+"used by itself, however it can still be used in a group. 'adjustment' is "
+"used to perform tax adjustment."
+msgstr ""
+"يحدد أين يمكن اختيار الضريبة. ملحوظة: خيار 'لا شيء' يعني أن الضريبة لا يمكن "
+"استخدامها بمفردها، ومع ذلك لا يزال بالإمكان استخدامها ضمن مجموعة. خيار "
+"'تسوية' يُستخدم لإجراء تسويات ضريبية. "
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__display_name
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_comprehensive_tax_line__display_name
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__display_name
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__display_name
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_financial_position_tax_line__display_name
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__display_name
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__display_name
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration_line__display_name
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_comprehensive_tax_line__display_type
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__display_type
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_financial_position_tax_line__display_type
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration_line__display_type
+msgid "Display Type"
+msgstr "نوع العرض"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__dividends_received
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__dividends_received
+msgid "Dividends Received (AED)"
+msgstr "توزيعات الأرباح المستلمة (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__donations
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__donations
+msgid "Donations (AED)"
+msgstr "التبرعات (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__authorised_signatory__status__done
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__status__done
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__vat_declaration__status__done
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__vat_registration__status__done
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_authorised_signatory_form
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_corporate_tax_form
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_vat_declaration_form
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_vat_registration_form
+msgid "Done"
+msgstr "تم"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__authorised_signatory__status__draft
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__status__draft
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__vat_declaration__status__draft
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__vat_registration__status__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__due_date
+msgid "Due Date"
+msgstr "تاريخ الاستحقاق"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__effective_reg_date
+msgid "Effective Regenerations Date"
+msgstr "تاريخ التجديد الفعلي"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__effective_reg_date
+msgid "Effective Regesrtation Date"
+msgstr "تاريخ التسجيل الفعلي"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__effective_reg_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_res_company__effective_reg_date
+msgid "Effective Registration Date"
+msgstr "تاريخ التسجيل الفعلي"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__email
+msgid "Email Address"
+msgstr "عنوان البريد الإلكتروني"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "Email Address <br/> البريد الإلكتروني"
+msgstr "عنوان البريد الإلكتروني <br/> البريد الإلكتروني"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_comprehensive_tax_line__end_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__end_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__end_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_financial_position_tax_line__end_date
+msgid "End Date"
+msgstr "تاريخ الانتهاء"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__vat_due_date_q1_end
+msgid "End VAT Due Date Q1"
+msgstr "تاريخ انتهاء استحقاق ضريبة القيمة المضافة للربع الأول"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__vat_due_date_q2_end
+msgid "End VAT Due Date Q2"
+msgstr "تاريخ انتهاء استحقاق ضريبة القيمة المضافة للربع الثاني"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__vat_due_date_q3_end
+msgid "End VAT Due Date Q3"
+msgstr "تاريخ انتهاء استحقاق ضريبة القيمة المضافة للربع الثالث"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__vat_due_date_q4_end
+msgid "End VAT Due Date Q4"
+msgstr "تاريخ انتهاء استحقاق ضريبة القيمة المضافة للربع الرابع"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_vat_declaration_pdf_template
+msgid "Entry Number"
+msgstr "رقم القيد"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__equity
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__equity
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__equity
+msgid "Equity"
+msgstr "حقوق الملكية"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__expenditure_incurred_in_deriving
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__expenditure_incurred_in_deriving
+msgid "Expenditure Incurred In Deriving Operating Revenue (AED)"
+msgstr "المصروفات المتكبدة في تحقيق الإيرادات التشغيلية (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__expense
+msgid "Expense"
+msgstr "مصروف"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__expense
+msgid "Expenses"
+msgstr "المصروفات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_res_company__commercial_license_expiry_date
+msgid "Expiry Date"
+msgstr "تاريخ الانتهاء"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_account_tax_form_inherit
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_vat_declaration_form
+msgid "Export Excel"
+msgstr "تصدير إلى Excel"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_vat_declaration_form
+msgid "Export PDF"
+msgstr "تصدير إلى PDF"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporit_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_financial_position_template
+msgid "Financial Position -  المركز المالي"
+msgstr "المركز المالي - المركز المالي"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__financial_position_type
+msgid "Financial Position Type"
+msgstr "نوع المركز المالي"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__financial_assets
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__financial_assets
+msgid "Financial assets (AED)"
+msgstr "الأصول المالية (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__fines_and_penalties
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__fines_and_penalties
+msgid "Fines And Penalties (AED)"
+msgstr "الغرامات والعقوبات (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__asset_fixed
+msgid "Fixed Assets"
+msgstr "الأصول الثابتة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__message_follower_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__message_follower_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__message_follower_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__message_follower_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__message_partner_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__message_partner_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__message_partner_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__message_partner_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,help:uae_vat_declaration.field_authorised_signatory__activity_type_icon
+#: model:ir.model.fields,help:uae_vat_declaration.field_corporate_tax__activity_type_icon
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_configration__activity_type_icon
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_declaration__activity_type_icon
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_registration__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome، مثال: fa-tasks"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__foreign_exchange_gains
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__foreign_exchange_gains
+msgid "Foreign Exchange Gains (AED)"
+msgstr "أرباح فروق العملات الأجنبية (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__foreign_exchange_losses
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__foreign_exchange_losses
+msgid "Foreign Exchange Losses (AED)"
+msgstr "خسائر فروق العملات الأجنبية (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__date_from
+msgid "From Date"
+msgstr "من تاريخ"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__gains_on_disposal_of_assets
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__gains_on_disposal_of_assets
+msgid "Gains On Disposal of Assets (AED)"
+msgstr "أرباح التصرف في الأصول (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__gross_profit_loss
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__gross_profit_loss
+msgid "Gross Profit Loss (AED)"
+msgstr "إجمالي الربح/الخسارة (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__has_message
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__has_message
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__has_message
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__has_message
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__has_message
+msgid "Has Message"
+msgstr "توجد رسالة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_comprehensive_tax_line__id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_financial_position_tax_line__id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration_line__id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__activity_exception_icon
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__activity_exception_icon
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__activity_exception_icon
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__activity_exception_icon
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,help:uae_vat_declaration.field_authorised_signatory__activity_exception_icon
+#: model:ir.model.fields,help:uae_vat_declaration.field_corporate_tax__activity_exception_icon
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_configration__activity_exception_icon
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_declaration__activity_exception_icon
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_registration__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تشير إلى وجود نشاط استثنائي."
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,help:uae_vat_declaration.field_authorised_signatory__message_needaction
+#: model:ir.model.fields,help:uae_vat_declaration.field_corporate_tax__message_needaction
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_configration__message_needaction
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_declaration__message_needaction
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_registration__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "عند التحديد، تتطلب الرسائل الجديدة انتباهك."
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,help:uae_vat_declaration.field_authorised_signatory__message_has_error
+#: model:ir.model.fields,help:uae_vat_declaration.field_authorised_signatory__message_has_sms_error
+#: model:ir.model.fields,help:uae_vat_declaration.field_corporate_tax__message_has_error
+#: model:ir.model.fields,help:uae_vat_declaration.field_corporate_tax__message_has_sms_error
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_configration__message_has_error
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_configration__message_has_sms_error
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_declaration__message_has_error
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_declaration__message_has_sms_error
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_registration__message_has_error
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_registration__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "عند التحديد، توجد أخطاء في تسليم بعض الرسائل."
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__income
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__income
+msgid "Income"
+msgstr "الدخل"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__comprehensive_tax_line__comprehensive_type__income_reclassified_statement
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__comprehensive_type__income_reclassified_statement
+msgid "Income that may be reclassified to the income statement (AED)"
+msgstr "الدخل الذي قد يعاد تصنيفه إلى قائمة الدخل (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__comprehensive_tax_line__comprehensive_type__i_reclassified_statement
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__comprehensive_type__i_reclassified_statement
+msgid "Income that will not be reclassified to the income statement (AED)"
+msgstr "الدخل الذي لن يعاد تصنيفه إلى قائمة الدخل (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,help:uae_vat_declaration.field_account_move_line__tax_line_id
+msgid "Indicates that this journal item is a tax line"
+msgstr "يشير إلى أن عنصر اليومية هذا هو عبارة عن بند ضريبي "
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__intangible_assets
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__intangible_assets
+msgid "Intangible assets (AED)"
+msgstr "الأصول غير الملموسة (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__interest_expenses
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__interest_expenses
+msgid "Interest Expenses (AED)"
+msgstr "مصروفات الفوائد (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__interest_income
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__interest_income
+msgid "Interest Income (AED)"
+msgstr "إيرادات الفوائد (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__message_is_follower
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__message_is_follower
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__message_is_follower
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__message_is_follower
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_vat_declaration_pdf_template
+msgid "Journal"
+msgstr "دفتر اليومية"
+
+#. module: uae_vat_declaration
+#: model:ir.model,name:uae_vat_declaration.model_account_move_line
+msgid "Journal Item"
+msgstr "عنصر اليومية"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__write_uid
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_comprehensive_tax_line__write_uid
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__write_uid
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__write_uid
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_financial_position_tax_line__write_uid
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__write_uid
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__write_uid
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration_line__write_uid
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__write_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_comprehensive_tax_line__write_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__write_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__write_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_financial_position_tax_line__write_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__write_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__write_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration_line__write_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__legal_name
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__legal_name
+msgid "Legal Name of Entity"
+msgstr "الاسم القانوني للمنشأة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__legal_name_arabic
+msgid "Legal Name of Entity (Arabic)"
+msgstr "الاسم القانوني للمنشأة (بالعربية)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__legal_name_english
+msgid "Legal Name of Entity (English)"
+msgstr "الاسم القانوني للمنشأة (بالإنجليزية)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_financial_position_tax_line__level
+msgid "Level"
+msgstr "المستوى"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__liabilities
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__liabilities
+msgid "Liabilities"
+msgstr "الالتزامات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_comprehensive_tax_line__comprehensive_type
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__line_type
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_financial_position_tax_line__financial_position_type
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__line_type1
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__line_type2
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration_line__line_type
+msgid "Line Type"
+msgstr "نوع السطر"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__losses_on_disposal_of_assets
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__losses_on_disposal_of_assets
+msgid "Losses On Disposal of Assets (AED)"
+msgstr "خسائر التصرف في الأصول (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__comprehensive_tax_line__comprehensive_type__losses_reclassified_statement
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__comprehensive_type__losses_reclassified_statement
+msgid "Losses that may be reclassified to the  income statement (AED)"
+msgstr "الخسائر التي قد يعاد تصنيفها إلى قائمة الدخل (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__comprehensive_tax_line__comprehensive_type__l_reclassified_statement
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__comprehensive_type__l_reclassified_statement
+msgid "Losses that will not be reclassified to the income statement (AED)"
+msgstr "الخسائر التي لن يعاد تصنيفها إلى قائمة الدخل (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type_style__line
+msgid "Main Line"
+msgstr "السطر الرئيسي"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__message_has_error
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__message_has_error
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__message_has_error
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__message_has_error
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__message_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__message_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__message_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__message_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__mobile_country_code
+msgid "Mobile Country Code"
+msgstr "رمز الاتصال الدولي"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "Mobile Country Code <br/> رمز الدولة"
+msgstr "رمز الاتصال الدولي <br/> رمز الدولة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__mobile_number
+msgid "Mobile Number"
+msgstr "رقم الهاتف المحمول"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "Mobile Number<br/> رقم الهاتف"
+msgstr "رقم الهاتف المحمول<br/> رقم الهاتف"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__my_activity_date_deadline
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__my_activity_date_deadline
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__my_activity_date_deadline
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__my_activity_date_deadline
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_comprehensive_tax_line__name
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__name
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_financial_position_tax_line__name
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_comprehensive_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporate_tax_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_corporit_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_financial_position_template
+msgid "Name"
+msgstr "الاسم"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_res_company__name_ar
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_company_form_inherit
+msgid "Name In Arabic"
+msgstr "الاسم بالعربية"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "Name in Arabic <br/> الإسم بالعربي"
+msgstr "الاسم بالعربية <br/> الإسم بالعربي"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "Name in English <br/> الإسم بالإنجليزي"
+msgstr "الاسم بالإنجليزية <br/> الإسم بالإنجليزي"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__name_arabic
+msgid "Name of Entity (Arabic)"
+msgstr "اسم المنشأة (بالعربية)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__name_english
+msgid "Name of Entity (English)"
+msgstr "اسم المنشأة (بالإنجليزية)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__net_foreign_exchange_losses_gains
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__net_foreign_exchange_losses_gains
+msgid "Net Gains / (Losses) Foreign Exchange (AED)"
+msgstr "صافي أرباح/(خسائر) فروق العملات الأجنبية (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__net_gains_losses_on_disposal_of_assets
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__net_gains_losses_on_disposal_of_assets
+msgid "Net Gains /Losses On Disposal of Assets (AED)"
+msgstr "صافي أرباح/خسائر التصرف في الأصول (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__net_interest_income
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__net_interest_income
+msgid "Net Interest Income (Expenses) (AED)"
+msgstr "صافي إيرادات (مصروفات) الفوائد (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__net_profit
+msgid "Net Profit"
+msgstr "صافي الربح"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__net_profit_loss
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__net_profit_loss
+msgid "Net Profit / Loss (AED)"
+msgstr "صافي الربح/الخسارة (درهم)"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "Net Vat Due <br/> ضريبة القيمة المضافة المستحقة"
+msgstr "صافي ضريبة القيمة المضافة المستحقة <br/> ضريبة القيمة المضافة المستحقة"
+
+#. module: uae_vat_declaration
+#. odoo-python
+#: code:addons/uae_vat_declaration/models/corporate_tax.py:0
+#: code:addons/uae_vat_declaration/models/corporate_tax.py:0
+#: code:addons/uae_vat_declaration/models/corporate_tax.py:0
+#: code:addons/uae_vat_declaration/models/corporate_tax.py:0
+#: code:addons/uae_vat_declaration/models/vat_declaration.py:0
+#: code:addons/uae_vat_declaration/models/vat_declaration.py:0
+#: code:addons/uae_vat_declaration/models/vat_declaration.py:0
+#: code:addons/uae_vat_declaration/models/vat_declaration.py:0
+#: code:addons/uae_vat_declaration/models/vat_registration.py:0
+#: code:addons/uae_vat_declaration/models/vat_registration.py:0
+#: code:addons/uae_vat_declaration/models/vat_registration.py:0
+#: code:addons/uae_vat_declaration/models/vat_registration.py:0
+#, python-format
+msgid "New"
+msgstr "جديد"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__activity_calendar_event_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__activity_calendar_event_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__activity_calendar_event_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__activity_calendar_event_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__activity_date_deadline
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__activity_date_deadline
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__activity_date_deadline
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__activity_date_deadline
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__activity_summary
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__activity_summary
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__activity_summary
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__activity_summary
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__activity_type_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__activity_type_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__activity_type_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__activity_type_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__non_operating_expense
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__non_operating_expense
+msgid "Non Operating Expense (AED)"
+msgstr "مصروفات غير تشغيلية (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__non_operating_revenue
+msgid "Non Operating Revenue"
+msgstr "إيرادات غير تشغيلية"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__net_non_operating_expenses
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__net_non_operating_expenses
+msgid "Non-Operating Expenses (Excluding other Items Listed Below) (AED)"
+msgstr "المصروفات غير التشغيلية (باستثناء البنود الأخرى المدرجة أدناه) (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__non_current_assets
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__asset_non_current
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__non_current_assets
+msgid "Non-current Assets"
+msgstr "الأصول غير المتداولة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__liability_non_current
+msgid "Non-current Liabilities"
+msgstr "الالتزامات غير المتداولة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__non_operating_revenue
+msgid "Non-operating Revenue "
+msgstr "الإيرادات غير التشغيلية "
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__account_tax__type_tax_use__none
+msgid "None"
+msgstr "لا شيء"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__number
+msgid "Number"
+msgstr "الرقم"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__message_needaction_counter
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__message_needaction_counter
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__message_needaction_counter
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__message_needaction_counter
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__message_has_error_counter
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__message_has_error_counter
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__message_has_error_counter
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__message_has_error_counter
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,help:uae_vat_declaration.field_authorised_signatory__message_needaction_counter
+#: model:ir.model.fields,help:uae_vat_declaration.field_corporate_tax__message_needaction_counter
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_configration__message_needaction_counter
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_declaration__message_needaction_counter
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_registration__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,help:uae_vat_declaration.field_authorised_signatory__message_has_error_counter
+#: model:ir.model.fields,help:uae_vat_declaration.field_corporate_tax__message_has_error_counter
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_configration__message_has_error_counter
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_declaration__message_has_error_counter
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_registration__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__off_balance
+msgid "Off-Balance Sheet"
+msgstr "خارج الميزانية"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__operating_revenue
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__operating_revenue
+msgid "Operating Revenue (AED)"
+msgstr "الإيرادات التشغيلية (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_account_move_line__tax_line_id
+msgid "Originator Tax"
+msgstr "ضريبة المُنشئ "
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__other_expense
+msgid "Other Expense"
+msgstr "مصروفات أخرى"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__other_income
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__income_other
+msgid "Other Income"
+msgstr "دخل آخر"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__other_non_operating_revenue
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__other_non_operating_revenue
+msgid "Other Non Operating Revenue (AED)"
+msgstr "إيرادات أخرى غير تشغيلية (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__other_equity
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__other_equity
+msgid "Other equity (AED)"
+msgstr "حقوق ملكية أخرى (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__comprehensive_tax_line__comprehensive_type__comprehensive_tax_income
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__comprehensive_type__comprehensive_tax_income
+msgid ""
+"Other income reported in other comprehensive income for the year, net of tax"
+"  (AED)"
+msgstr "دخل آخر مدرج ضمن الدخل الشامل الآخر للسنة، بعد خصم الضريبة (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__comprehensive_tax_line__comprehensive_type__losses_comprehensive_tax_income
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__comprehensive_type__losses_comprehensive_tax_income
+msgid ""
+"Other losses reported in other comprehensive income for the year, net of tax"
+"  (AED)"
+msgstr "خسائر أخرى مدرجة ضمن الدخل الشامل الآخر للسنة، بعد خصم الضريبة (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__other_non_current_assets
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__other_non_current_assets
+msgid "Other non-current assets (AED)"
+msgstr "أصول أخرى غير متداولة (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__other_expenses
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__other_expenses
+msgid "Others Expenses (AED)"
+msgstr "مصروفات أخرى (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.actions.report,name:uae_vat_declaration.action_corporate_tax_report_pdf
+msgid "PDF All Report"
+msgstr "تقرير PDF لجميع التقارير"
+
+#. module: uae_vat_declaration
+#: model:ir.actions.report,name:uae_vat_declaration.action_Comprehensive_tax_pdf
+msgid "PDF Comprehensive Report"
+msgstr "تقرير PDF شامل"
+
+#. module: uae_vat_declaration
+#: model:ir.actions.report,name:uae_vat_declaration.action_corporate_tax_pdf
+msgid "PDF Corporate Tax Report"
+msgstr "تقرير PDF لضريبة الشركات"
+
+#. module: uae_vat_declaration
+#: model:ir.actions.report,name:uae_vat_declaration.action_financial_position_tax_pdf
+msgid "PDF Financial Position Report"
+msgstr "تقرير PDF للمركز المالي"
+
+#. module: uae_vat_declaration
+#: model:ir.actions.report,name:uae_vat_declaration.action_vat_report
+msgid "PDF Report"
+msgstr "تقرير PDF"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_vat_declaration_pdf_template
+msgid "Partner"
+msgstr "الشريك"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__liability_payable
+msgid "Payable"
+msgstr "مستحق الدفع"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__asset_prepayments
+msgid "Prepayments"
+msgstr "دفعات مقدمة"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_corporate_tax_form
+msgid "Print Xlsx"
+msgstr "طباعة XLSX"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__line_type
+msgid "Profit & Loss Type"
+msgstr "نوع الربح والخسارة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__property_plant_and_equipment
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__property_plant_and_equipment
+msgid "Property, plant and equipment (AED)"
+msgstr "الممتلكات والآلات والمعدات (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__account_tax__type_tax_use__purchase
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__vat_declaration__line_type1__purchase
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__vat_declaration__line_type2__purchase
+msgid "Purchase"
+msgstr "المشتريات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__vat_declaration__q_dates__q1
+msgid "Q1 Date"
+msgstr "تاريخ الربع الأول"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__vat_declaration__q_dates__q2
+msgid "Q2 Date"
+msgstr "تاريخ الربع الثاني"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__vat_declaration__q_dates__q3
+msgid "Q3 Date"
+msgstr "تاريخ الربع الثالث"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__vat_declaration__q_dates__q4
+msgid "Q4 Date"
+msgstr "تاريخ الربع الرابع"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__qr_code
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__qr_code
+msgid "QR Code"
+msgstr "رمز QR"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__q_dates
+msgid "Quarter Dates"
+msgstr "تواريخ الأرباع"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_vat_registration_form
+msgid "Quarter End Date"
+msgstr "تاريخ نهاية الربع"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_vat_registration_form
+msgid "Quarter Start Date"
+msgstr "تاريخ بداية الربع"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__asset_receivable
+msgid "Receivable"
+msgstr "مستحق القبض"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: uae_vat_declaration
+#: model:ir.ui.menu,name:uae_vat_declaration.menu_corporate_tax_parent
+msgid "Registration"
+msgstr "التسجيل"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration_line__move_line_ids
+msgid "Related Move Lines"
+msgstr "بنود الحركة المرتبطة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__activity_user_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__activity_user_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__activity_user_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__activity_user_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__retained_earnings
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__retained_earnings
+msgid "Retained earnings (AED)"
+msgstr "الأرباح المحتجزة (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type__revenue
+msgid "Revenue"
+msgstr "الإيرادات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__reverse_charge_mechanism
+msgid "Reverse Charge Mechanism Applicable"
+msgstr "تطبيق آلية الاحتساب العكسي"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__message_has_sms_error
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__message_has_sms_error
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__message_has_sms_error
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__message_has_sms_error
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__salaries_wages_and_related
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__salaries_wages_and_related
+msgid "Salaries , Wages And Related (AED)"
+msgstr "الرواتب والأجور والمصروفات ذات الصلة (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__account_tax__type_tax_use__sale
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__vat_declaration__line_type1__sale
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__vat_declaration__line_type2__sale
+msgid "Sales"
+msgstr "المبيعات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__comprehensive_tax_line__display_type__line_section
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__display_type__line_section
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__display_type__line_section
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__vat_declaration_line__display_type__line_section
+msgid "Section"
+msgstr "قسم"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_corporate_tax_form
+msgid "Section Name (eg. Products, Services)"
+msgstr "اسم القسم (مثل: المنتجات، الخدمات)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_comprehensive_tax_line__sequence
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__sequence
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_financial_position_tax_line__sequence
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration_line__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_authorised_signatory_form
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_corporate_tax_form
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_vat_declaration_form
+msgid "Set To Draft"
+msgstr "إرجاع إلى مسودة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__share_capital
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__share_capital
+msgid "Share capital (AED)"
+msgstr "رأس المال (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_comprehensive_tax_line__start_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__start_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__start_date
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_financial_position_tax_line__start_date
+msgid "Start Date"
+msgstr "تاريخ البداية"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__basic_rate_supplies_emirate
+msgid "State"
+msgstr "الحالة"
+
+#. module: uae_vat_declaration
+#: model:ir.model,name:uae_vat_declaration.model_financial_position_tax_line
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__financial_position_tax_line
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_corporate_tax_form
+msgid "Statement of Financial Position"
+msgstr "قائمة المركز المالي"
+
+#. module: uae_vat_declaration
+#: model:ir.model,name:uae_vat_declaration.model_comprehensive_tax_line
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__comprehensive_tax_line
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_corporate_tax_form
+msgid "Statement of Other Comprehensive Income"
+msgstr "قائمة الدخل الشامل الآخر"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__status
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__status
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__status
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__status
+msgid "Status"
+msgstr "الحالة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,help:uae_vat_declaration.field_authorised_signatory__activity_state
+#: model:ir.model.fields,help:uae_vat_declaration.field_corporate_tax__activity_state
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_configration__activity_state
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_declaration__activity_state
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_registration__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "الحالة بناءً على الأنشطة\nمتأخر: تاريخ الاستحقاق قد مضى\nاليوم: تاريخ النشاط هو اليوم\nمخطط: أنشطة مستقبلية."
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__type_style__subline
+msgid "Sub Line"
+msgstr "سطر فرعي"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__comprehensive_tax_line__display_type__line_sub
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__display_type__line_sub
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__display_type__line_sub
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__vat_declaration_line__display_type__line_sub
+msgid "Sub Section "
+msgstr "قسم فرعي "
+
+#. module: uae_vat_declaration
+#: model:ir.ui.menu,name:uae_vat_declaration.menu_uae_vat_main
+msgid "TAX"
+msgstr "الضريبة"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_vat_declaration_pdf_template
+msgid "TOTAL"
+msgstr "الإجمالي"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__trn
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__trn
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__trn
+msgid "TRN"
+msgstr "رقم التسجيل الضريبي"
+
+#. module: uae_vat_declaration
+#: model:ir.model,name:uae_vat_declaration.model_account_tax
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__tax_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration_line__tax_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__tax_id
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_vat_declaration_pdf_template
+msgid "Tax"
+msgstr "الضريبة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration_line__taxamount
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "Tax Amount"
+msgstr "مبلغ الضريبة"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_vat_declaration_pdf_template
+msgid "Tax Description"
+msgstr "وصف الضريبة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_account_tax__type_tax_use
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__tax_type
+msgid "Tax Type"
+msgstr "نوع الضريبة "
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid ""
+"Taxpayer Information<br/>\n"
+"                                    معلومات دافعي الضريبة"
+msgstr "معلومات دافعي الضريبة<br/>\n                                    معلومات دافعي الضريبة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_declaration__trn
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_registration__company_vat
+msgid ""
+"The Tax Identification Number. Values here will be validated based on the "
+"country format. You can use '/' to indicate that the partner is not subject "
+"to tax."
+msgstr "رقم التعريف الضريبي. سيتم التحقق من القيم المدخلة بناءً على تنسيق الدولة. يمكنك استخدام \"/\" للإشارة إلى أن الشريك غير خاضع للضريبة."
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__basic_rate_supplies_emirate
+msgid "The supplies subject to the basic rate in"
+msgstr "التوريدات الخاضعة للنسبة الأساسية في"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,help:uae_vat_declaration.field_corporate_tax_line__type
+msgid ""
+"These types are defined according to your country. The type contains more "
+"information about the account and its specificities."
+msgstr "تُحدد هذه الأنواع وفقًا لدولتك. يحتوي النوع على مزيد من المعلومات حول الحساب وخصائصه."
+
+#. module: uae_vat_declaration
+#. odoo-python
+#: code:addons/uae_vat_declaration/models/vat_registration.py:0
+#, python-format
+msgid "This TRN already exists!"
+msgstr "رقم التسجيل الضريبي هذا موجود بالفعل!"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__date_to
+msgid "To Date"
+msgstr "إلى تاريخ"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_vat_declaration_pdf_template
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "Total Amount"
+msgstr "المبلغ الإجمالي"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_account_account__total_balance
+msgid "Total Balance"
+msgstr "إجمالي الرصيد"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__total_current_balance
+msgid "Total Corporate Tax"
+msgstr "إجمالي ضريبة الشركات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__total_credit
+msgid "Total Credit"
+msgstr "إجمالي الدائن"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__total_debit
+msgid "Total Debit"
+msgstr "إجمالي المدين"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__total_expenses
+msgid "Total Expenses"
+msgstr "إجمالي المصروفات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__total_expenses_vat
+msgid "Total Expenses VAT"
+msgstr "إجمالي ضريبة القيمة المضافة على المصروفات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__income_total
+msgid "Total Income Balance"
+msgstr "إجمالي رصيد الدخل"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__total_purchase
+msgid "Total Purchase"
+msgstr "إجمالي المشتريات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__total_purchase_vat
+msgid "Total Purchase VAT"
+msgstr "إجمالي ضريبة القيمة المضافة على المشتريات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__total_sales
+msgid "Total Sales"
+msgstr "إجمالي المبيعات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__total_sales_vat
+msgid "Total Sales VAT"
+msgstr "إجمالي ضريبة القيمة المضافة على المبيعات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__total_assets
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__total_assets
+msgid "Total assets (AED)"
+msgstr "إجمالي الأصول (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__comprehensive_tax_line__comprehensive_type__total_income_losses_comprehensive_tax_income
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__comprehensive_type__total_income_losses_comprehensive_tax_income
+msgid "Total comprehensive income for the year  (AED)"
+msgstr "إجمالي الدخل الشامل للسنة (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__total_assets_current
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__total_assets_current
+msgid "Total current assets (AED)"
+msgstr "إجمالي الأصول المتداولة (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__total_current_liabilities
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__total_current_liabilities
+msgid "Total current liabilities (AED)"
+msgstr "إجمالي الالتزامات المتداولة (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__total_equity
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__total_equity
+msgid "Total equity  (AED)"
+msgstr "إجمالي حقوق الملكية (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__total_equity_and_liabilities
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__total_equity_and_liabilities
+msgid "Total equity and liabilities  (AED)"
+msgstr "إجمالي حقوق الملكية والالتزامات (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__total_liabilities
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__total_liabilities
+msgid "Total liabilities (AED)"
+msgstr "إجمالي الالتزامات (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__total_non_current_assets
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__total_non_current_assets
+msgid "Total non-current assets (AED)"
+msgstr "إجمالي الأصول غير المتداولة (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__financial_position_type__total_non_current_liabilities
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__financial_position_tax_line__financial_position_type__total_non_current_liabilities
+msgid "Total non-current liabilities (AED)"
+msgstr "إجمالي الالتزامات غير المتداولة (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__type
+msgid "Type"
+msgstr "النوع"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__type_style
+msgid "Type Style"
+msgstr "نمط النوع"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,help:uae_vat_declaration.field_authorised_signatory__activity_exception_decoration
+#: model:ir.model.fields,help:uae_vat_declaration.field_corporate_tax__activity_exception_decoration
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_configration__activity_exception_decoration
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_declaration__activity_exception_decoration
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_registration__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: uae_vat_declaration
+#: model:ir.actions.act_window,name:uae_vat_declaration.action_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__vat_registration_id
+#: model:ir.ui.menu,name:uae_vat_declaration.menu_vat_declaration_list
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_vat_configration_form
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_vat_declaration_form
+msgid "VAT"
+msgstr "ضريبة القيمة المضافة"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid ""
+"VAT 201 Return -\n"
+"                                    إقرار ضريبة القيمة المضافة"
+msgstr "إقرار ضريبة القيمة المضافة 201 -\n                                    إقرار ضريبة القيمة المضافة"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid "VAT Amount(AED)<br/>قسمة ضريبة القيمة المضافة (درهم)"
+msgstr "مبلغ ضريبة القيمة المضافة (درهم)<br/>قيمة ضريبة القيمة المضافة (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.actions.act_window,name:uae_vat_declaration.action_vat_configration
+#: model:ir.ui.menu,name:uae_vat_declaration.menu_vat_configration_list
+msgid "VAT Configration"
+msgstr "إعدادات ضريبة القيمة المضافة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration_line__declaration_id
+msgid "VAT Declaration"
+msgstr "إقرار ضريبة القيمة المضافة"
+
+#. module: uae_vat_declaration
+#: model:ir.model,name:uae_vat_declaration.model_vat_declaration
+msgid "VAT Declaration 201"
+msgstr "إقرار ضريبة القيمة المضافة 201"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_vat_declaration_pdf_template
+msgid "VAT Declaration Details"
+msgstr "تفاصيل إقرار ضريبة القيمة المضافة"
+
+#. module: uae_vat_declaration
+#: model:ir.model,name:uae_vat_declaration.model_vat_declaration_line
+msgid "VAT Declaration Line"
+msgstr "سطر إقرار ضريبة القيمة المضافة"
+
+#. module: uae_vat_declaration
+#: model:res.groups,name:uae_vat_declaration.group_vat_declaration_manager
+msgid "VAT Declaration Manager"
+msgstr "مدير إقرار ضريبة القيمة المضافة"
+
+#. module: uae_vat_declaration
+#: model:ir.actions.report,name:uae_vat_declaration.report_vat_declaration_pdf
+msgid "VAT Declaration PDF"
+msgstr "تقرير PDF لإقرار ضريبة القيمة المضافة"
+
+#. module: uae_vat_declaration
+#: model:res.groups,name:uae_vat_declaration.group_vat_declaration_user
+msgid "VAT Declaration User"
+msgstr "مستخدم إقرار ضريبة القيمة المضافة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__vat_due_date_q1
+msgid "VAT Due Date Q1"
+msgstr "تاريخ استحقاق ضريبة القيمة المضافة للربع الأول"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__vat_due_date_q2
+msgid "VAT Due Date Q2"
+msgstr "تاريخ استحقاق ضريبة القيمة المضافة للربع الثاني"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__vat_due_date_q3
+msgid "VAT Due Date Q3"
+msgstr "تاريخ استحقاق ضريبة القيمة المضافة للربع الثالث"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__vat_due_date_q4
+msgid "VAT Due Date Q4"
+msgstr "تاريخ استحقاق ضريبة القيمة المضافة للربع الرابع"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__vat_expenses_inputs
+msgid "VAT Expenses and Inputs"
+msgstr "ضريبة القيمة المضافة على المصروفات والمدخلات"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_vat_declaration_form
+msgid "VAT Information"
+msgstr "معلومات ضريبة القيمة المضافة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__vat_input_account_id
+msgid "VAT Input Account"
+msgstr "حساب ضريبة القيمة المضافة للمدخلات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__vat_output_account_id
+msgid "VAT Output Account"
+msgstr "حساب ضريبة القيمة المضافة للمخرجات"
+
+#. module: uae_vat_declaration
+#: model:ir.actions.act_window,name:uae_vat_declaration.action_vat_registration
+#: model:ir.model,name:uae_vat_declaration.model_vat_registration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__vat_registration_id
+#: model:ir.ui.menu,name:uae_vat_declaration.menu_vat_registration
+msgid "VAT Registration"
+msgstr "تسجيل ضريبة القيمة المضافة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__vat_sales_outputs
+msgid "VAT Sales and Expenses"
+msgstr "ضريبة القيمة المضافة على المبيعات والمصروفات"
+
+#. module: uae_vat_declaration
+#: model:ir.ui.menu,name:uae_vat_declaration.menu_vat_declaration_parent
+msgid "VAT and Corporate Tax"
+msgstr "ضريبة القيمة المضافة وضريبة الشركات"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid ""
+"Value Added Tax on expenses and all other inputsضريبة القيمة المضافة على "
+"المصروفات وجميع المدخلات الأخرى"
+msgstr "ضريبة القيمة المضافة على المصروفات وجميع المدخلات الأخرى"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.report_contract_template
+msgid ""
+"Value Added Tax on sales and all other outputsضريبة القيمة المضافة على "
+"المبيعات وجميع المخرجات الأخرى"
+msgstr "ضريبة القيمة المضافة على المبيعات وجميع المخرجات الأخرى"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__vat_registration__tax_type__vat
+msgid "Vat"
+msgstr "ضريبة القيمة المضافة"
+
+#. module: uae_vat_declaration
+#: model:ir.model,name:uae_vat_declaration.model_vat_configration
+msgid "Vat Configration"
+msgstr "إعدادات ضريبة القيمة المضافة"
+
+#. module: uae_vat_declaration
+#: model_terms:ir.ui.view,arch_db:uae_vat_declaration.view_vat_declaration_form
+msgid "View Lines"
+msgstr "عرض السطور"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_authorised_signatory__website_message_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__website_message_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__website_message_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_declaration__website_message_ids
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_registration__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع الإلكتروني"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,help:uae_vat_declaration.field_authorised_signatory__website_message_ids
+#: model:ir.model.fields,help:uae_vat_declaration.field_corporate_tax__website_message_ids
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_configration__website_message_ids
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_declaration__website_message_ids
+#: model:ir.model.fields,help:uae_vat_declaration.field_vat_registration__website_message_ids
+msgid "Website communication history"
+msgstr "سجل اتصالات الموقع الإلكتروني"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_vat_configration__company_id
+msgid "company"
+msgstr "الشركة"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax__comprehensive_type
+msgid "comprehensive Type"
+msgstr "نوع الدخل الشامل"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_comprehensive_tax_line__corporate_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__corporate_id
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_financial_position_tax_line__corporate_id
+msgid "corporate"
+msgstr "ضريبة الشركات"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax__line_type__other_items
+#: model:ir.model.fields.selection,name:uae_vat_declaration.selection__corporate_tax_line__line_type__other_items
+msgid "other Items (AED)"
+msgstr "بنود أخرى (درهم)"
+
+#. module: uae_vat_declaration
+#: model:ir.model,name:uae_vat_declaration.model_report_uae_vat_declaration_report_xlsx
+msgid "report.uae_vat_declaration.report_xlsx"
+msgstr "report.uae_vat_declaration.report_xlsx"
+
+#. module: uae_vat_declaration
+#: model:ir.model,name:uae_vat_declaration.model_report_uae_vat_declaration_vat_declaration_xlsx
+msgid "report.uae_vat_declaration.vat_declaration_xlsx"
+msgstr "report.uae_vat_declaration.vat_declaration_xlsx"
+
+#. module: uae_vat_declaration
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_comprehensive_tax_line__seq
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_corporate_tax_line__seq
+#: model:ir.model.fields,field_description:uae_vat_declaration.field_financial_position_tax_line__seq
+msgid "seq"
+msgstr "التسلسل"
+
+#. module: uae_vat_declaration
+#: model:mail.template,subject:uae_vat_declaration.commercial_license_expiry_email_template
+msgid "تنبيه: انتهاء الرخصة التجارية قريبًا"
+msgstr "تنبيه: انتهاء الرخصة التجارية قريبًا"

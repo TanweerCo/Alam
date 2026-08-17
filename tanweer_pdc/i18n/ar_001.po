@@ -1,0 +1,2069 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* tanweer_pdc
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-10 10:03+0000\n"
+"PO-Revision-Date: 2026-07-10 10:03+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__deposit_state
+msgid " Deposit State"
+msgstr " حالة الإيداع"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__payment_Cheque_Guarantee
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__payment_Cheque_Guarantee
+msgid " Is Payment Cheque Guarantee"
+msgstr " هل شيك الدفع ضمان"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__line_invoice_partial
+msgid " partial payment"
+msgstr " دفعة جزئية"
+
+#. module: tanweer_pdc
+#: model:ir.actions.report,print_report_name:tanweer_pdc.action_report_receipt_voucher
+msgid "'Receipt Voucher - %s' % (object.name)"
+msgstr "'سند قبض - %s' % (object.name)"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_executive_dashboard_form
+msgid "<b>Cancelled</b>"
+msgstr "<b>ملغي</b>"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_executive_dashboard_form
+msgid "<b>On Hold</b>"
+msgstr "<b>معلق</b>"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_executive_dashboard_form
+msgid "<b>Registered</b>"
+msgstr "<b>مسجل</b>"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_executive_dashboard_form
+msgid "<b>Returned</b>"
+msgstr "<b>مرتجع</b>"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_executive_dashboard_form
+msgid "<b>Under Clearance</b>"
+msgstr "<b>قيد التحصيل</b>"
+
+#. module: tanweer_pdc
+#: model:mail.template,body_html:tanweer_pdc.tanweer_pdc_company_to_customer_notification_1
+msgid ""
+"<div style=\"line-height: 28px;\">\n"
+"            Dear <b><t t-out=\"object.partner_id.name\"></t></b>,<br>\n"
+"            This is a gentle remainder that your cheque reference no.<b><t t-out=\"object.reference\"></t></b> due on <b><t t-out=\"object.due_date\"></t></b>.<br>\n"
+"\t        <div>Thank you...</div>\n"
+"            </div>\n"
+"        "
+msgstr "<div style=\"line-height: 28px;\">\n            عزيزي <b><t t-out=\"object.partner_id.name\"></t></b>،<br>\n            هذا تذكير ودي بأن الشيك رقم المرجع <b><t t-out=\"object.reference\"></t></b> مستحق بتاريخ <b><t t-out=\"object.due_date\"></t></b>.<br>\n\t        <div>شكرًا لك...</div>\n            </div>\n        "
+
+#. module: tanweer_pdc
+#: model:mail.template,body_html:tanweer_pdc.tanweer_pdc_company_to_int_user_notification_1
+msgid ""
+"<div style=\"line-height: 28px;\">\n"
+"            Hello,<br>\n"
+"            <b><t t-out=\"object.partner_id.name\"></t></b><b>'s</b> cheuqe reference no.<b><t t-out=\"object.reference\"></t></b> due on <b><t t-out=\"object.due_date\"></t></b>.<br>\n"
+"            <a class=\"btn btn-primary\" role=\"button\" t-att-href=\"'%s'%object.env.context.get('customer_url')\">View Cheque</a><br>\n"
+"            <div>Thank you...</div>\n"
+"            </div>\n"
+"        "
+msgstr "<div style=\"line-height: 28px;\">\n            مرحبًا،<br>\n            <b><t t-out=\"object.partner_id.name\"></t></b><b>:</b> الشيك رقم المرجع <b><t t-out=\"object.reference\"></t></b> مستحق بتاريخ <b><t t-out=\"object.due_date\"></t></b>.<br>\n            <a class=\"btn btn-primary\" role=\"button\" t-att-href=\"'%s'%object.env.context.get('customer_url')\">عرض الشيك</a><br>\n            <div>شكرًا لك...</div>\n            </div>\n        "
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_executive_dashboard_form
+msgid "<i class=\"fa fa-dashboard\"/> PDC Control Center"
+msgstr "<i class=\"fa fa-dashboard\"/> مركز التحكم بالشيكات الآجلة"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_executive_dashboard_form
+msgid "<small>Receivable - Payable</small>"
+msgstr "<small>مقبوضات - مدفوعات</small>"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_executive_dashboard_form
+msgid ""
+"<span class=\"pdc-icon\"><i class=\"fa fa-balance-scale\"/></span><span "
+"class=\"pdc-title\">Net PDC Position</span>"
+msgstr "<span class=\"pdc-icon\"><i class=\"fa fa-balance-scale\"/></span><span class=\"pdc-title\">صافي مركز الشيكات الآجلة</span>"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_executive_dashboard_form
+msgid ""
+"<span class=\"pdc-icon\"><i class=\"fa fa-calendar\"/></span><span "
+"class=\"pdc-title\">Due This Week</span>"
+msgstr "<span class=\"pdc-icon\"><i class=\"fa fa-calendar\"/></span><span class=\"pdc-title\">المستحق هذا الأسبوع</span>"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_executive_dashboard_form
+msgid ""
+"<span class=\"pdc-icon\"><i class=\"fa fa-level-down\"/></span><span "
+"class=\"pdc-title\">Payable PDC Value</span>"
+msgstr "<span class=\"pdc-icon\"><i class=\"fa fa-level-down\"/></span><span class=\"pdc-title\">قيمة الشيكات الآجلة المستحقة الدفع</span>"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_executive_dashboard_form
+msgid ""
+"<span class=\"pdc-icon\"><i class=\"fa fa-line-chart\"/></span><span "
+"class=\"pdc-title\">Receivable PDC Value</span>"
+msgstr "<span class=\"pdc-icon\"><i class=\"fa fa-line-chart\"/></span><span class=\"pdc-title\">قيمة الشيكات الآجلة المستحقة القبض</span>"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_executive_dashboard_form
+msgid ""
+"<span class=\"pdc-icon\"><i class=\"fa fa-pause\"/></span><span class=\"pdc-"
+"title\">On Hold</span>"
+msgstr "<span class=\"pdc-icon\"><i class=\"fa fa-pause\"/></span><span class=\"pdc-title\">معلق</span>"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_executive_dashboard_form
+msgid ""
+"<span class=\"pdc-icon\"><i class=\"fa fa-shield\"/></span><span "
+"class=\"pdc-title\">Cheque Guarantee Exposure</span>"
+msgstr "<span class=\"pdc-icon\"><i class=\"fa fa-shield\"/></span><span class=\"pdc-title\">قيمة التعرض لشيكات الضمان</span>"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_executive_dashboard_form
+msgid ""
+"<span class=\"pdc-icon\"><i class=\"fa fa-undo\"/></span><span class=\"pdc-"
+"title\">Returned / Bounced</span>"
+msgstr "<span class=\"pdc-icon\"><i class=\"fa fa-undo\"/></span><span class=\"pdc-title\">مرتجع / مرفوض</span>"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_executive_dashboard_form
+msgid ""
+"<span class=\"pdc-icon\"><i class=\"fa fa-warning\"/></span><span "
+"class=\"pdc-title\">Overdue / Not Cleared</span>"
+msgstr "<span class=\"pdc-icon\"><i class=\"fa fa-warning\"/></span><span class=\"pdc-title\">متأخر / غير محصل</span>"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.receipt_voucher_document
+msgid "<span style=\"margin: 0 8px;\">|</span>"
+msgstr "<span style=\"margin: 0 8px;\">|</span>"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.receipt_voucher_document
+msgid "<strong style=\"color: #4a6fa5;\">No:</strong>"
+msgstr "<strong style=\"color: #4a6fa5;\">الرقم:</strong>"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.receipt_voucher_document
+msgid "<strong>Date:</strong>"
+msgstr "<strong>التاريخ:</strong>"
+
+#. module: tanweer_pdc
+#: model_terms:ir.actions.act_window,help:tanweer_pdc.tanweer_pdc_action_move_journal_line
+msgid ""
+"A journal entry consists of several journal items, each of which is either a debit or a credit\n"
+"                transaction."
+msgstr "يتكون قيد اليومية من عدة بنود، ويكون كل بند منها إما حركة مدينة أو دائنة."
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__account_move_ids
+msgid "Account Move"
+msgstr "حركة محاسبية"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تنسيق استثناء النشاط"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: tanweer_pdc
+#. odoo-javascript
+#: code:addons/tanweer_pdc/static/src/js/payment.xml:0
+#, python-format
+msgid "Add"
+msgstr "إضافة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__agent
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__agent
+msgid "Agent"
+msgstr "الوكيل"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.receipt_voucher_document
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "Amount :"
+msgstr "المبلغ:"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_invoice_to_reconcile__amount_residual
+#: model:ir.model.fields,field_description:tanweer_pdc.field_payment_to_reconcile__amount_residual
+msgid "Amount Due"
+msgstr "المبلغ المستحق"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__amount_in_word
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__amount_in_word
+msgid "Amount In Word"
+msgstr "المبلغ كتابةً"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_invoice_to_reconcile__amount_paid
+#: model:ir.model.fields,field_description:tanweer_pdc.field_payment_to_reconcile__amount_paid
+msgid "Amount Paid"
+msgstr "المبلغ المدفوع"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__total_amount_invoice_amount
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__total_amount_invoice_amount
+msgid "Amount Residual Invoice"
+msgstr "المبلغ المتبقي للفاتورة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_invoice_to_reconcile__amount_total
+#: model:ir.model.fields,field_description:tanweer_pdc.field_payment_to_reconcile__amount_total
+msgid "Amount Total"
+msgstr "إجمالي المبلغ"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "Amount in Word :"
+msgstr "المبلغ كتابةً:"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Amount must be greater than zero!"
+msgstr "يجب أن يكون المبلغ أكبر من صفر!"
+
+#. module: tanweer_pdc
+#. odoo-javascript
+#: code:addons/tanweer_pdc/static/src/js/payment.xml:0
+#, python-format
+msgid "Amount:"
+msgstr "المبلغ:"
+
+#. module: tanweer_pdc
+#: model:ir.model,name:tanweer_pdc.model_ir_attachment
+msgid "Attachment"
+msgstr "مرفق"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.sh_move_form_inherit
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_payment_form_view
+msgid "Attachments"
+msgstr "المرفقات"
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.ir_cron_partial_invoice_revenue_ir_actions_server
+msgid "Auto PDC Check Pass "
+msgstr "تمرير تلقائي للشيك الآجل "
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__available_payment_method_line_ids
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__available_payment_method_line_ids
+msgid "Available Payment Method Line"
+msgstr "بند طريقة الدفع المتاحة"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_tanweer_pdc_filter
+msgid "Bank"
+msgstr "البنك"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "Bank Account No  :"
+msgstr "رقم الحساب البنكي:"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__to_bank_journal_id
+msgid "Bank Account Transfer "
+msgstr "تحويل إلى حساب بنكي "
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_bank_customer_account__code
+msgid "Bank Code"
+msgstr "رمز البنك"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "Bank IBN :"
+msgstr "رقم الآيبان:"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_bank_customer_account__name
+msgid "Bank Name"
+msgstr "اسم البنك"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "Bank Name :"
+msgstr "اسم البنك:"
+
+#. module: tanweer_pdc
+#. odoo-javascript
+#: code:addons/tanweer_pdc/static/src/js/payment.xml:0
+#, python-format
+msgid "Bank Reference:"
+msgstr "مرجع البنك:"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/models/models.py:0
+#: code:addons/tanweer_pdc/models/models.py:0
+#, python-format
+msgid "Bank Transaction"
+msgstr "معاملة بنكية"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard__replacement_type__transfer
+msgid "Bank Transfer"
+msgstr "تحويل بنكي"
+
+#. module: tanweer_pdc
+#: model:ir.model,name:tanweer_pdc.model_bank_customer_account
+msgid "BankCustomerAccount"
+msgstr "حساب العميل البنكي"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.receipt_voucher_document
+msgid "Being"
+msgstr "وذلك عن"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard__state__cancel
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_payment_form_view
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_replace_wizard_form
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_wizard_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__cancelled_count
+msgid "Cancelled Count"
+msgstr "عدد الملغاة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__cancelled_value
+msgid "Cancelled Value"
+msgstr "قيمة الملغاة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_bank_statement_line__total_pdc_cancel
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_move__total_pdc_cancel
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__total_pdc_cancel
+msgid "Cancelled/Returned PDC"
+msgstr "الشيكات الآجلة الملغاة/المرتجعة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard__replacement_type__cash
+msgid "Cash"
+msgstr "نقدًا"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.receipt_voucher_document
+msgid "Cash / Cheque No"
+msgstr "نقدًا / رقم الشيك"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__check_cleared
+msgid "Check Cleared"
+msgstr "تم تحصيل الشيك"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Check endorsement journal in settings"
+msgstr "تحقق من يومية تظهير الشيكات في الإعدادات"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__bank_id
+msgid "Cheque Bank"
+msgstr "بنك الشيك"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__due_date
+msgid "Cheque Date"
+msgstr "تاريخ الشيك"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Cheque Endorsement"
+msgstr "تظهير الشيك"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__attachment_ids
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__attachment_ids
+msgid "Cheque Image"
+msgstr "صورة الشيك"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__reference
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__reference
+msgid "Cheque Reference"
+msgstr "مرجع الشيك"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_executive_dashboard_form
+msgid "Cheques"
+msgstr "الشيكات"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard__state__pass
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_payment_form_view
+msgid "Clearance"
+msgstr "التحصيل"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__clearance_count
+msgid "Clearance Count"
+msgstr "عدد قيد التحصيل"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__clearance_value
+msgid "Clearance Value"
+msgstr "قيمة قيد التحصيل"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_bank_statement_line__total_pdc_received
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_move__total_pdc_received
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__total_pdc_received
+msgid "Cleared PDC"
+msgstr "الشيكات الآجلة المحصلة"
+
+#. module: tanweer_pdc
+#: model:ir.model,name:tanweer_pdc.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.action_confirm_payment_pdc_Words_partner
+msgid "Compute List Amount Words "
+msgstr "احتساب المبلغ كتابةً "
+
+#. module: tanweer_pdc
+#: model:ir.model,name:tanweer_pdc.model_res_config_settings
+msgid "Config Settings"
+msgstr "تهيئة الإعدادات "
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.account_payment_reco_line
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_replace_wizard_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.action_confirm_payment_pdc_partner_partial
+msgid "Confirm Parsial "
+msgstr "تأكيد الجزئي "
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.action_confirm_payment_invoice_partial
+msgid "Confirm Partial"
+msgstr "تأكيد الجزئي"
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.action_confirm_payment_invoice_partner
+msgid "Confirm Partner"
+msgstr "تأكيد الشريك"
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.action_confirm_payment_pdc_partner
+msgid "Confirm Partner "
+msgstr "تأكيد الشريك "
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.action_confirm_payment_invoice
+msgid "Confirm Payment Cash"
+msgstr "تأكيد الدفع النقدي"
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.action_confirm_payment_pdc_post
+msgid "Confirm Payment PDC "
+msgstr "تأكيد دفع الشيك الآجل "
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.action_confirm_payment_pdc
+msgid "Confirm Register PDC "
+msgstr "تأكيد تسجيل الشيك الآجل "
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_wizard_form
+msgid "Create PDC Payment"
+msgstr "إنشاء دفعة شيك آجل"
+
+#. module: tanweer_pdc
+#: model_terms:ir.actions.act_window,help:tanweer_pdc.tanweer_pdc_action_move_journal_line
+msgid "Create a journal entry"
+msgstr "إنشاء قيد يومية"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_bank_customer_account__create_uid
+#: model:ir.model.fields,field_description:tanweer_pdc.field_invoice_to_reconcile__create_uid
+#: model:ir.model.fields,field_description:tanweer_pdc.field_payment_to_reconcile__create_uid
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__create_uid
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_replace_wizard__create_uid
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__create_uid
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__create_uid
+msgid "Created by"
+msgstr "أنشأ بواسطة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_bank_customer_account__create_date
+#: model:ir.model.fields,field_description:tanweer_pdc.field_invoice_to_reconcile__create_date
+#: model:ir.model.fields,field_description:tanweer_pdc.field_payment_to_reconcile__create_date
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__create_date
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_replace_wizard__create_date
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__create_date
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_invoice_to_reconcile__currency_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_payment_to_reconcile__currency_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__currency_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__currency_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_account_setting_inherit
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_tanweer_pdc_filter
+msgid "Customer"
+msgstr "العميل"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__is_cust_due_notify
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__is_cust_due_notify
+msgid "Customer Due Notification"
+msgstr "إشعار استحقاق العميل"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_tanweer_pdc_filter
+msgid "Customer Payments"
+msgstr "مدفوعات العملاء"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_invoice_to_reconcile__partner_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_payment_to_reconcile__partner_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__partner_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__partner_id
+msgid "Customer/Vendor"
+msgstr "العميل/المورد"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "Date :"
+msgstr "التاريخ:"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__date_from
+msgid "Date From"
+msgstr "من تاريخ"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__date_to
+msgid "Date To"
+msgstr "إلى تاريخ"
+
+#. module: tanweer_pdc
+#. odoo-javascript
+#: code:addons/tanweer_pdc/static/src/js/payment.xml:0
+#, python-format
+msgid "Date:"
+msgstr "التاريخ:"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Debit or credit move is not valid for returned."
+msgstr "الحركة المدينة أو الدائنة غير صالحة للإرجاع."
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Debit or credit move is not valid for this action."
+msgstr "الحركة المدينة أو الدائنة غير صالحة لهذا الإجراء."
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__account_payment__deposit_state__deposit
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.account_payment_reco_line
+msgid "Deposit"
+msgstr "إيداع"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__deposit_move_id
+msgid "Deposit Move"
+msgstr "حركة الإيداع"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.account_payment_reco_line
+msgid "Deposit To Bank"
+msgstr "إيداع في البنك"
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.server_action_payment_deposit_to_bank2
+msgid "Deposit to Bank"
+msgstr "إيداع في البنك"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__deposited_credit
+msgid "Deposited Credit"
+msgstr "الدائن المودع"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__deposited_debit
+msgid "Deposited Debit"
+msgstr "المدين المودع"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_bank_customer_account__display_name
+#: model:ir.model.fields,field_description:tanweer_pdc.field_invoice_to_reconcile__display_name
+#: model:ir.model.fields,field_description:tanweer_pdc.field_payment_to_reconcile__display_name
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__display_name
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_replace_wizard__display_name
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__display_name
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__done_date
+msgid "Done Date"
+msgstr "تاريخ الإنجاز"
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.ir_cron_done_pcd_cheque_ir_actions_server
+msgid "Done PDC Cheque"
+msgstr "شيك آجل منجز"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard__state__draft
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard_transient__state__draft
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_tanweer_pdc_filter
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "Due Amount"
+msgstr "المبلغ المستحق"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__due_date
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_tanweer_pdc_filter
+msgid "Due Date"
+msgstr "تاريخ الاستحقاق"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_account_setting_inherit
+msgid "Due Notification"
+msgstr "إشعار الاستحقاق"
+
+#. module: tanweer_pdc
+#: model:mail.template,name:tanweer_pdc.tanweer_pdc_company_to_customer_notification_1
+msgid "Due Notification From Company To Customer"
+msgstr "إشعار استحقاق من الشركة إلى العميل"
+
+#. module: tanweer_pdc
+#: model:mail.template,name:tanweer_pdc.tanweer_pdc_company_to_int_user_notification_1
+msgid "Due Notification From Company To Internal User Customer"
+msgstr "إشعار استحقاق من الشركة إلى المستخدم الداخلي للعميل"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__due_week_count
+msgid "Due Week Count"
+msgstr "عدد المستحق هذا الأسبوع"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__due_week_value
+msgid "Due Week Value"
+msgstr "قيمة المستحق هذا الأسبوع"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__endorse_partner_id
+msgid "Endorse to Partner"
+msgstr "تظهير إلى شريك"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Endorse to partner must not be the same partner"
+msgstr "يجب ألا يكون الشريك المُظهَّر إليه هو نفس الشريك"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__endorsement_cheque
+msgid "Endorsement Cheque"
+msgstr "شيك مُظهَّر"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__endorsement_journal_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__endorsement_journal_id
+msgid "Endorsement Journal"
+msgstr "يومية التظهير"
+
+#. module: tanweer_pdc
+#. odoo-javascript
+#: code:addons/tanweer_pdc/static/src/js/payment.xml:0
+#, python-format
+msgid "Exchange Difference"
+msgstr "فرق سعر الصرف"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,help:tanweer_pdc.field_pdc_wizard__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: tanweer_pdc
+#: model:mail.template,subject:tanweer_pdc.tanweer_pdc_company_to_customer_notification_1
+#: model:mail.template,subject:tanweer_pdc.tanweer_pdc_company_to_int_user_notification_1
+msgid "Gentle Remainder"
+msgstr "تذكير ودي"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_tanweer_pdc_filter
+msgid "Group By"
+msgstr "تجميع حسب"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__guarantee_count
+msgid "Guarantee Count"
+msgstr "عدد شيكات الضمان"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__guarantee_value
+msgid "Guarantee Value"
+msgstr "قيمة شيكات الضمان"
+
+#. module: tanweer_pdc
+#. odoo-javascript
+#: code:addons/tanweer_pdc/static/src/js/payment.xml:0
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.sh_move_form_inherit
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_payment_form_view
+#, python-format
+msgid "HOLD"
+msgstr "تعليق"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__has_message
+msgid "Has Message"
+msgstr "توجد رسالة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard__state__hold
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard_transient__state__hold
+msgid "Hold"
+msgstr "تعليق"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__hold_count
+msgid "Hold Count"
+msgstr "عدد المعلقة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__hold_value
+msgid "Hold Value"
+msgstr "قيمة المعلقة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_bank_customer_account__id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_invoice_to_reconcile__id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_payment_to_reconcile__id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_replace_wizard__id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,help:tanweer_pdc.field_pdc_wizard__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للإشارة إلى نشاط استثنائي."
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,help:tanweer_pdc.field_pdc_wizard__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "عند التحديد، توجد رسائل جديدة تتطلب انتباهك."
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,help:tanweer_pdc.field_pdc_wizard__message_has_error
+#: model:ir.model.fields,help:tanweer_pdc.field_pdc_wizard__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "عند التحديد، توجد رسائل بها خطأ في التسليم."
+
+#. module: tanweer_pdc
+#. odoo-javascript
+#: code:addons/tanweer_pdc/static/src/js/payment.xml:0
+#, python-format
+msgid "Info"
+msgstr "معلومات"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid ""
+"Invalid operation: Debit or credit move is not allowed for this action."
+msgstr "عملية غير صالحة: لا يُسمح بحركة مدينة أو دائنة لهذا الإجراء."
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__invoice_ids
+msgid "Invoice"
+msgstr "فاتورة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__invoice_amount
+msgid "Invoice Amount"
+msgstr "مبلغ الفاتورة"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "Invoice Date"
+msgstr "تاريخ الفاتورة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_invoice_to_reconcile__invoice_date_due
+#: model:ir.model.fields,field_description:tanweer_pdc.field_payment_to_reconcile__invoice_date_due
+msgid "Invoice Date Due"
+msgstr "تاريخ استحقاق الفاتورة"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "Invoice No."
+msgstr "رقم الفاتورة"
+
+#. module: tanweer_pdc
+#: model:ir.model,name:tanweer_pdc.model_invoice_to_reconcile
+#: model:ir.model,name:tanweer_pdc.model_payment_to_reconcile
+msgid "Invoice To Reconcile"
+msgstr "الفاتورة المطلوب تسويتها"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__invoice_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__invoice_id
+msgid "Invoice/Bill"
+msgstr "فاتورة عميل/مورد"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_invoice_to_reconcile__invoice_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_payment_to_reconcile__invoice_id
+msgid "Invoice_id"
+msgstr "معرّف الفاتورة"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.account_payment_reco_line
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_payment_form_view
+msgid "Invoices/Bills Partial payment"
+msgstr "دفعة جزئية للفواتير"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_bank_statement_line__is_boolean
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_move__is_boolean
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__is_boolean
+msgid "Is Boolean"
+msgstr "قيمة منطقية"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_tanweer_pdc_filter
+msgid "Journal"
+msgstr "اليومية"
+
+#. module: tanweer_pdc
+#: model:ir.actions.act_window,name:tanweer_pdc.tanweer_pdc_action_move_journal_line
+msgid "Journal Entries"
+msgstr "قيود اليومية"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/models/models.py:0
+#: code:addons/tanweer_pdc/models/models.py:0
+#: model:ir.model,name:tanweer_pdc.model_account_move
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_payment_form_view
+#, python-format
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: tanweer_pdc
+#. odoo-javascript
+#: code:addons/tanweer_pdc/static/src/js/payment.js:0
+#: code:addons/tanweer_pdc/static/src/js/payment.xml:0
+#, python-format
+msgid "Journal Entry Info"
+msgstr "معلومات قيد اليومية"
+
+#. module: tanweer_pdc
+#: model:ir.model,name:tanweer_pdc.model_account_move_line
+msgid "Journal Item"
+msgstr "عنصر اليومية"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_payment_form_view
+msgid "Journal Items"
+msgstr "بنود اليومية"
+
+#. module: tanweer_pdc
+#. odoo-javascript
+#: code:addons/tanweer_pdc/static/src/js/payment.xml:0
+#, python-format
+msgid "Journal:"
+msgstr "اليومية:"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_bank_customer_account__write_uid
+#: model:ir.model.fields,field_description:tanweer_pdc.field_invoice_to_reconcile__write_uid
+#: model:ir.model.fields,field_description:tanweer_pdc.field_payment_to_reconcile__write_uid
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__write_uid
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_replace_wizard__write_uid
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__write_uid
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_bank_customer_account__write_date
+#: model:ir.model.fields,field_description:tanweer_pdc.field_invoice_to_reconcile__write_date
+#: model:ir.model.fields,field_description:tanweer_pdc.field_payment_to_reconcile__write_date
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__write_date
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_replace_wizard__write_date
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__write_date
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/models/models.py:0
+#, python-format
+msgid "Less Payment"
+msgstr "ناقص الدفعة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,help:tanweer_pdc.field_pdc_wizard__payment_method_line_id
+#: model:ir.model.fields,help:tanweer_pdc.field_pdc_wizard_transient__payment_method_line_id
+msgid ""
+"Manual: Pay or Get paid by any method outside of Odoo.\n"
+"Payment Providers: Each payment provider has its own Payment Method. Request a transaction on/to a card thanks to a payment token saved by the partner when buying or subscribing online.\n"
+"Check: Pay bills by check and print it from Odoo.\n"
+"Batch Deposit: Collect several customer checks at once generating and submitting a batch deposit to your bank. Module account_batch_payment is necessary.\n"
+"SEPA Credit Transfer: Pay in the SEPA zone by submitting a SEPA Credit Transfer file to your bank. Module account_sepa is necessary.\n"
+"SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your partner will have granted to you. Module account_sepa is necessary.\n"
+msgstr "يدوي: ادفع أو استلم المدفوعات بأي طريقة خارج أودو.\nمزودو الدفع: لكل مزود دفع طريقة دفع خاصة به. اطلب معاملة من/إلى بطاقة باستخدام رمز دفع محفوظ لدى الشريك عند الشراء أو الاشتراك عبر الإنترنت.\nشيك: ادفع الفواتير بشيك واطبعه من أودو.\nإيداع دفعي: اجمع عدة شيكات عملاء دفعة واحدة مع إنشاء إيداع دفعي وإرساله إلى البنك. يلزم تثبيت وحدة account_batch_payment.\nتحويل ائتماني SEPA: ادفع داخل منطقة SEPA بإرسال ملف تحويل ائتماني SEPA إلى البنك. يلزم تثبيت وحدة account_sepa.\nخصم مباشر SEPA: استلم المدفوعات داخل منطقة SEPA استنادًا إلى تفويض يمنحه لك الشريك. يلزم تثبيت وحدة account_sepa.\n"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__memo
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__memo
+msgid "Memo"
+msgstr "البيان"
+
+#. module: tanweer_pdc
+#. odoo-javascript
+#: code:addons/tanweer_pdc/static/src/js/payment.xml:0
+#, python-format
+msgid "Memo:"
+msgstr "البيان:"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: tanweer_pdc
+#: model:account.journal,name:tanweer_pdc.account_journal_misc
+msgid "Miscellaneous Deposit To Bank"
+msgstr "إيداع متنوع في البنك"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__misc_journal_id
+msgid "Miscellaneous Journal"
+msgstr "يومية متنوعة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__name
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__name
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_tanweer_pdc_filter
+msgid "Name"
+msgstr "الاسم"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__bank_Cheque
+msgid "Name Bank Cheque"
+msgstr "اسم بنك الشيك"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__net_position
+msgid "Net Position"
+msgstr "صافي المركز"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "New"
+msgstr "جديد"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard__replacement_type__new_check
+msgid "New Check"
+msgstr "شيك جديد"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث تقويم النشاط التالي"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__notify_on_1
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__notify_on_1
+msgid "Notify On 1"
+msgstr "الإشعار الأول"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__notify_on_2
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__notify_on_2
+msgid "Notify On 2"
+msgstr "الإشعار الثاني"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__notify_on_3
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__notify_on_3
+msgid "Notify On 3"
+msgstr "الإشعار الثالث"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__notify_on_4
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__notify_on_4
+msgid "Notify On 4"
+msgstr "الإشعار الرابع"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__notify_on_5
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__notify_on_5
+msgid "Notify On 5"
+msgstr "الإشعار الخامس"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__notify_on_1_vendor
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__notify_on_1_vendor
+msgid "Notify on 1"
+msgstr "الإشعار الأول"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__notify_on_2_vendor
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__notify_on_2_vendor
+msgid "Notify on 2"
+msgstr "الإشعار الثاني"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__notify_on_3_vendor
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__notify_on_3_vendor
+msgid "Notify on 3"
+msgstr "الإشعار الثالث"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__notify_on_4_vendor
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__notify_on_4_vendor
+msgid "Notify on 4"
+msgstr "الإشعار الرابع"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__notify_on_5_vendor
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__notify_on_5_vendor
+msgid "Notify on 5"
+msgstr "الإشعار الخامس"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__is_notify_to_customer
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__is_notify_to_customer
+msgid "Notify to Customer"
+msgstr "إشعار العميل"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__is_notify_to_user
+msgid "Notify to Internal User"
+msgstr "إشعار المستخدم الداخلي"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__is_notify_to_user
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__is_notify_to_user_vendor
+msgid "Notify to Internal User "
+msgstr "إشعار المستخدم الداخلي "
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__is_notify_to_vendor
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__is_notify_to_vendor
+msgid "Notify to Vendor"
+msgstr "إشعار المورد"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__is_notify_to_user_vendor
+msgid "Notify to internal User"
+msgstr "إشعار المستخدم الداخلي"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,help:tanweer_pdc.field_pdc_wizard__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,help:tanweer_pdc.field_pdc_wizard__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Only  return and register state PDC can be cancel"
+msgstr "يمكن إلغاء الشيك الآجل فقط عندما تكون حالته مرتجعًا أو مسجلًا"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Only  return and register state PDC can be reset to draft"
+msgstr "يمكن إعادة الشيك الآجل إلى المسودة فقط عندما تكون حالته مرتجعًا أو مسجلًا"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Only Draft state PDC check can switch to Register state!"
+msgstr "يمكن نقل الشيك الآجل إلى حالة مسجل فقط عندما يكون في حالة مسودة!"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Only Register state PDC check can switch to return state!"
+msgstr "يمكن نقل الشيك الآجل إلى حالة مرتجع فقط عندما يكون في حالة مسجل!"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/models/models.py:0
+#, python-format
+msgid "Outstanding credits"
+msgstr "الدائن المستحق"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/models/models.py:0
+#, python-format
+msgid "Outstanding debits"
+msgstr "المدين المستحق"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__overdue_count
+msgid "Overdue Count"
+msgstr "عدد المتأخرة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__overdue_value
+msgid "Overdue Value"
+msgstr "قيمة المتأخرة"
+
+#. module: tanweer_pdc
+#. odoo-javascript
+#: code:addons/tanweer_pdc/static/src/js/payment.xml:0
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.sh_move_form_inherit
+#, python-format
+msgid "PASS"
+msgstr "تمرير"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__pdc_vendor
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__pdc_vendor
+msgid "PDC Account for Vendor"
+msgstr "حساب الشيكات الآجلة للمورد"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__pdc_vendor_hold
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__pdc_vendor_hold
+msgid "PDC Account for Vendor Hold"
+msgstr "حساب تعليق الشيكات الآجلة للمورد"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__pdc_vendor_pass
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__pdc_vendor_pass
+msgid "PDC Account for Vendor Pass"
+msgstr "حساب تمرير الشيكات الآجلة للمورد"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__pdc_vendor_pass
+msgid "PDC Account for Vendor Pass "
+msgstr "حساب تمرير الشيكات الآجلة للمورد "
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__pdc_vendor_return
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__pdc_vendor_return
+msgid "PDC Account for Vendor Return"
+msgstr "حساب إرجاع الشيكات الآجلة للمورد"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__pdc_customer
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__pdc_customer
+msgid "PDC Account for customer"
+msgstr "حساب الشيكات الآجلة للعميل"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__pdc_customer_hold
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__pdc_customer_hold
+msgid "PDC Account for customer Hold "
+msgstr "حساب تعليق الشيكات الآجلة للعميل "
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__pdc_customer_pass
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__pdc_customer_pass
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__pdc_customer_pass
+msgid "PDC Account for customer Pass "
+msgstr "حساب تمرير الشيكات الآجلة للعميل "
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__pdc_customer_return
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__pdc_customer_return
+msgid "PDC Account for customer Return "
+msgstr "حساب إرجاع الشيكات الآجلة للعميل "
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.pdc_cheque_due_date_notify_customer_ir_actions_server
+msgid "PDC Cheque Due Date Notification Customer"
+msgstr "إشعار العميل بتاريخ استحقاق الشيك الآجل"
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.pdc_cheque_due_date_notify_vendor_ir_actions_server
+msgid "PDC Cheque Due Date Notification Vendor"
+msgstr "إشعار المورد بتاريخ استحقاق الشيك الآجل"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/models/pdc_dashboard.py:0
+#, python-format
+msgid "PDC Control Center"
+msgstr "مركز التحكم بالشيكات الآجلة"
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.ir_cron_pdc_notification_ir_actions_server
+msgid "PDC Create Notification"
+msgstr "إشعار إنشاء شيك آجل"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_account_setting_inherit
+msgid "PDC Customer Account"
+msgstr "حساب شيكات العملاء الآجلة"
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.ir_cron_pdc_delete_notification_ir_actions_server
+msgid "PDC Delete Notification"
+msgstr "إشعار حذف شيك آجل"
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.action_pdc_executive_dashboard_server
+#: model:ir.model,name:tanweer_pdc.model_pdc_executive_dashboard
+#: model:ir.ui.menu,name:tanweer_pdc.menu_pdc_executive_dashboard
+msgid "PDC Executive Dashboard"
+msgstr "لوحة المتابعة التنفيذية للشيكات الآجلة"
+
+#. module: tanweer_pdc
+#: model:ir.ui.menu,name:tanweer_pdc.menu_pdc_payments_receivable
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.sh_move_form_inherit
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_payment_form_view
+msgid "PDC Payment"
+msgstr "دفعة شيك آجل"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/models/pdc_dashboard.py:0
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_bank_statement_line__pdc_payment_count
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_bank_statement_line__pdc_payment_ids
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_move__pdc_payment_count
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_move__pdc_payment_ids
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__pdc_payment_count
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__pdc_payment_ids
+#: model:ir.ui.menu,name:tanweer_pdc.menu_pdc_payments_payable
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.sh_move_form_inherit
+#, python-format
+msgid "PDC Payments"
+msgstr "دفعات الشيكات الآجلة"
+
+#. module: tanweer_pdc
+#: model:ir.actions.report,name:tanweer_pdc.pdc_report
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "PDC Receipt Voucher"
+msgstr "سند قبض شيك آجل"
+
+#. module: tanweer_pdc
+#: model:ir.model,name:tanweer_pdc.model_pdc_replace_wizard
+msgid "PDC Replacement Wizard"
+msgstr "معالج استبدال الشيك الآجل"
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.action_confirm_payment_pdc_return
+msgid "PDC Returned"
+msgstr "شيك آجل مرتجع"
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.action_confirm_payment_pdc_draft
+msgid "PDC To Draft"
+msgstr "إعادة الشيك الآجل إلى المسودة"
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.ir_cron_pdc_update_notification_ir_actions_server
+msgid "PDC Update Notification"
+msgstr "إشعار تحديث شيك آجل"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_account_setting_inherit
+msgid "PDC Vendor Account"
+msgstr "حساب شيكات الموردين الآجلة"
+
+#. module: tanweer_pdc
+#: model:ir.actions.act_window,name:tanweer_pdc.action_pdc_wizard
+#: model:ir.model,name:tanweer_pdc.model_pdc_wizard
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_wizard_form
+msgid "PDC Wizard"
+msgstr "معالج الشيكات الآجلة"
+
+#. module: tanweer_pdc
+#: model:ir.model,name:tanweer_pdc.model_pdc_wizard_transient
+msgid "PDC Wizard Transient"
+msgstr "معالج مؤقت للشيكات الآجلة"
+
+#. module: tanweer_pdc
+#: model:ir.actions.act_window,name:tanweer_pdc.action_pdc_payments
+#: model:ir.actions.act_window,name:tanweer_pdc.action_pdc_payments_payable
+msgid "PDC payments"
+msgstr "دفعات الشيكات الآجلة"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "PV No. :"
+msgstr "رقم سند الدفع:"
+
+#. module: tanweer_pdc
+#. odoo-javascript
+#: code:addons/tanweer_pdc/static/src/js/payment.xml:0
+#, python-format
+msgid "Paid on"
+msgstr "تم الدفع في"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_invoice_to_reconcile__partial_amount
+#: model:ir.model.fields,field_description:tanweer_pdc.field_payment_to_reconcile__partial_amount
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "Partial Amount"
+msgstr "المبلغ الجزئي"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_tanweer_pdc_filter
+msgid "Partner"
+msgstr "الشريك"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard_transient__state__pass
+msgid "Pass"
+msgstr "تمرير"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__payable_count
+msgid "Payable Count"
+msgstr "عدد المستحق الدفع"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__payable_value
+msgid "Payable Value"
+msgstr "قيمة المستحق الدفع"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/models/models.py:0
+#: code:addons/tanweer_pdc/models/models.py:0
+#, python-format
+msgid "Payment"
+msgstr "الدفع"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__payment_amount
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__payment_amount
+msgid "Payment Amount"
+msgstr "مبلغ الدفع"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_tanweer_pdc_filter
+msgid "Payment Cheque Guarantee"
+msgstr "شيك دفع ضمان"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__payment_date
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__payment_date
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_tanweer_pdc_filter
+msgid "Payment Date"
+msgstr "تاريخ الدفع"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__payment_difference
+msgid "Payment Difference"
+msgstr "فرق الدفع"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_replace_wizard__journal_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__journal_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__journal_id
+msgid "Payment Journal"
+msgstr "يومية الدفع"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__payment_method_line_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__payment_method_line_id
+msgid "Payment Method"
+msgstr "طريقة الدفع"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_invoice_to_reconcile__payment_stats
+#: model:ir.model.fields,field_description:tanweer_pdc.field_payment_to_reconcile__payment_stats
+msgid "Payment Stats"
+msgstr "إحصائيات الدفع"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_invoice_to_reconcile__payment_type
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__payment_type
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__payment_type
+msgid "Payment Type"
+msgstr "نوع الدفع"
+
+#. module: tanweer_pdc
+#: model:ir.model,name:tanweer_pdc.model_account_payment
+msgid "Payments"
+msgstr "الدفعات"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_bank_statement_line__pdc_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_move__pdc_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_move_line__pdc_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__pdc_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_ir_attachment__pdc_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_replace_wizard__pdc_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_product_document__pdc_id
+msgid "Pdc"
+msgstr "شيك آجل"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_invoice_to_reconcile__pdc_reconcile_partial
+#: model:ir.model.fields,field_description:tanweer_pdc.field_payment_to_reconcile__pdc_reconcile_partial
+msgid "Pdc_reconcile_partial"
+msgstr "تسوية جزئية للشيك الآجل"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__account_payment__deposit_state__pending
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.account_payment_reco_line
+msgid "Pending"
+msgstr "معلق"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_bank_statement_line__total_pdc_pending
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_move__total_pdc_pending
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__total_pdc_pending
+msgid "Pending PDC"
+msgstr "شيكات آجلة معلقة"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Please Set PDC Hold Account for Customer!"
+msgstr "يرجى تعيين حساب تعليق الشيكات الآجلة للعميل!"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Please Set PDC Hold Account for Vendor!"
+msgstr "يرجى تعيين حساب تعليق الشيكات الآجلة للمورد!"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Please Set PDC Pass Account for Customer!"
+msgstr "يرجى تعيين حساب تمرير الشيكات الآجلة للعميل!"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Please Set PDC Pass Account for Vendor!"
+msgstr "يرجى تعيين حساب تمرير الشيكات الآجلة للمورد!"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Please Set PDC Return Account for Customer!"
+msgstr "يرجى تعيين حساب إرجاع الشيكات الآجلة للعميل!"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Please Set PDC Return Account for Vendor!"
+msgstr "يرجى تعيين حساب إرجاع الشيكات الآجلة للمورد!"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Please Set PDC payment account for Customer!"
+msgstr "يرجى تعيين حساب دفع الشيكات الآجلة للعميل!"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Please Set PDC payment account for Supplier!"
+msgstr "يرجى تعيين حساب دفع الشيكات الآجلة للمورد!"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Please set Done date For PDC Payment!"
+msgstr "يرجى تعيين تاريخ الإنجاز لدفعة الشيك الآجل!"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Please set Done date For PDC Payment! to Replaced!"
+msgstr "يرجى تعيين تاريخ الإنجاز لدفعة الشيك الآجل المراد استبداله!"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Please set Done date For PDC Payment! to hold chaque!"
+msgstr "يرجى تعيين تاريخ الإنجاز لدفعة الشيك الآجل المراد تعليقه!"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Please set Done date For PDC Payment! to returned!"
+msgstr "يرجى تعيين تاريخ الإنجاز لدفعة الشيك الآجل المراد إرجاعه!"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "Please specify a partner and a positive payment amount."
+msgstr "يرجى تحديد شريك ومبلغ دفع موجب."
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "Prepared By :"
+msgstr "أُعد بواسطة:"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__qr_code
+msgid "QR Code"
+msgstr "رابط URL لرمز QR "
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.receipt_voucher_document
+msgid "RECEIPT VOUCHER"
+msgstr "سند قبض"
+
+#. module: tanweer_pdc
+#. odoo-javascript
+#: code:addons/tanweer_pdc/static/src/js/payment.xml:0
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.sh_move_form_inherit
+#, python-format
+msgid "REPLACE"
+msgstr "استبدال"
+
+#. module: tanweer_pdc
+#. odoo-javascript
+#: code:addons/tanweer_pdc/static/src/js/payment.xml:0
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.sh_move_form_inherit
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_payment_form_view
+#, python-format
+msgid "RETURN"
+msgstr "إرجاع"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_executive_dashboard_form
+msgid "Real-time overview of Post Dated Cheques"
+msgstr "نظرة فورية على الشيكات الآجلة"
+
+#. module: tanweer_pdc
+#: model:ir.actions.report,name:tanweer_pdc.action_report_receipt_voucher
+msgid "Receipt Voucher"
+msgstr "سند قبض"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__receivable_count
+msgid "Receivable Count"
+msgstr "عدد المستحق القبض"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__receivable_value
+msgid "Receivable Value"
+msgstr "قيمة المستحق القبض"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard__payment_type__receive_money
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard_transient__payment_type__receive_money
+msgid "Receive Money"
+msgstr "استلام الأموال"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "Received By :"
+msgstr "استلم بواسطة:"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.receipt_voucher_document
+msgid "Received from Mr./Ms."
+msgstr "تم الاستلام من السيد/السيدة"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "Recived From :"
+msgstr "تم الاستلام من:"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.sh_move_form_inherit
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_payment_form_view
+msgid "Register"
+msgstr "تسجيل"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.sh_move_form_inherit
+msgid "Register PDC Cheque"
+msgstr "تسجيل شيك آجل"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard__state__registered
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard_transient__state__registered
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_tanweer_pdc_filter
+msgid "Registered"
+msgstr "مسجل"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__registered_count
+msgid "Registered Count"
+msgstr "عدد المسجلة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__registered_value
+msgid "Registered Value"
+msgstr "قيمة المسجلة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard__state__reverse
+msgid "Replace"
+msgstr "استبدال"
+
+#. module: tanweer_pdc
+#: model:ir.actions.act_window,name:tanweer_pdc.action_pdc_replace_wizard
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_payment_form_view
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_replace_wizard_form
+msgid "Replace PDC"
+msgstr "استبدال الشيك الآجل"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_replace_wizard__replace_type__transfer
+msgid "Replace with Bank Transfer"
+msgstr "استبدال بتحويل بنكي"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_replace_wizard__replace_type__cash
+msgid "Replace with Cash"
+msgstr "استبدال بنقد"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_replace_wizard__replace_type__new_check
+msgid "Replace with New Check"
+msgstr "استبدال بشيك جديد"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__account_move__state__replaced
+msgid "Replaced"
+msgstr "تم الاستبدال"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_replace_wizard__replacement_move_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__replacement_move_id
+msgid "Replacement Journal Entry"
+msgstr "قيد يومية الاستبدال"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_replace_wizard__replace_type
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__replacement_type
+msgid "Replacement Type"
+msgstr "نوع الاستبدال"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__activity_user_id
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__sh_user_ids
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__sh_user_ids
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__sh_user_ids_vendor
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__sh_user_ids_vendor
+msgid "Responsible User "
+msgstr "المستخدم المسؤول "
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard__state__returned
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard_transient__state__returned
+msgid "Returned"
+msgstr "مرتجع"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__returned_count
+msgid "Returned Count"
+msgstr "عدد المرتجعة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_executive_dashboard__returned_value
+msgid "Returned Value"
+msgstr "قيمة المرتجعة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "SN#"
+msgstr "الرقم التسلسلي"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_tanweer_pdc_filter
+msgid "Search PDC Payment"
+msgstr "البحث في دفعات الشيكات الآجلة"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_account_setting_inherit
+msgid "Select user to receive email notification."
+msgstr "حدد المستخدم الذي سيتلقى إشعار البريد الإلكتروني."
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard__payment_type__send_money
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard_transient__payment_type__send_money
+msgid "Send Money"
+msgstr "إرسال الأموال"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.receipt_voucher_document
+msgid "Stamp"
+msgstr "الختم"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__state
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard_transient__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "States must be same!"
+msgstr "يجب أن تكون الحالات متطابقة!"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_bank_statement_line__state
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_move__state
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__state
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_tanweer_pdc_filter
+msgid "Status"
+msgstr "الحالة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,help:tanweer_pdc.field_pdc_wizard__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "الحالة حسب الأنشطة\nمتأخر: تجاوز تاريخ الاستحقاق\nاليوم: تاريخ النشاط هو اليوم\nمخطط: أنشطة مستقبلية."
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "Tenancy Code :"
+msgstr "رمز الإيجار:"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "Tenancy Name :"
+msgstr "اسم المستأجر:"
+
+#. module: tanweer_pdc
+#: model:ir.model.constraint,message:tanweer_pdc.constraint_bank_customer_account_unique_code
+msgid "The bank code must be unique!"
+msgstr "يجب أن يكون رمز البنك فريدًا!"
+
+#. module: tanweer_pdc
+#: model:ir.model.constraint,message:tanweer_pdc.constraint_bank_customer_account_unique_name
+msgid "The bank name must be unique!"
+msgstr "يجب أن يكون اسم البنك فريدًا!"
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.action_confirm_payment_invoice_partner_draft
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_payment_form_view
+msgid "To Draft"
+msgstr "إلى مسودة"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.account_payment_reco_line
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_payment_form_view
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.tanweer_pdc_tree_form
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "Total Amount"
+msgstr "إجمالي المبلغ"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__total_amount_residual
+msgid "Total Amount Residual line"
+msgstr "إجمالي المبلغ المتبقي في السطر"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_bank_statement_line__total_pdc_payment
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_move__total_pdc_payment
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__total_pdc_payment
+msgid "Total PDC"
+msgstr "إجمالي الشيكات الآجلة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__total_partial
+msgid "Total Partial"
+msgstr "إجمالي الجزئي"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_invoice_to_reconcile__total_amount_residual
+msgid "Total residual Amount"
+msgstr "إجمالي المبلغ المتبقي"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,help:tanweer_pdc.field_pdc_wizard__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: tanweer_pdc
+#. odoo-javascript
+#: code:addons/tanweer_pdc/static/src/js/payment.xml:0
+#, python-format
+msgid "Unreconcile"
+msgstr "إلغاء التسوية"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_pdc_executive_dashboard_form
+msgid ""
+"Use Receivable PDC and Payable PDC menus for detailed operational control. "
+"KPIs are calculated directly from PDC records, not invoice payment widgets."
+msgstr "استخدم قائمتي الشيكات الآجلة المستحقة القبض والمستحقة الدفع للتحكم التشغيلي التفصيلي. تُحتسب مؤشرات الأداء مباشرة من سجلات الشيكات الآجلة وليس من عناصر دفع الفواتير."
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "Vendor Code :"
+msgstr "رمز المورد:"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_company__is_vendor_due_notify
+#: model:ir.model.fields,field_description:tanweer_pdc.field_res_config_settings__is_vendor_due_notify
+msgid "Vendor Due Notification"
+msgstr "إشعار استحقاق المورد"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.report_pdc_payment
+msgid "Vendor Name :"
+msgstr "اسم المورد:"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.view_tanweer_pdc_filter
+msgid "Vendor Payments"
+msgstr "مدفوعات الموردين"
+
+#. module: tanweer_pdc
+#. odoo-javascript
+#: code:addons/tanweer_pdc/static/src/js/payment.xml:0
+#, python-format
+msgid "View"
+msgstr "عرض"
+
+#. module: tanweer_pdc
+#: model_terms:ir.ui.view,arch_db:tanweer_pdc.account_payment_reco_line
+msgid "View Transfer Journal"
+msgstr "عرض يومية التحويل"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع الإلكتروني"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,help:tanweer_pdc.field_pdc_wizard__website_message_ids
+msgid "Website communication history"
+msgstr "سجل مراسلات الموقع الإلكتروني"
+
+#. module: tanweer_pdc
+#. odoo-python
+#: code:addons/tanweer_pdc/wizard/pdc_payment.py:0
+#, python-format
+msgid "You can only delete draft state PDC"
+msgstr "يمكنك حذف الشيك الآجل فقط عندما يكون في حالة مسودة"
+
+#. module: tanweer_pdc
+#. odoo-javascript
+#: code:addons/tanweer_pdc/static/src/js/payment.xml:0
+#, python-format
+msgid "assign to invoice"
+msgstr "إسناد إلى فاتورة"
+
+#. module: tanweer_pdc
+#: model:ir.actions.server,name:tanweer_pdc.action_confirm_invoice_payment
+msgid "confirm Invoice"
+msgstr "تأكيد الفاتورة"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_account_payment__transfer_journal
+msgid "journal Transfer "
+msgstr "تحويل اليومية "
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__copied_pdc_id
+msgid "old PDC"
+msgstr "الشيك الآجل القديم"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields,field_description:tanweer_pdc.field_pdc_wizard__line_invoice_partial
+msgid "partial payment"
+msgstr "دفعة جزئية"
+
+#. module: tanweer_pdc
+#. odoo-javascript
+#: code:addons/tanweer_pdc/static/src/js/payment.xml:0
+#, python-format
+msgid "ref"
+msgstr "المرجع"
+
+#. module: tanweer_pdc
+#: model:ir.model.fields.selection,name:tanweer_pdc.selection__pdc_wizard_transient__state__replace
+msgid "replace"
+msgstr "استبدال"

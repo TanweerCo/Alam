@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="view_vat_registration_form" model="ir.ui.view">
+    <field name="name">vat.registration.form</field>
+    <field name="model">vat.registration</field>
+    <field name="arch" type="xml">
+    <form>
+        <header>
+                <field name="status" widget="statusbar"/>
+               <!--  <button string="Set To Draft" name="set_to_draft" type="object" class="oe_highlight"
+                    invisible="status  in  ('draft')" /> -->
+                <button string="Done" name="set_to_done" type="object" class="oe_highlight"
+                    invisible="status  in  ('done')"/>
+        </header>
+        <sheet>
+            <div class="oe_title">
+                <h1>
+                    <field name="trn" readonly="1"/>
+                </h1>
+            </div>
+        <group>
+            <group>
+                 
+                <field name="tax_type" readonly="status != 'draft'"/>
+                <field name="creation_date" readonly="status != 'draft'" invisible="tax_type  !=  'vat'"/>
+                <field name="company_vat"/>
+                <field name="company_corprate_tax"/>
+                
+                
+                <!-- <field name="basic_rate_supplies_emirate"/> -->
+            </group>
+            <group>
+                
+                <field name="legal_name_english"/>
+                <field name="legal_name_arabic"/>
+                <field name="effective_reg_date"/>
+               
+            </group>
+        </group>
+        <group>
+            <group string="Quarter Start Date">
+          
+                    <field name="vat_due_date_q1" readonly="status != 'draft'" invisible="tax_type  !=  'vat'"/>
+                    <field name="vat_due_date_q2" readonly="status != 'draft'" invisible="tax_type  !=  'vat'"/>
+                    <field name="vat_due_date_q3" readonly="status != 'draft'" invisible="tax_type  !=  'vat'"/>
+                    <field name="vat_due_date_q4" readonly="status != 'draft'" invisible="tax_type  !=  'vat'"/>
+              
+              
+            </group>
+        
+            <group string="Quarter End Date">
+                    <field name="vat_due_date_q1_end" readonly="status != 'draft'" invisible="tax_type  !=  'vat'"/>
+                    <field name="vat_due_date_q2_end" readonly="status != 'draft'" invisible="tax_type  !=  'vat'"/>
+                    <field name="vat_due_date_q3_end" readonly="status != 'draft'" invisible="tax_type  !=  'vat'"/>
+                    <field name="vat_due_date_q4_end" readonly="status != 'draft'" invisible="tax_type  !=  'vat'"/>
+            </group>
+        </group>
+    </sheet>
+      <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids" options="{'post_refresh': 'recipients'}"/>
+                    </div>
+</form>
+    </field>
+</record>
+
+    <record id="view_vat_registration_tree" model="ir.ui.view">
+        <field name="name">vat.registration.tree</field>
+        <field name="model">vat.registration</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="trn"/>
+                <field name="legal_name_english"/>
+                <field name="tax_type"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_vat_registration" model="ir.actions.act_window">
+        <field name="name">VAT Registration</field>
+        <field name="res_model">vat.registration</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_vat_registration"
+              name="VAT Registration"
+              action="action_vat_registration"
+              parent="menu_corporate_tax_parent"
+              sequence="1"/>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version ="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="pdc_cheque_due_date_notify_customer" model="ir.cron">
+        <field name="name">PDC Cheque Due Date Notification Customer</field>
+        <field name="model_id" ref="tanweer_pdc.model_pdc_wizard" />
+        <field name="state">code</field>
+        <field name="code">model.notify_customer_due_date()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall">False</field>
+
+    </record>
+    <record id="ir_cron_partial_invoice_revenue" model="ir.cron">
+            <field name="name">Auto PDC Check Pass </field>
+            <field name="model_id" ref="tanweer_pdc.model_pdc_wizard"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_job_action_check_pass()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="doall">False</field>
+        </record>
+</odoo>
+

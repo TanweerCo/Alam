@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- QWeb Report Template -->
+    <template id="report_vat_declaration_pdf_template">
+        <t t-call="web.external_layout">
+            <t t-set="company" t-value="res_company"/>
+            <div class="page" style="margin-top:-50px;">
+                            <main>
+                <h2 style="text-align: center; margin-bottom: 20px;">VAT Declaration Details</h2>
+
+                <table class="table table-sm mt32" style="width: 100%; border: 1px solid black; border-collapse: collapse;  font-size: 10px;">
+                    <thead>
+                        <tr style="background-color: #d3d3d3; text-align: center;">
+                            <th>Date</th>
+                            <th>Tax Description</th>
+                            <th>Entry Number</th>
+                            <th>Partner</th>
+                            <th>Journal</th>
+                            <th>Account</th>
+                            <th>Amount</th>
+                            <th>Tax </th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="total_tax" t-value="0.0"/>
+                        <t t-set="total_without_tax" t-value="0.0"/>
+                        <t t-set="total_amount" t-value="0.0"/>
+                        <t t-foreach="docs.move_line_ids" t-as="line">
+                            <tr>
+                                <td><t t-esc="line.date"/></td>
+                                <td><t t-esc="line.name"/></td>
+                                <td><t t-esc="line.move_name"/></td>
+                                <td><t t-esc="line.partner_id.name"/></td>
+                                <td><t t-esc="line.journal_id.name"/></td>
+                                <td><t t-esc="line.account_id.name"/></td>
+
+                                <td>
+                                    <t t-set="total_tax" t-value="total_tax + (line.tax_base_amount or 0.0)"/>
+                                    <t t-esc="'{:,.2f} AED'.format(line.tax_base_amount or 0.0)"/>
+                                </td>
+                                <td>
+                                    <t t-set="total_amount" t-value="total_amount + (line.debit or line.credit or 0.0)"/>
+                                    <t t-esc="'{:,.2f} AED'.format(line.debit or line.credit or 0.0)"/>
+                                </td>
+                                <td>
+                                    <t t-set="total_without_tax" t-value="total_without_tax + ((line.tax_base_amount or 0.0)+(line.debit or line.credit or 0.0))"/>
+                                    <t t-esc="'{:,.2f} AED'.format((line.tax_base_amount or 0.0) + (line.debit or line.credit or 0.0))"/>
+                                </td>
+                            </tr>
+                        </t>
+                        <tr style="font-weight: bold; background-color: #f0f0f0;">
+                            <td colspan="6" style="text-align: right;">TOTAL</td>
+                            <td><t t-esc="'{:,.2f} AED'.format(total_tax)"/></td>
+                            <td><t t-esc="'{:,.2f} AED'.format(total_amount)"/></td>
+                            <td><t t-esc="'{:,.2f} AED'.format(total_without_tax)"/></td>
+
+                        </tr>
+                    </tbody>
+                </table>
+                            </main>
+            </div>
+        </t>
+    </template>
+
+     <record id="paper_format_landscape_vat" model="report.paperformat">
+        <field name="name">A4 Landscape</field>
+        <field name="default">False</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+    </record>
+
+
+    <record id="report_vat_declaration_pdf" model="ir.actions.report">
+    <field name="name">VAT Declaration PDF</field>
+    <field name="model">vat.declaration.line</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">uae_vat_declaration.report_vat_declaration_pdf_template</field>
+    <field name="report_file">uae_vat_declaration.report_vat_declaration_pdf_template</field>
+    <field name="binding_model_id" ref="model_vat_declaration"/>
+        <field name="print_report_name">'VAT Declaration'</field>
+    <field name="binding_type">report</field>
+    <field name="paperformat_id" ref="paper_format_landscape_vat"/>
+</record>
+
+
+</odoo>

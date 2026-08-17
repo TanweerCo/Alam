@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_qb_cash_flow" model="ir.actions.report">
+        <field name="name">Statement of Cash Flows</field>
+        <field name="model">qb.cash.flow.statement</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">financial_reports.statement</field>
+        <field name="report_file">financial_reports.statement</field>
+        <field name="binding_model_id" ref="model_qb_cash_flow_statement"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="statement_document">
+        <!-- Use basic_layout to avoid Odoo's external header duplicating the company/logo.
+             Our own logo/title/user header is rendered below. -->
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <t t-set="currency" t-value="data['currency']"/>
+                <t t-set="show_prev" t-value="data['show_previous_year']"/>
+                <t t-set="current" t-value="data['current']"/>
+                <t t-set="previous" t-value="data['previous']"/>
+                <div class="row align-items-center mb16">
+                    <div class="col-3">
+                        <img t-att-src="'/web/image/res.company/%s/logo' % data['company'].id" style="max-height:70px;max-width:160px;"/>
+                    </div>
+                    <div class="col-6 text-center">
+                        <h3 t-esc="data['company'].name"/>
+                        <h4>Statement of Cash Flows</h4>
+                        <h5><span t-esc="data['date_from']"/> through <span t-esc="data['date_to']"/></h5>
+                    </div>
+                    <div class="col-3 text-end">
+                        <strong>User:</strong> <span t-esc="data['user'].name"/>
+                    </div>
+                </div>
+                <table class="table table-sm mt16">
+                    <thead>
+                        <tr>
+                            <th style="width:60px;">Sl No</th>
+                            <th></th>
+                            <th class="text-end">
+                                <span t-esc="data['date_from']"/> - <span t-esc="data['date_to']"/>
+                            </th>
+                            <th t-if="show_prev" class="text-end">
+                                <span t-esc="previous['date_from']"/> - <span t-esc="previous['date_to']"/>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="table-active">
+                            <td t-att-colspan="4 if show_prev else 3"><strong>OPERATING ACTIVITIES</strong></td>
+                        </tr>
+                        <tr>
+                            <td></td><td style="padding-left:25px;"><strong>Net Income</strong></td>
+                            <td class="text-end"><span t-esc="current['net_income']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                            <td t-if="show_prev" class="text-end"><span t-esc="previous['net_income']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                        </tr>
+                        <tr class="table-light">
+                            <td t-att-colspan="4 if show_prev else 3" style="padding-left:25px;"><strong>Adjustments to reconcile Net Income</strong></td>
+                        </tr>
+                        <tr class="table-light">
+                            <td t-att-colspan="4 if show_prev else 3" style="padding-left:40px;"><strong>to net cash provided by operations:</strong></td>
+                        </tr>
+                        <t t-if="data['operating_lines']">
+                            <tr t-foreach="data['operating_lines']" t-as="line">
+                                <td class="text-center"><span t-esc="line_index + 1"/></td>
+                                <td style="padding-left:55px;"><span t-esc="(line['code'] + ' ' + line['name']).strip()"/></td>
+                                <td class="text-end"><span t-esc="line.get('amount', 0.0)" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                                <td t-if="show_prev" class="text-end"><span t-esc="line.get('previous_amount', 0.0)" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                            </tr>
+                        </t>
+                        <t t-else="">
+                            <tr>
+                                <td></td><td style="padding-left:55px;">No records</td>
+                                <td class="text-end">0.00</td>
+                                <td t-if="show_prev" class="text-end">0.00</td>
+                            </tr>
+                        </t>
+                        <tr class="table-info">
+                            <td></td><td style="padding-left:25px;"><strong>Net cash provided by Operating Activities</strong></td>
+                            <td class="text-end"><strong><span t-esc="current['net_operating']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></strong></td>
+                            <td t-if="show_prev" class="text-end"><strong><span t-esc="previous['net_operating']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></strong></td>
+                        </tr>
+                        <tr class="table-active">
+                            <td t-att-colspan="4 if show_prev else 3"><strong>INVESTING ACTIVITIES</strong></td>
+                        </tr>
+                        <t t-if="data['investing_lines']">
+                            <tr t-foreach="data['investing_lines']" t-as="line">
+                                <td class="text-center"><span t-esc="line_index + 1"/></td>
+                                <td style="padding-left:55px;"><span t-esc="(line['code'] + ' ' + line['name']).strip()"/></td>
+                                <td class="text-end"><span t-esc="line.get('amount', 0.0)" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                                <td t-if="show_prev" class="text-end"><span t-esc="line.get('previous_amount', 0.0)" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                            </tr>
+                        </t>
+                        <t t-else="">
+                            <tr>
+                                <td></td><td style="padding-left:55px;">No records</td>
+                                <td class="text-end">0.00</td>
+                                <td t-if="show_prev" class="text-end">0.00</td>
+                            </tr>
+                        </t>
+                        <tr class="table-info">
+                            <td></td><td style="padding-left:25px;"><strong>Net cash provided by Investing Activities</strong></td>
+                            <td class="text-end"><strong><span t-esc="current['net_investing']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></strong></td>
+                            <td t-if="show_prev" class="text-end"><strong><span t-esc="previous['net_investing']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></strong></td>
+                        </tr>
+                        <tr class="table-active">
+                            <td t-att-colspan="4 if show_prev else 3"><strong>FINANCING ACTIVITIES</strong></td>
+                        </tr>
+                        <t t-if="data['financing_lines']">
+                            <tr t-foreach="data['financing_lines']" t-as="line">
+                                <td class="text-center"><span t-esc="line_index + 1"/></td>
+                                <td style="padding-left:55px;"><span t-esc="(line['code'] + ' ' + line['name']).strip()"/></td>
+                                <td class="text-end"><span t-esc="line.get('amount', 0.0)" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                                <td t-if="show_prev" class="text-end"><span t-esc="line.get('previous_amount', 0.0)" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                            </tr>
+                        </t>
+                        <t t-else="">
+                            <tr>
+                                <td></td><td style="padding-left:55px;">No records</td>
+                                <td class="text-end">0.00</td>
+                                <td t-if="show_prev" class="text-end">0.00</td>
+                            </tr>
+                        </t>
+                        <tr class="table-info">
+                            <td></td><td style="padding-left:25px;"><strong>Net cash provided by Financing Activities</strong></td>
+                            <td class="text-end"><strong><span t-esc="current['net_financing']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></strong></td>
+                            <td t-if="show_prev" class="text-end"><strong><span t-esc="previous['net_financing']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></strong></td>
+                        </tr>
+                        <tr class="table-info">
+                            <td></td><td style="padding-left:25px;"><strong>Net cash increase for period</strong></td>
+                            <td class="text-end"><strong><span t-esc="current['net_cash_increase']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></strong></td>
+                            <td t-if="show_prev" class="text-end"><strong><span t-esc="previous['net_cash_increase']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></strong></td>
+                        </tr>
+                        <tr>
+                            <td></td><td style="padding-left:25px;"><strong>Cash at beginning of period</strong></td>
+                            <td class="text-end"><strong><span t-esc="current['cash_beginning']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></strong></td>
+                            <td t-if="show_prev" class="text-end"><strong><span t-esc="previous['cash_beginning']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></strong></td>
+                        </tr>
+                        <tr class="table-info">
+                            <td></td><td style="padding-left:25px;"><strong>Cash at end of period</strong></td>
+                            <td class="text-end"><strong><span t-esc="current['cash_end']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></strong></td>
+                            <td t-if="show_prev" class="text-end"><strong><span t-esc="previous['cash_end']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+    <template id="statement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="financial_reports.statement_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

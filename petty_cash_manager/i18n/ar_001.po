@@ -1,0 +1,1687 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* petty_cash_manager
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-10 10:37+0000\n"
+"PO-Revision-Date: 2026-07-10 10:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__phone
+msgid " Mobile No "
+msgstr " رقم الهاتف المحمول "
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__account_move_line_ids
+msgid " account move line"
+msgstr " بند القيد المحاسبي"
+
+#. module: petty_cash_manager
+#: model:ir.actions.report,print_report_name:petty_cash_manager.action_report_petty_cash_ledger_pdf
+#: model:ir.actions.report,print_report_name:petty_cash_manager.action_report_petty_cash_ledger_xlsx
+msgid "'Petty Cash Ledger - %s' % (object.card_id.display_name)"
+msgstr "'دفتر أستاذ العهدة النثرية - %s' % (object.card_id.display_name)"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_payment_form
+msgid "<span class=\"o_stat_text\">View Journal</span>"
+msgstr "<span class=\"o_stat_text\">عرض دفتر اليومية</span>"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_payment_form
+msgid "<span>Draft</span>"
+msgstr "<span>مسودة</span>"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_ledger_pdf_template
+msgid "<strong>Employee:</strong>"
+msgstr "<strong>الموظف:</strong>"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_ledger_pdf_template
+msgid "<strong>Period:</strong>"
+msgstr "<strong>الفترة:</strong>"
+
+#. module: petty_cash_manager
+#. odoo-python
+#: code:addons/petty_cash_manager/models/petty_cach_request.py:0
+#, python-format
+msgid "A Petty Cash Request with this Petty Code already exists."
+msgstr "يوجد بالفعل طلب عهدة نثرية بهذا الرمز."
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+msgid "A/C Code"
+msgstr "رمز الحساب"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment_report
+msgid "A/C Name"
+msgstr "اسم الحساب"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__account_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_category__account_tax_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_ledger_wizard__account_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__account_id
+#, python-format
+msgid "Account"
+msgstr "الحساب"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__account_id
+msgid "Account "
+msgstr "الحساب "
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.report_product
+msgid "Account  :"
+msgstr "الحساب  :"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__account_code
+msgid "Account Code"
+msgstr "رمز الحساب"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.report_product
+msgid "Account Code  :"
+msgstr "رمز الحساب  :"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__account_move_id
+msgid "Account Move"
+msgstr "القيد المحاسبي"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__message_needaction
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__message_needaction
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__active
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_category__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__activity_ids
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__activity_ids
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__activity_exception_decoration
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__activity_exception_decoration
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__activity_state
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__activity_state
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__activity_type_icon
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__activity_type_icon
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "All Cards"
+msgstr "جميع البطاقات"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_ledger_wizard__target_move__all
+#, python-format
+msgid "All Entries"
+msgstr "جميع القيود"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "All Requests"
+msgstr "جميع الطلبات"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__amount
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__request_amount
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.PettyCashDashboardTemplate
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment_report
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+#, python-format
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.report_product
+msgid "Amount :"
+msgstr "المبلغ :"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_submission_form
+msgid "Amount Details"
+msgstr "تفاصيل المبلغ"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__amount
+msgid "Amount Without Tax"
+msgstr "المبلغ بدون ضريبة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__amount_in_words
+msgid "Amount in Words"
+msgstr "المبلغ كتابةً"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_card__account_id
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_ledger_wizard__account_id
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_request__account_id
+msgid "An petty cash account is petty cash"
+msgstr "حساب العهدة النثرية هو حساب عهدة نثرية"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__analytic_account_id
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment_report
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+msgid "Analytic Account"
+msgstr "الحساب التحليلي"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_request_form
+msgid "Applicant's Details"
+msgstr "بيانات مقدم الطلب"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#, python-format
+msgid "Apply"
+msgstr "تطبيق"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_submission__state__approved
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "Approved Requests"
+msgstr "الطلبات المعتمدة"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_category_test_category_search
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__message_attachment_count
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__message_attachment_count
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_account__balance
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_ledger_pdf_template
+#, python-format
+msgid "Balance"
+msgstr "الرصيد"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+msgid "CARD OPENING BALANCE"
+msgstr "الرصيد الافتتاحي للبطاقة"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_payment_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_payment__state__cancel
+msgid "Cancelled"
+msgstr "ملغى"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_card_form
+msgid "Card Details"
+msgstr "تفاصيل البطاقة"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "Cards"
+msgstr "البطاقات"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__category_id
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+msgid "Category"
+msgstr "الفئة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_category__code
+msgid "Category Code"
+msgstr "رمز الفئة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_category__name
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_category_test_category_form
+msgid "Category Name"
+msgstr "اسم الفئة"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "Click to open ledger"
+msgstr "انقر لفتح دفتر الأستاذ"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "Click to open submissions"
+msgstr "انقر لفتح التسويات"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__company_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__company_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_ledger_wizard__company_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__company_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__company_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_category__complete_name
+msgid "Complete Name"
+msgstr "الاسم الكامل"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_payment_form
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_request_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_payment__state__confirm
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_request__state__approved
+msgid "Confirmed"
+msgstr "مؤكد"
+
+#. module: petty_cash_manager
+#: model_terms:ir.actions.act_window,help:petty_cash_manager.action_petty_cash_category_test_category
+msgid "Create a new Petty Cash category"
+msgstr "إنشاء فئة عهدة نثرية جديدة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_account__create_uid
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__create_uid
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_category__create_uid
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__create_uid
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_ledger_wizard__create_uid
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__create_uid
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__create_uid
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_account__create_date
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__create_date
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_category__create_date
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__create_date
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_ledger_wizard__create_date
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__create_date
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__create_date
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_ledger_pdf_template
+#, python-format
+msgid "Credit"
+msgstr "دائن"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__currency_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_category__currency_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__currency_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__currency_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__currency_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__open_balance
+msgid "Current Balance"
+msgstr "الرصيد الحالي"
+
+#. module: petty_cash_manager
+#: model:ir.ui.menu,name:petty_cash_manager.menu_petty_cash_dashboard
+msgid "Dashboard"
+msgstr "لوحة المعلومات"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__date
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.PettyCashDashboardTemplate
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_ledger_pdf_template
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment_report
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+#, python-format
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+msgid "Date  :"
+msgstr "التاريخ  :"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_ledger_wizard__date_from
+msgid "Date From"
+msgstr "من تاريخ"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_ledger_wizard__date_to
+msgid "Date To"
+msgstr "إلى تاريخ"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_ledger_pdf_template
+#, python-format
+msgid "Debit"
+msgstr "مدين"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "Debit − Credit"
+msgstr "المدين − الدائن"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__description
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment_report
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+msgid "Description"
+msgstr "الوصف"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__discount
+msgid "Discount (%)"
+msgstr "الخصم (%)"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_account__display_name
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__display_name
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_category__display_name
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__display_name
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_ledger_wizard__display_name
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__display_name
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__display_name
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_payment__state__done
+msgid "Done"
+msgstr "تم"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_payment__state__draft
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_request__state__draft
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_submission__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__email
+msgid "Email "
+msgstr "البريد الإلكتروني "
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__employee_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_ledger_wizard__employee_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__employee_petty
+msgid "Employee"
+msgstr "الموظف"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#, python-format
+msgid "Employee / Card"
+msgstr "الموظف / البطاقة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__employee_petty
+msgid "Employee Approval"
+msgstr "اعتماد الموظف"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__employee_card
+msgid "Employee Card"
+msgstr "بطاقة الموظف"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_card_form
+msgid "Employee Details"
+msgstr "بيانات الموظف"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__employee_request
+msgid "Employee Request"
+msgstr "طلب الموظف"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+msgid "Employee Request :"
+msgstr "طلب الموظف :"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+msgid "Employee Submission :"
+msgstr "تسوية الموظف :"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__address
+msgid "Employee address "
+msgstr "عنوان الموظف "
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__employee_submission
+msgid "Employee submission"
+msgstr "تسوية الموظف"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#, python-format
+msgid "Error:"
+msgstr "خطأ:"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_category__expense_account_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__account_id
+msgid "Expense Account"
+msgstr "حساب المصروف"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__expense_details
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__expense_details
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_submission_form
+msgid "Expense Details"
+msgstr "تفاصيل المصروف"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__follow
+msgid "FOR THE FOLLOWING REASONS"
+msgstr "للأسباب التالية"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__message_follower_ids
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__message_follower_ids
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__message_partner_ids
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__message_partner_ids
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_payment__activity_type_icon
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_request__activity_type_icon
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_submission__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome، مثال: fa-tasks"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#, python-format
+msgid "From"
+msgstr "من"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_search_view
+msgid "Group By"
+msgstr "تجميع حسب"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_ledger_wizard__group_by_move
+#, python-format
+msgid "Group by Journal Entry"
+msgstr "تجميع حسب قيد اليومية"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__has_message
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__has_message
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__has_message
+msgid "Has Message"
+msgstr "لديه رسالة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_account__id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_category__id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_ledger_wizard__id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__activity_exception_icon
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__activity_exception_icon
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_payment__activity_exception_icon
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_request__activity_exception_icon
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_submission__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للإشارة إلى نشاط استثنائي."
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_payment__message_needaction
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_request__message_needaction
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_submission__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "عند التحديد، تتطلب الرسائل الجديدة انتباهك."
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_payment__message_has_error
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_payment__message_has_sms_error
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_request__message_has_error
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_request__message_has_sms_error
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_submission__message_has_error
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_submission__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "عند التحديد، توجد أخطاء في تسليم بعض الرسائل."
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__message_is_follower
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__message_is_follower
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__job_title
+msgid "Job title"
+msgstr "المسمى الوظيفي"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__journal_id
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_ledger_pdf_template
+#, python-format
+msgid "Journal"
+msgstr "دفتر اليومية"
+
+#. module: petty_cash_manager
+#: model:ir.model,name:petty_cash_manager.model_account_move
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__journal_entry_id
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: petty_cash_manager
+#: model:ir.model,name:petty_cash_manager.model_account_move_line
+msgid "Journal Item"
+msgstr "عنصر اليومية"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_ledger_pdf_template
+msgid "Label"
+msgstr "التسمية"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_account__write_uid
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__write_uid
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_category__write_uid
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__write_uid
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_ledger_wizard__write_uid
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__write_uid
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__write_uid
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_account__write_date
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__write_date
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_category__write_date
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__write_date
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_ledger_wizard__write_date
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__write_date
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__write_date
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "Latest Requests"
+msgstr "أحدث الطلبات"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "Ledger"
+msgstr "دفتر الأستاذ"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#, python-format
+msgid "Loading…"
+msgstr "جارٍ التحميل…"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__message_has_error
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__message_has_error
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__message_ids
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__message_ids
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_ledger_pdf_template
+#, python-format
+msgid "Move"
+msgstr "القيد"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__move_line_number
+msgid "Move Line Number"
+msgstr "رقم بند القيد"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__my_activity_date_deadline
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__my_activity_date_deadline
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__note
+msgid "NOTES"
+msgstr "ملاحظات"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.report_product
+msgid "Name :"
+msgstr "الاسم :"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "Net"
+msgstr "الصافي"
+
+#. module: petty_cash_manager
+#. odoo-python
+#: code:addons/petty_cash_manager/models/card.py:0
+#: code:addons/petty_cash_manager/models/card.py:0
+#: code:addons/petty_cash_manager/models/card.py:0
+#: code:addons/petty_cash_manager/models/petty_cach_request.py:0
+#: code:addons/petty_cash_manager/models/petty_cach_request.py:0
+#: code:addons/petty_cash_manager/models/petty_cach_request.py:0
+#: code:addons/petty_cash_manager/models/petty_cach_request.py:0
+#: code:addons/petty_cash_manager/models/petty_cash_payment.py:0
+#: code:addons/petty_cash_manager/models/petty_cash_payment.py:0
+#: code:addons/petty_cash_manager/models/petty_cash_payment.py:0
+#: code:addons/petty_cash_manager/models/petty_cash_payment.py:0
+#: code:addons/petty_cash_manager/models/petty_cash_submission.py:0
+#: code:addons/petty_cash_manager/models/petty_cash_submission.py:0
+#: code:addons/petty_cash_manager/models/petty_cash_submission.py:0
+#: code:addons/petty_cash_manager/models/petty_cash_submission.py:0
+#, python-format
+msgid "New"
+msgstr "جديد"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__activity_calendar_event_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__activity_calendar_event_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__activity_date_deadline
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__activity_date_deadline
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__activity_summary
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__activity_summary
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__activity_type_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__activity_type_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: petty_cash_manager
+#: model_terms:ir.actions.act_window,help:petty_cash_manager.action_petty_cash_submission
+msgid "No Petty Cash Submissions have been made yet."
+msgstr "لم يتم إجراء أي تسويات للعهدة النثرية حتى الآن."
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "No data"
+msgstr "لا توجد بيانات"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_ledger_pdf_template
+msgid "No data."
+msgstr "لا توجد بيانات."
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_ledger_pdf_template
+#, python-format
+msgid "No lines"
+msgstr "لا توجد بنود"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "No requests found"
+msgstr "لم يتم العثور على طلبات"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__message_needaction_counter
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__message_needaction_counter
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__message_has_error_counter
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__message_has_error_counter
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_payment__message_needaction_counter
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_request__message_needaction_counter
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_submission__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_payment__message_has_error_counter
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_request__message_has_error_counter
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_submission__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "Open Submissions"
+msgstr "فتح التسويات"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+msgid "PC Code :"
+msgstr "رمز العهدة النثرية :"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+msgid "PC Name :"
+msgstr "اسم العهدة النثرية :"
+
+#. module: petty_cash_manager
+#: model:ir.actions.act_window,name:petty_cash_manager.action_petty_e_card
+#: model:ir.ui.menu,name:petty_cash_manager.menu_petty_cash_e_card
+msgid "PCMC"
+msgstr "إدارة العهدة النثرية"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#, python-format
+msgid "PDF"
+msgstr "PDF"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+msgid "PETTY CASH APPROVAL"
+msgstr "اعتماد العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+msgid "PETTY CASH CLOSING BALANCE"
+msgstr "الرصيد الختامي للعهدة النثرية"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+msgid "PETTY CASH OPENING BALANCE"
+msgstr "الرصيد الافتتاحي للعهدة النثرية"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.report_product
+msgid "PETTY CASH REQUEST REPORT"
+msgstr "تقرير طلب العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+msgid "PETTY CASH SUBMISSION"
+msgstr "تسوية العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_request__state__paid
+msgid "Paid"
+msgstr "مدفوع"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "Paid Requests"
+msgstr "الطلبات المدفوعة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_category__parent_path
+msgid "Parent Path"
+msgstr "المسار الرئيسي"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__partner_id
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_ledger_pdf_template
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+#, python-format
+msgid "Partner"
+msgstr "الشريك"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__account_receive
+msgid "Payment Account"
+msgstr "حساب الدفع"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__payment_date
+msgid "Payment Date"
+msgstr "تاريخ الدفع"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__submission_payment_id
+msgid "Payment Reference"
+msgstr "مرجع الدفع"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__payment_type
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__payment_type
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__payment_type
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_search_view
+msgid "Payment Type"
+msgstr "نوع الدفع"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__payments_id
+#, python-format
+msgid "Payments"
+msgstr "المدفوعات"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "Period:"
+msgstr "الفترة:"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__petty_card
+msgid "Petty Card"
+msgstr "بطاقة العهدة"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.report_product
+msgid "Petty Card :"
+msgstr "بطاقة العهدة :"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_account_move_line__petty_cash_id
+msgid "Petty Cash"
+msgstr "العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+msgid "Petty Cash APPROVAL"
+msgstr "اعتماد العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.model,name:petty_cash_manager.model_petty_cash_account
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__petty_cash_account_id
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_account_form
+msgid "Petty Cash Account"
+msgstr "حساب العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.actions.act_window,name:petty_cash_manager.action_petty_cash_account
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_account_tree
+msgid "Petty Cash Accounts"
+msgstr "حسابات العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.actions.act_window,name:petty_cash_manager.action_petty_cash_payment
+#: model:ir.ui.menu,name:petty_cash_manager.menu_petty_cash_payments
+msgid "Petty Cash Approval"
+msgstr "اعتماد العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.model,name:petty_cash_manager.model_petty_cash_card
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_ledger_wizard__card_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__petty_cash_id
+msgid "Petty Cash Card"
+msgstr "بطاقة العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.actions.report,name:petty_cash_manager.action_report_petty_cash_card
+msgid "Petty Cash Card Report"
+msgstr "تقرير بطاقة العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.actions.act_window,name:petty_cash_manager.action_petty_cash_category_test_category
+msgid "Petty Cash Categories"
+msgstr "فئات العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.model,name:petty_cash_manager.model_petty_cash_category
+#: model:ir.ui.menu,name:petty_cash_manager.menu_petty_cash_category
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_category_test_category_form
+msgid "Petty Cash Category"
+msgstr "فئة العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment_report
+msgid "Petty Cash Code :"
+msgstr "رمز العهدة النثرية :"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: model:ir.actions.client,name:petty_cash_manager.action_petty_cash_dashboard
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.PettyCashDashboardTemplate
+#, python-format
+msgid "Petty Cash Dashboard"
+msgstr "لوحة معلومات العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment_report
+msgid "Petty Cash Date  :"
+msgstr "تاريخ العهدة النثرية  :"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_submission_form
+msgid "Petty Cash Details"
+msgstr "تفاصيل العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.model,name:petty_cash_manager.model_petty_cash_expense_line
+msgid "Petty Cash Expense Line"
+msgstr "بند مصروف العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__journal_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__journal_id
+msgid "Petty Cash Journal"
+msgstr "دفتر يومية العهدة النثرية"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#: model:ir.actions.client,name:petty_cash_manager.action_petty_cash_ledger_report
+#: model:ir.actions.report,name:petty_cash_manager.action_report_petty_cash_ledger_pdf
+#: model:ir.ui.menu,name:petty_cash_manager.menu_petty_cash_ledger_report_screen
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_ledger_pdf_template
+#, python-format
+msgid "Petty Cash Ledger"
+msgstr "دفتر أستاذ العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.actions.report,name:petty_cash_manager.action_report_petty_cash_ledger_xlsx
+msgid "Petty Cash Ledger (XLSX)"
+msgstr "دفتر أستاذ العهدة النثرية (XLSX)"
+
+#. module: petty_cash_manager
+#: model:ir.model,name:petty_cash_manager.model_petty_cash_ledger_report
+msgid "Petty Cash Ledger Report Service"
+msgstr "خدمة تقرير دفتر أستاذ العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.model,name:petty_cash_manager.model_petty_cash_ledger_wizard
+msgid "Petty Cash Ledger Wizard"
+msgstr "معالج دفتر أستاذ العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.model,name:petty_cash_manager.model_report_petty_cash_manager_petty_cash_ledger_xlsx
+msgid "Petty Cash Ledger XLSX"
+msgstr "دفتر أستاذ العهدة النثرية XLSX"
+
+#. module: petty_cash_manager
+#: model:ir.module.category,name:petty_cash_manager.module_category_petty_cash_management
+#: model:ir.ui.menu,name:petty_cash_manager.menu_petty_cash_accounting
+msgid "Petty Cash Management"
+msgstr "إدارة العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:res.groups,name:petty_cash_manager.group_petty_cash_manager
+msgid "Petty Cash Manager"
+msgstr "مدير العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_account__name
+msgid "Petty Cash Name"
+msgstr "اسم العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment_report
+msgid "Petty Cash Name :"
+msgstr "اسم العهدة النثرية :"
+
+#. module: petty_cash_manager
+#: model:ir.actions.report,name:petty_cash_manager.action_report_petty_cash_payment
+#: model:ir.model,name:petty_cash_manager.model_petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_payment_form
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_payment_list
+msgid "Petty Cash Payment"
+msgstr "دفعة العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.actions.report,name:petty_cash_manager.action_report_petty_cash
+msgid "Petty Cash Report"
+msgstr "تقرير العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.model,name:petty_cash_manager.model_petty_cash_request
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_request_form
+msgid "Petty Cash Request"
+msgstr "طلب عهدة نثرية"
+
+#. module: petty_cash_manager
+#: model:ir.actions.act_window,name:petty_cash_manager.action_petty_cash_request
+#: model:ir.ui.menu,name:petty_cash_manager.menu_petty_cash_accounting_root
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_request_tree
+msgid "Petty Cash Requests"
+msgstr "طلبات العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment_report
+msgid "Petty Cash Statement"
+msgstr "كشف حساب العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.actions.report,name:petty_cash_manager.action_report_petty_cash_submission
+#: model:ir.model,name:petty_cash_manager.model_petty_cash_submission
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_submission_form
+msgid "Petty Cash Submission"
+msgstr "تسوية العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.actions.act_window,name:petty_cash_manager.action_petty_cash_submission
+#: model:ir.ui.menu,name:petty_cash_manager.menu_cash_submission
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_submission_tree
+msgid "Petty Cash Submissions"
+msgstr "تسويات العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:res.groups,name:petty_cash_manager.group_petty_cash_user
+msgid "Petty Cash User"
+msgstr "مستخدم العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__name
+msgid "Petty cash Code"
+msgstr "رمز العهدة النثرية"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_payment__account_receive
+msgid ""
+"Petty cash Payment Account (Select Payment Account from char of account to "
+"pay to this petty cash for this Employee)"
+msgstr "حساب دفع العهدة النثرية (اختر حساب الدفع من دليل الحسابات للدفع إلى عهدة هذا الموظف)"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_ledger_wizard__target_move__posted
+#, python-format
+msgid "Posted Entries"
+msgstr "القيود المرحلة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__purpose
+msgid "Purpose"
+msgstr "الغرض"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__qr_code
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment_report
+msgid "QR Code"
+msgstr "رمز QR"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__reference
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment_report
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+msgid "REF"
+msgstr "المرجع"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+msgid "REF :"
+msgstr "المرجع :"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_payment__payment_type__receive
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_request__payment_type__receive
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_submission__payment_type__receive
+msgid "Receive"
+msgstr "استلام"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_ledger_pdf_template
+#, python-format
+msgid "Ref"
+msgstr "المرجع"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_request_form
+msgid "Reimburse"
+msgstr "تعويض"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_request__state__reimbursed
+msgid "Reimbursed"
+msgstr "تم التعويض"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__opening_balance
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__remaining_amount
+msgid "Remaining Amount"
+msgstr "المبلغ المتبقي"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__name
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.PettyCashDashboardTemplate
+#, python-format
+msgid "Request Code"
+msgstr "رمز الطلب"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__date
+msgid "Request Date"
+msgstr "تاريخ الطلب"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "Requests"
+msgstr "الطلبات"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "Requests Pending"
+msgstr "الطلبات المعلقة"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.report_product
+msgid "Requset Date :"
+msgstr "تاريخ الطلب :"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__activity_user_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__activity_user_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__message_has_sms_error
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__message_has_sms_error
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment_report
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+msgid "SN#"
+msgstr "الرقم التسلسلي"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_card__section
+msgid "Section"
+msgstr "القسم"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_payment_form
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_submission_form
+msgid "Select expense account"
+msgstr "اختر حساب المصروف"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "Selected period"
+msgstr "الفترة المحددة"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#, python-format
+msgid "Select…"
+msgstr "اختر…"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_payment__payment_type__send
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_request__payment_type__send
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_submission__payment_type__send
+msgid "Send"
+msgstr "إرسال"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_ledger_wizard__show_running_balance
+msgid "Show Running Balance"
+msgstr "إظهار الرصيد المتحرك"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__state
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__state
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.PettyCashDashboardTemplate
+#, python-format
+msgid "Status"
+msgstr "الحالة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_payment__activity_state
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_request__activity_state
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_submission__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "الحالة استنادًا إلى الأنشطة\nمتأخر: تم تجاوز تاريخ الاستحقاق\nاليوم: تاريخ النشاط هو اليوم\nمخطط: أنشطة مستقبلية."
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__submission_date
+msgid "Submission Date"
+msgstr "تاريخ التسوية"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__submission_id
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__name
+msgid "Submission Reference"
+msgstr "مرجع التسوية"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "Submissions"
+msgstr "التسويات"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_submission_form
+msgid "Submit"
+msgstr "تقديم"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields.selection,name:petty_cash_manager.selection__petty_cash_submission__state__submitted
+msgid "Submitted"
+msgstr "تم التقديم"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#, python-format
+msgid "Target"
+msgstr "الهدف"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_ledger_wizard__target_move
+msgid "Target Move"
+msgstr "القيد المستهدف"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_category_test_category_form
+msgid "Tax Account"
+msgstr "حساب الضريبة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__tax_id
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+msgid "Taxes"
+msgstr "الضرائب"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment_report
+msgid ""
+"This QR code has been encoded<br/> according to the requirements of <br/> "
+"the Electronic Petty Cash Form."
+msgstr "تم ترميز رمز QR هذا<br/> وفقًا لمتطلبات <br/> نموذج العهدة النثرية الإلكتروني."
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#, python-format
+msgid "To"
+msgstr "إلى"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_request_form
+msgid "To Draft"
+msgstr "إرجاع إلى المسودة"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "Top Expense Accounts (Debit)"
+msgstr "أعلى حسابات المصروفات (مدين)"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "Top Funding Sources (Credit)"
+msgstr "أعلى مصادر التمويل (دائن)"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__amount_total
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment_report
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__total_spent
+msgid "Total Amount Spent"
+msgstr "إجمالي المبلغ المصروف"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_expense_line__amount_Tax
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+msgid "Total Tax"
+msgstr "إجمالي الضريبة"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_ledger_pdf_template
+msgid "Totals"
+msgstr "الإجماليات"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_account__transactions
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_account_form
+msgid "Transactions"
+msgstr "المعاملات"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_payment__activity_exception_decoration
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_request__activity_exception_decoration
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_submission__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: petty_cash_manager
+#: model:ir.actions.server,name:petty_cash_manager.action_update_tax_lines
+msgid "Update Tax Lines"
+msgstr "تحديث بنود الضريبة"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__user_approval
+msgid "User Approval"
+msgstr "اعتماد المستخدم"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__user_approval
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__user_approval
+msgid "User Approval "
+msgstr "اعتماد المستخدم "
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.report_product
+msgid "User Approval :"
+msgstr "اعتماد المستخدم :"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+msgid "User Approval:"
+msgstr "اعتماد المستخدم:"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_payment_report
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_submission_report
+msgid "VAT 5%"
+msgstr "ضريبة القيمة المضافة 5%"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_payment_form
+msgid "Validate"
+msgstr "اعتماد"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_category__account_tax_id
+msgid "Vat Input Account"
+msgstr "حساب ضريبة المدخلات"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_payment__website_message_ids
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_request__website_message_ids
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_submission__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع الإلكتروني"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_payment__website_message_ids
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_request__website_message_ids
+#: model:ir.model.fields,help:petty_cash_manager.field_petty_cash_submission__website_message_ids
+msgid "Website communication history"
+msgstr "سجل مراسلات الموقع الإلكتروني"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_ledger_report.xml:0
+#, python-format
+msgid "XLSX"
+msgstr "XLSX"
+
+#. module: petty_cash_manager
+#. odoo-python
+#: code:addons/petty_cash_manager/models/petty_cach_request.py:0
+#, python-format
+msgid "You cannot delete a Petty Cash Request that is already paid."
+msgstr "لا يمكنك حذف طلب عهدة نثرية تم دفعه بالفعل."
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_card_view_tree
+msgid "_tree"
+msgstr "_tree"
+
+#. module: petty_cash_manager
+#: model:ir.model.fields,field_description:petty_cash_manager.field_petty_cash_category__company_id
+msgid "company"
+msgstr "الشركة"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.view_petty_cash_payment_form
+msgid "expense_details"
+msgstr "تفاصيل المصروفات"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_search_view
+msgid "state"
+msgstr "الحالة"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_ledger_pdf_template
+msgid ""
+"|  \n"
+"                            <strong>Account:</strong>"
+msgstr "|  \n                            <strong>الحساب:</strong>"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_ledger_pdf_template
+msgid ""
+"|  \n"
+"                            <strong>Card:</strong>"
+msgstr "|  \n                            <strong>البطاقة:</strong>"
+
+#. module: petty_cash_manager
+#: model_terms:ir.ui.view,arch_db:petty_cash_manager.petty_cash_ledger_pdf_template
+msgid ""
+"|  \n"
+"                            <strong>Target:</strong>"
+msgstr "|  \n                            <strong>الهدف:</strong>"
+
+#. module: petty_cash_manager
+#. odoo-javascript
+#: code:addons/petty_cash_manager/static/src/xml/petty_cash_dashboard.xml:0
+#, python-format
+msgid "• Card Balance:"
+msgstr "• رصيد البطاقة:"

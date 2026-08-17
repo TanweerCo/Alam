@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_exact_balance_sheet_report_form" model="ir.ui.view">
+        <field name="name">exact.balance.sheet.report.form</field>
+        <field name="model">exact.balance.sheet.report</field>
+        <field name="arch" type="xml">
+            <form string="Balance Sheet" create="0" edit="1">
+                <sheet>
+                    <div style="font-weight:700;color:#2f6f8f;margin-bottom:18px;">
+                        <field name="company_id" readonly="1" nolabel="1"/>
+                    </div>
+                    <div style="text-align:center;font-size:24px;font-weight:700;margin-bottom:34px;">
+                        Balance Sheet
+                    </div>
+
+                    <separator string="Filters"/>
+                    <group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to" required="1"/>
+                            <field name="previous_year"/>
+                        </group>
+                    </group>
+                    <div style="margin-top:8px;margin-bottom:18px;display:flex;gap:0;align-items:center;">
+                        <button name="action_search" type="object" string="Search" class="btn btn-primary" style="border-radius:3px 0 0 3px;"/>
+                        <button name="action_reset" type="object" string="Reset" class="btn btn-secondary" style="border-radius:0;"/>
+                        <button name="action_print_pdf" type="object" string="Print PDF" class="btn btn-secondary" style="border-radius:0;"/>
+                        <button name="action_export_excel" type="object" string="Export Excel" class="btn btn-secondary" style="border-radius:0 3px 3px 0;"/>
+                    </div>
+
+                    <separator string="Report Preview"/>
+                    <field name="preview_html" nolabel="1" readonly="1" widget="html"/>
+                    <field name="line_ids" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_exact_balance_sheet_report" model="ir.actions.act_window">
+        <field name="name">Balance Sheet</field>
+        <field name="res_model">exact.balance.sheet.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_date_to': context_today()}</field>
+    </record>
+
+    <menuitem id="menu_exact_balance_sheet_report"
+              name="Balance Sheet"
+              parent="menu_financial_reports_root"
+              action="action_exact_balance_sheet_report"
+              sequence="35"
+              groups="account.group_account_user"/>
+</odoo>

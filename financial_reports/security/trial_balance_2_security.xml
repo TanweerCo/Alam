@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Regular accounting users only see their own filter -->
+        <record id="rule_tb2_filter_user" model="ir.rule">
+            <field name="name">Trial Balance 2 Filter: own only</field>
+            <field name="model_id" ref="model_trial_balance_2_filter"/>
+            <field name="domain_force">[('create_uid', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('account.group_account_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- Lines: only those linked to filters the user can see -->
+        <record id="rule_tb2_line_user" model="ir.rule">
+            <field name="name">Trial Balance 2 Line: own only</field>
+            <field name="model_id" ref="model_trial_balance_2_line"/>
+            <field name="domain_force">[('filter_id.create_uid', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('account.group_account_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

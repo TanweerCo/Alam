@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_cash_flow_wizard_form" model="ir.ui.view">
+        <field name="name">account.cash.flow.wizard.form</field>
+        <field name="model">account.cash.flow.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Cash Flow Report">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="target_move" widget="radio"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="account_report_id" domain="[('name','ilike','Cash Flow')]"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_view_report" string="View Report" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="z"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="cf_net_profit_report" model="account.financial.report">
+        <field name="name">Net Profit</field>
+        <field name="type">account_report</field>
+        <field name="account_report_id"
+            ref="account_financial_report_profitandloss0"/>
+        <field name="sequence">0</field> <!-- أول سطر -->
+        <field name="level">1</field>
+        <field name="sign">1</field>
+    </record>
+
+
+    <record id="action_account_cash_flow_wizard" model="ir.actions.act_window">
+        <field name="name">Cash Flow Report</field>
+        <field name="res_model">account.cash.flow.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_account_cash_flow_wizard"
+              name="Cash Flow Report"
+              parent="base_accounting_kit.account_reports_generic_statements"
+              action="action_account_cash_flow_wizard"
+              sequence="40"
+              groups="account.group_account_user,account.group_account_manager"/>
+</odoo>

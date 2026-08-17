@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_petty_cash_category_test_category_form" model="ir.ui.view">
+        <field name="name">petty.cash.category.form</field>
+        <field name="model">petty.cash.category</field>
+        <field name="arch" type="xml">
+            <form string="Petty Cash Category">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                            <field name="active" widget="boolean_button" options="{'terminology': 'archive'}"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Category Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="expense_account_id"/>
+                            <field name="account_tax_id" string="Tax Account"/>
+
+                        </group>
+                        <group>
+                            <field name="code"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_petty_cash_category_test_category_tree" model="ir.ui.view">
+        <field name="name">petty.cash.category.tree</field>
+        <field name="model">petty.cash.category</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="complete_name"/>
+                <field name="code"/>
+                <field name="expense_account_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_petty_cash_category_test_category_search" model="ir.ui.view">
+        <field name="name">petty.cash.category.search</field>
+        <field name="model">petty.cash.category</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="expense_account_id"/>
+                <filter string="Archived" name="inactive" domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_petty_cash_category_test_category" model="ir.actions.act_window">
+    <field name="name">Petty Cash Categories</field>
+    <field name="res_model">petty.cash.category</field>
+    <field name="view_mode">tree,form</field>
+    <field name="help" type="html">
+        <p class="o_view_nocontent_smiling_face">
+            Create a new Petty Cash category
+        </p>
+    </field>
+</record>
+
+    <!-- Menu Item for Petty Cash Requests -->
+    <menuitem id="menu_petty_cash_category"
+              name="Petty Cash Category"
+              parent="petty_cash_manager.menu_petty_cash_accounting"
+              action="action_petty_cash_category_test_category"
+              sequence="6"/>
+</odoo>

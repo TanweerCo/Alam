@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_res_config_settings_inherit" model="ir.ui.view">
+        <field name="name">res.config.settings.inherit.view</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='pwa_settings']" position="after">
+
+                <div class="app_settings_block" string="UAE Tax Settings">
+                    <div>
+                        <h2>Tax Configration</h2>
+                    </div>
+                <div class="row mt16 o_settings_container">
+                    <div class="col-xs-6 col-md-6 o_setting_box">
+                        <div class="o_setting_right_pane">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label class="col-lg-6" for="dubai_tax"/>
+                                    <field name="dubai_tax" style="width: 48%;"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-6 o_setting_box">
+                        <div class="o_setting_right_pane">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label class="col-lg-6" for="abudhabi_tax"/>
+                                    <field name="abudhabi_tax" style="width: 48%;"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-6 o_setting_box">
+                        <div class="o_setting_right_pane">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label class="col-lg-6" for="sharjah_tax"/>
+                                    <field name="sharjah_tax" style="width: 48%;"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-6 o_setting_box">
+                        <div class="o_setting_right_pane">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label class="col-lg-6" for="ajman_tax"/>
+                                    <field name="ajman_tax" style="width: 48%;"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt16 o_settings_container">
+                    <div class="col-xs-6 col-md-6 o_setting_box">
+                        <div class="o_setting_right_pane">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label class="col-lg-6" for="umm_al_quwain_tax"/>
+                                    <field name="umm_al_quwain_tax" style="width: 48%;"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-6 o_setting_box">
+                        <div class="o_setting_right_pane">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label class="col-lg-6" for="ras_alkhaimah_tax"/>
+                                    <field name="ras_alkhaimah_tax" style="width: 48%;"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-6 o_setting_box">
+                        <div class="o_setting_right_pane">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label class="col-lg-6" for="fujairah_tax"/>
+                                    <field name="fujairah_tax" style="width: 48%;"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <div class="content-group">
+                                        <div class="row mt16">
+                                            <label class="col-lg-6" for="tax_refunds"/>
+                                            <field name="tax_refunds" style="width: 48%;"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <div class="content-group">
+                                        <div class="row mt16">
+                                            <label class="col-lg-6" for="reverse_charge_sale"/>
+                                            <field name="reverse_charge_sale" style="width: 48%;"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <div class="content-group">
+                                        <div class="row mt16">
+                                            <label class="col-lg-6" for="zero_rated"/>
+                                            <field name="zero_rated" style="width: 48%;"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <div class="content-group">
+                                        <div class="row mt16">
+                                            <label class="col-lg-6" for="exempt_supplies"/>
+                                            <field name="exempt_supplies" style="width: 48%;"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                            <div class="row mt16 o_settings_container">
+                            <div class="col-xs-6 col-md-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <div class="content-group">
+                                        <div class="row mt16">
+                                            <label class="col-lg-6" for="imported_goods"/>
+                                            <field name="imported_goods" style="width: 48%;"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <div class="content-group">
+                                        <div class="row mt16">
+                                            <label class="col-lg-6" for="adjustments"/>
+                                            <field name="adjustments" style="width: 48%;"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <div class="content-group">
+                                        <div class="row mt16">
+                                            <label class="col-lg-6" for="standard_rated_expenses"/>
+                                            <field name="standard_rated_expenses" style="width: 48%;"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <div class="content-group">
+                                        <div class="row mt16">
+                                            <label class="col-lg-6" for="reverse_charge_purchase"/>
+                                            <field name="reverse_charge_purchase" style="width: 48%;"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                    </div>
+
+            </xpath>
+        </field>
+    </record>
+</odoo>

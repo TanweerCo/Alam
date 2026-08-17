@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pdc_wizard,access_pdc_wizard,model_pdc_wizard,base.group_user,1,1,1,1
+access_pdc_wizard_transient,access_pdc_wizard_transient,model_pdc_wizard_transient,base.group_user,1,1,1,1
+access_bank_customer_account,access_bank_customer_account,model_bank_customer_account,base.group_user,1,1,1,1
+access_invoice_to_reconcile,access_invoice_to_reconcile,model_invoice_to_reconcile,base.group_user,1,1,1,1
+access_payment_to_reconcile,access_payment_to_reconcile,model_payment_to_reconcile,base.group_user,1,1,1,1
+access_pdc_replace_wizard,access_pdc_replace_wizard,model_pdc_replace_wizard,base.group_user,1,1,1,1
+
+
+
+
+
+access_pdc_executive_dashboard,access.pdc.executive.dashboard,model_pdc_executive_dashboard,account.group_account_user,1,1,1,1

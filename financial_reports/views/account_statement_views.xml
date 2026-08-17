@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_statement_form" model="ir.ui.view">
+        <field name="name">account.statement.report.form</field>
+        <field name="model">account.statement.report</field>
+        <field name="arch" type="xml">
+            <form string="Account Statement">
+                <header>
+                    <button name="action_load_preview" type="object" string="Load Preview" class="btn-primary"/>
+                    <button name="action_export_excel" type="object" string="Export Excel"/>
+                    <button name="action_print_pdf" type="object" string="Print PDF"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="account_filter" widget="radio"/>
+                            <field name="account_ids"
+                                   widget="many2many_tags"
+                                   options="{'no_create': True, 'no_open': False}"
+                                   invisible="account_filter == 'all'"
+                                   required="account_filter == 'selected'"/>
+                        </group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+
+                    <separator string="Preview"/>
+                    <field name="preview_html" widget="html" readonly="1" nolabel="1"/>
+
+                    <group invisible="not excel_file">
+                        <field name="excel_filename" invisible="1"/>
+                        <field name="excel_file" filename="excel_filename" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_account_statement" model="ir.actions.act_window">
+        <field name="name">Account Statement</field>
+        <field name="res_model">account.statement.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_account_filter': 'all'}</field>
+    </record>
+
+    <menuitem id="menu_account_statement"
+              name="Account Statement"
+              parent="menu_financial_reports_root"
+              action="action_account_statement"
+              sequence="65"
+              groups="account.group_account_user"/>
+</odoo>

@@ -1,0 +1,28 @@
+<odoo>
+    <record id="view_company_form_inherit" model="ir.ui.view">
+        <field name="name">res.company.form.inherit</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="name_ar" placeholder="Name In Arabic"/>
+            </xpath>
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="corporate_tax"/>
+                <field name="effective_reg_date"/>
+                <field name="corporit_tax_date"/>
+            </xpath>
+            <xpath expr="//notebook//page[@name='general_info']" position="after">
+                <page name="Company License">
+                    <group>
+                        <group>
+                            <field name="commercial_license"/>
+                            <field name="commercial_license_expiry_date"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

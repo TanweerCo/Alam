@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_qb_cash_flow_statement"
+              name="Statement of Cash Flows"
+              parent="menu_financial_reports_root"
+              action="action_qb_cash_flow_statement"
+              sequence="81"
+              groups="account.group_account_user"/>
+</odoo>

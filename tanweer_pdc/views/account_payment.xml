@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_payment_reco_line" model="ir.ui.view">
+        <field name="name">account.payment.reco.line</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header//button[@name='action_post']" position="replace">
+                <button name="action_partial_reconcile_custom" string="Confirm"
+                        type="object" class="oe_highlight" invisible="state not in ('draft') "
+                        />
+
+                <button name="action_deposit_to_bank" string="Deposit To Bank"
+                        type="object" class="oe_highlight" invisible="state in ('draft') or deposit_state in ('deposit') or payment_type not in ('inbound') "
+                        />
+<!--                <button name="action_onchange_partner_partial_payment" string="Confirm Partial"-->
+<!--                        type="object" class="oe_highlight"  attrs="{'invisible': [('state', '!=', 'draft')]}" data-hotkey="v"-->
+<!--                        />-->
+            </xpath>
+            <xpath expr="//sheet/div[@name='button_box']" position="inside">
+                <button icon="fa-bars" string="View Transfer Journal"  type="object" name="action_view_journal_transfer"
+                            class="btn-secondary" invisible = "transfer_journal ==  False"/>
+            </xpath>
+            <xpath expr="//sheet/widget" position="after">
+                <widget name="web_ribbon" title="Deposit" invisible="deposit_state != 'deposit'"/>
+                 <widget name="web_ribbon" title="Pending" bg_color="text-bg-info" invisible="deposit_state != 'pending'"/>
+            </xpath>
+            <xpath expr="//sheet/group[@name='main_group']" position="inside">
+                <group name="to_bank_journal_id">
+                    <field name="deposit_state"  invisible="1"/>
+                    <field name="to_bank_journal_id" readonly="deposit_state in ('deposit')" invisible="state in ('draft') or deposit_state in ('deposit') or payment_type not in ('inbound')"/>
+                    <field name="misc_journal_id"  readonly="deposit_state in ('deposit')" invisible="state in ('draft') or deposit_state in ('deposit') or payment_type not in ('inbound')"/>
+                    <field name="transfer_journal" readonly="deposit_state in ('deposit')" invisible="1"/>
+                </group>
+            </xpath>
+             <xpath expr="//sheet" position="inside">
+                <group>
+                    <field name='payment_Cheque_Guarantee' readonly="state not in ('draft')"/>
+                </group>
+             	<notebook >
+				   <page string="Invoices/Bills Partial payment">
+                        <field name="line_invoice_partial">
+                            <tree editable="bottom" footer="1">
+                                <field name="pdc_reconcile_partial" column_invisible="True"/>
+                                <field name="currency_id" column_invisible="True"/>
+                                <field name="partner_id" column_invisible="True"/>
+                                <field name="partner_id" column_invisible="True"/>
+                                <field name="invoice_id"/>
+                                <field name="invoice_date_due" />
+                                <field name="amount_total" force_save="1" sum="Total" />
+<!--                                <field name="amount_paid" force_save="1"  sum="Total"/>-->
+                                <field name="amount_residual" force_save="1"  sum="Total"/>
+                                <field name="partial_amount" force_save="1" sum="Total"/>
+                                <field name="partial_p" force_save="1" sum="Total"/>
+                                <field name="payment_stats"/>
+                            </tree>
+                        </field>
+                    </page>
+		        </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_account_reg_payment_form_check_pdc_hid">
+        <field name="name">view.account.reg.payment.form.check.pdc</field>
+        <field name="model">account.payment.register</field>
+        <field name="inherit_id" ref="account.view_account_payment_register_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='effective_date']" position="attributes">
+<!--            <attribute name="attrs">{'invisible': True}</attribute>-->
+                <attribute name="invisible">True</attribute>
+        </xpath>
+        <xpath expr="//field[@name='bank_reference']" position="attributes">
+<!--            <attribute name="attrs">{'invisible': True}</attribute>-->
+            <attribute name="invisible">True</attribute>
+        </xpath>
+        <xpath expr="//field[@name='cheque_reference']" position="attributes">
+<!--            <attribute name="attrs">{'invisible': True}</attribute>-->
+            <attribute name="invisible">True</attribute>
+        </xpath>
+    </field>
+    </record>
+
+    <record id="account_c_view_account_payment_form_inherited" model="ir.ui.view">
+        <field name="name">account.payment.form.inherited</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+             <xpath expr="//field[@name='effective_date']" position="before">
+            <field name="total_amount_invoice_amount" invisible = "1"/>
+        </xpath>
+        <xpath expr="//field[@name='effective_date']" position="attributes">
+<!--            <attribute name="attrs">{'invisible': True}</attribute>-->
+            <attribute name="invisible">True</attribute>
+        </xpath>
+        <xpath expr="//field[@name='bank_reference']" position="attributes">
+<!--            <attribute name="attrs">{'invisible': True}</attribute>-->
+            <attribute name="invisible">True</attribute>
+        </xpath>
+        <xpath expr="//field[@name='cheque_reference']" position="attributes">
+<!--            <attribute name="attrs">{'invisible': True}</attribute>-->
+            <attribute name="invisible">True</attribute>
+        </xpath>
+    </field>
+    </record>
+
+    <record id="view_account_payment_tree_inherit_deposit" model="ir.ui.view">
+        <field name="name">account.payment.tree.inherit.deposit</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='state']" position="before">
+                <field name="deposit_state" widget="badge" decoration-danger="deposit_state == 'pending'" decoration-success="deposit_state == 'deposit'"/>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>
+
+

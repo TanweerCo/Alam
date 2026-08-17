@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_customer_statement_summary,customer.statement.summary,model_customer_statement_summary,account.group_account_user,1,1,1,1
+access_vendor_statement_summary,vendor.statement.summary,model_vendor_statement_summary,account.group_account_user,1,1,1,1
+access_exact_balance_sheet_report,exact.balance.sheet.report,model_exact_balance_sheet_report,account.group_account_user,1,1,1,1
+access_exact_balance_sheet_report_line,exact.balance.sheet.report.line,model_exact_balance_sheet_report_line,account.group_account_user,1,1,1,1
+access_profit_loss_filter,profit.loss.filter,model_profit_loss_filter,account.group_account_user,1,1,1,1
+access_profit_loss_line,profit.loss.line,model_profit_loss_line,account.group_account_user,1,1,1,1
+access_profit_loss_filter_user,profit.loss.filter.user,model_profit_loss_filter,account.group_account_user,1,1,1,1
+access_profit_loss_line_user,profit.loss.line.user,model_profit_loss_line,account.group_account_user,1,1,1,1
+access_qb_cash_flow_statement,qb.cash.flow.statement,model_qb_cash_flow_statement,account.group_account_user,1,1,1,1
+access_qb_cash_flow_statement_account,qb.cash.flow.statement.account,model_qb_cash_flow_statement,account.group_account_user,1,1,1,1
+access_tb2_filter_user,trial.balance.2.filter.user,model_trial_balance_2_filter,account.group_account_user,1,1,1,1
+access_tb2_filter_manager,trial.balance.2.filter.manager,model_trial_balance_2_filter,account.group_account_manager,1,1,1,1
+access_tb2_line_user,trial.balance.2.line.user,model_trial_balance_2_line,account.group_account_user,1,1,1,1
+access_tb2_line_manager,trial.balance.2.line.manager,model_trial_balance_2_line,account.group_account_manager,1,1,1,1
+access_account_statement_report,access.account.statement.report,model_account_statement_report,account.group_account_user,1,1,1,1

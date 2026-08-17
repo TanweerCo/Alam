@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fy_period_user,account.fiscal.year.period user,model_account_fiscal_year_period,group_fiscal_year_closing_user,1,0,0,0
+access_fy_period_manager,account.fiscal.year.period manager,model_account_fiscal_year_period,group_fiscal_year_closing_manager,1,1,0,0
+access_fy_period_auditor,account.fiscal.year.period auditor,model_account_fiscal_year_period,group_fiscal_year_closing_auditor,1,0,0,0
+access_fy_closing_user,account.fiscal.year.closing user,model_account_fiscal_year_closing,group_fiscal_year_closing_user,1,0,0,0
+access_fy_closing_manager,account.fiscal.year.closing manager,model_account_fiscal_year_closing,group_fiscal_year_closing_manager,1,1,0,0
+access_fy_closing_auditor,account.fiscal.year.closing auditor,model_account_fiscal_year_closing,group_fiscal_year_closing_auditor,1,0,0,0
+access_fy_closing_line_user,account.fiscal.year.closing.line user,model_account_fiscal_year_closing_line,group_fiscal_year_closing_user,1,0,0,0
+access_fy_closing_line_manager,account.fiscal.year.closing.line manager,model_account_fiscal_year_closing_line,group_fiscal_year_closing_manager,1,0,0,0
+access_fy_closing_line_auditor,account.fiscal.year.closing.line auditor,model_account_fiscal_year_closing_line,group_fiscal_year_closing_auditor,1,0,0,0
+access_fy_closing_audit_user,account.fiscal.year.closing.audit user,model_account_fiscal_year_closing_audit,group_fiscal_year_closing_user,1,0,0,0
+access_fy_closing_audit_manager,account.fiscal.year.closing.audit manager,model_account_fiscal_year_closing_audit,group_fiscal_year_closing_manager,1,0,0,0
+access_fy_closing_audit_auditor,account.fiscal.year.closing.audit auditor,model_account_fiscal_year_closing_audit,group_fiscal_year_closing_auditor,1,0,0,0
+access_fy_reopen_wizard_manager,account.fiscal.year.reopen.wizard manager,model_account_fiscal_year_reopen_wizard,group_fiscal_year_closing_manager,1,1,1,1

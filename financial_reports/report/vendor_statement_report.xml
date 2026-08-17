@@ -1,0 +1,22 @@
+
+<odoo>
+    <record id="action_vs_pdf" model="ir.actions.report">
+        <field name="name">Vendor Statement</field>
+        <field name="model">vendor.statement.summary</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">financial_reports.vs_pdf</field>
+        <field name="report_file">financial_reports.vs_pdf</field>
+    </record>
+
+    <template id="vs_pdf">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <t t-raw="o.preview_html"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

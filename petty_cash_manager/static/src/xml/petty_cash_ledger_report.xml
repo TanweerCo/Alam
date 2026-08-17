@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="petty_cash_manager.PettyCashLedgerReport" owl="1">
+    <div class="o_pc_report">
+      <div class="o_pc_report_topbar">
+        <div class="o_pc_report_title">
+          <h2>Petty Cash Ledger</h2>
+          <t t-if="state.data and state.data.selected">
+            <div class="text-muted">
+              <t t-esc="state.data.selected.employee_name"/> — <t t-esc="state.data.selected.name"/>
+              • <t t-esc="state.data.selected.account_display"/>
+              • <t t-esc="state.data.period_start"/> → <t t-esc="state.data.period_end"/>
+            </div>
+          </t>
+        </div>
+        <div class="o_pc_report_actions">
+          <button class="btn btn-outline-secondary" t-on-click="exportPdf" t-att-disabled="!state.filters.card_id">PDF</button>
+          <button class="btn btn-outline-secondary" t-on-click="exportXlsx" t-att-disabled="!state.filters.card_id">XLSX</button>
+        </div>
+      </div>
+
+      <t t-if="state.loading">
+        <div class="alert alert-info mt-3">Loading…</div>
+      </t>
+      <t t-elif="state.error">
+        <div class="alert alert-danger mt-3"><strong>Error:</strong> <t t-esc="state.error"/></div>
+      </t>
+      <t t-else="">
+        <t t-set="d" t-value="state.data"/>
+
+        <div class="o_pc_report_filters card mt-2">
+          <div class="card-body d-flex flex-wrap gap-3 align-items-end">
+            <div>
+              <label class="form-label">Employee / Card</label>
+              <select class="form-select" t-on-change="onCardChange">
+                <option value="">Select…</option>
+                <t t-foreach="d.cards" t-as="c" t-key="c.id">
+                  <option t-att-value="c.id" t-att-selected="c.id === state.filters.card_id">
+                    <t t-esc="c.employee_name"/> — <t t-esc="c.name"/>
+                  </option>
+                </t>
+              </select>
+            </div>
+
+            <div>
+              <label class="form-label">From</label>
+              <input type="date" class="form-control" t-att-value="state.filters.date_from" t-on-input="onDateFromChange"/>
+            </div>
+
+            <div>
+              <label class="form-label">To</label>
+              <input type="date" class="form-control" t-att-value="state.filters.date_to" t-on-input="onDateToChange"/>
+            </div>
+
+            <div>
+              <label class="form-label">Target</label>
+              <select class="form-select" t-on-change="onTargetChange">
+                <option value="posted" t-att-selected="state.filters.target_move === 'posted'">Posted Entries</option>
+                <option value="all" t-att-selected="state.filters.target_move === 'all'">All Entries</option>
+              </select>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="pc_group" t-att-checked="state.filters.group_by_move" t-on-change="onGroupToggle"/>
+              <label class="form-check-label" for="pc_group">Group by Journal Entry</label>
+            </div>
+
+            <div>
+              <button class="btn btn-primary" t-on-click="onApply">Apply</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="o_pc_report_totals mt-3">
+          <div class="o_pc_total"><div class="text-muted">Debit</div><div class="h4"><t t-esc="d.totals.debit"/></div></div>
+          <div class="o_pc_total"><div class="text-muted">Credit</div><div class="h4"><t t-esc="d.totals.credit"/></div></div>
+          <div class="o_pc_total"><div class="text-muted">Balance</div><div class="h4"><t t-esc="d.totals.balance"/></div></div>
+        </div>
+
+        <div class="card mt-3">
+          <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+              <thead>
+                <tr>
+                  <th style="width:26px;"></th>
+                  <th>Date</th>
+                  <th>Journal</th>
+                  <th>Move</th>
+                  <th>Ref</th>
+                  <th>Partner</th>
+                  <th class="text-end">Debit</th>
+                  <th class="text-end">Credit</th>
+                  <th class="text-end">Balance</th>
+                </tr>
+              </thead>
+
+              <tbody t-if="state.filters.group_by_move">
+                <t t-foreach="d.grouped" t-as="g" t-key="g.move_id">
+                  <tr class="o_pc_group_row" t-on-click="toggleMove" t-att-data-move-id="g.move_id">
+                    <td class="text-center">
+                      <i class="fa" t-att-class="state.unfold[g.move_id] ? 'fa-caret-down' : 'fa-caret-right'"/>
+                    </td>
+                    <td><t t-esc="g.date"/></td>
+                    <td><t t-esc="g.journal"/></td>
+                    <td><strong><t t-esc="g.move"/></strong></td>
+                    <td><t t-esc="g.ref"/></td>
+                    <td></td>
+                    <td class="text-end"><t t-esc="g.debit.toFixed(2)"/></td>
+                    <td class="text-end"><t t-esc="g.credit.toFixed(2)"/></td>
+                    <td class="text-end"></td>
+                  </tr>
+
+                  <t t-if="state.unfold[g.move_id]">
+                    <t t-foreach="g.lines" t-as="l" t-key="l.id">
+                      <tr class="o_pc_line_row">
+                        <td></td>
+                        <td><t t-esc="l.date"/></td>
+                        <td><t t-esc="l.journal"/></td>
+                        <td><t t-esc="l.move"/></td>
+                        <td><t t-esc="l.ref"/></td>
+                        <td><t t-esc="l.partner"/></td>
+                        <td class="text-end"><t t-esc="l.debit.toFixed(2)"/></td>
+                        <td class="text-end"><t t-esc="l.credit.toFixed(2)"/></td>
+                        <td class="text-end"><t t-esc="l.balance.toFixed(2)"/></td>
+                      </tr>
+                    </t>
+                  </t>
+                </t>
+                <tr t-if="!d.grouped.length"><td colspan="9" class="text-center text-muted p-3">No lines</td></tr>
+              </tbody>
+
+              <tbody t-if="!state.filters.group_by_move">
+                <t t-foreach="d.lines" t-as="l" t-key="l.id">
+                  <tr>
+                    <td></td>
+                    <td><t t-esc="l.date"/></td>
+                    <td><t t-esc="l.journal"/></td>
+                    <td><t t-esc="l.move"/></td>
+                    <td><t t-esc="l.ref"/></td>
+                    <td><t t-esc="l.partner"/></td>
+                    <td class="text-end"><t t-esc="l.debit.toFixed(2)"/></td>
+                    <td class="text-end"><t t-esc="l.credit.toFixed(2)"/></td>
+                    <td class="text-end"><t t-esc="l.balance.toFixed(2)"/></td>
+                  </tr>
+                </t>
+                <tr t-if="!d.lines.length"><td colspan="9" class="text-center text-muted p-3">No lines</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </t>
+    </div>
+  </t>
+</templates>

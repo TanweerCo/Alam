@@ -1,0 +1,49 @@
+<odoo>
+    <record id="res_config_settings_view_form_fiscal_year_closing" model="ir.ui.view">
+        <field name="name">res.config.settings.fiscal.year.closing</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Fiscal Year Closing" name="fiscal_year_closing" groups="account_fiscal_year_closing.group_fiscal_year_closing_manager">
+                    <block title="Fiscal Year Definition">
+                        <setting string="Fiscal Year Start Month" help="The module uses this to generate controlled fiscal years and avoid random manual period entry.">
+                            <field name="fiscal_year_start_month"/>
+                        </setting>
+                        <setting string="Fiscal Year Start Day" help="Usually 1. Example: 1 January creates calendar fiscal years.">
+                            <field name="fiscal_year_start_day"/>
+                        </setting>
+                    </block>
+                    <block title="Year End Closing Configuration">
+                        <setting string="Closing Journal" help="General journal used for yearly closing and reopening entries.">
+                            <field name="year_close_journal_id" options="{'no_create_edit': False}"/>
+                        </setting>
+                        <setting string="Retained Earnings Account" help="Equity account where yearly profit/loss is transferred.">
+                            <field name="retained_earnings_account_id" options="{'no_create_edit': False}"/>
+                        </setting>
+                        <setting string="Default Reopen Method" help="Choose whether reopening creates a true reversal or uses a settlement account.">
+                            <field name="reopen_method"/>
+                        </setting>
+                        <setting string="Fiscal Reopen Settlement Account" help="Required when using settlement account method.">
+                            <field name="fiscal_reopen_adjustment_account_id" options="{'no_create_edit': False}"/>
+                        </setting>
+                    </block>
+                    <block title="Automation and Protection">
+                        <setting string="Auto Generate Draft" help="Prepare a draft closing automatically on the first day of a new fiscal year for the previous fiscal year.">
+                            <field name="auto_generate_closing_draft"/>
+                        </setting>
+                        <setting string="Auto Post" help="Not recommended unless the company has a strict close process.">
+                            <field name="auto_post_closing_entry"/>
+                        </setting>
+                        <setting string="Auto Lock After Posting" help="Set fiscal year lock date after posting the closing entry.">
+                            <field name="auto_lock_after_post"/>
+                        </setting>
+                        <setting string="Protect Posted Entries" help="Make posted entries in closed years immutable. Use adjustment/reversal entries instead.">
+                            <field name="enforce_immutable_posted"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

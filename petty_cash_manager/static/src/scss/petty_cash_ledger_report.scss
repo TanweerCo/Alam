@@ -1,0 +1,28 @@
+.o_pc_report{
+  padding: 16px;
+}
+.o_pc_report_topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+}
+.o_pc_report_actions{ display:flex; gap:8px; }
+.o_pc_report_totals{
+  display:flex;
+  gap:12px;
+}
+.o_pc_total{
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:12px 16px;
+  min-width:160px;
+}
+.o_pc_group_row{
+  background:#fafafa;
+  cursor:pointer;
+}
+.o_pc_line_row td{
+  padding-left: 8px;
+}

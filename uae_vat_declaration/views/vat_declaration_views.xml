@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+   <record id="view_vat_declaration_form" model="ir.ui.view">
+        <field name="name">vat.declaration.form</field>
+        <field name="model">vat.declaration</field>
+        <field name="arch" type="xml">
+            <form string="VAT">
+                <header>
+                        <field name="status" widget="statusbar"/>
+                        <button string="Set To Draft" name="set_to_draft" type="object" class="oe_highlight"
+                                invisible="status in  ('draft')" />
+                        <button string="Done" name="set_to_done" type="object" class="oe_highlight"
+                                invisible="status in  ('done')"/>
+                        <button string="Export Excel" name="action_print_excel" type="object" class="oe_highlight"
+                                    />
+
+                        
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="vat_registration_id" options="{'no_create': True, 'no_open': True}" readonly="status != 'draft'"/>
+                            <field name="q_dates"  readonly="status != 'draft'"/>
+                            <field name="date_from" />
+                            <field name="date_to"/>
+                            <field name="trn"/>
+                        </group>
+                        <group>
+                            <field name="effective_reg_date"/>
+                            <field name="legal_name"/>
+                            <field name="line_type1"/>
+                            <field name="line_type2"/>
+                            <!-- <field name="line_type" readonly="status != 'draft'"/> -->
+
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="VAT Information">
+                            <field name="vat_sales_outputs" widget="one2many_list" readonly="1">
+
+                                <form create="0" readonly="1">
+                                    <group>
+<!--                                        <field name="description_eng_arabic" widget="text"/>-->
+                                        <field name="description" widget="text"/>
+                                        <field name="description_in_arabic" widget="text"/>
+                                        <field name="amount"/>
+<!--                                        <field name="number"/>-->
+                                    </group>
+                                    <group>
+                                        <field name="taxamount"/>
+                                        <field name='line_type'/>
+                                    </group>
+                                </form>
+                               <tree default_order="line_type">
+                                   <field name="sequence" widget="handle" />
+                                    <field name="description_eng_arabic" widget="html"/>
+                                    <field name="amount" editable="true"/>
+                                    <field name="taxamount" editable="true"/>
+                                    <field name="line_type"/>
+                                    <button name="action_open_move_lines"
+                                            type="object"
+                                            string="View Lines"
+                                            icon="fa-list"/>
+                                    <button name="action_print_excel"
+                                            type="object"
+                                            string="Export Excel"
+                                            class="btn-primary"/>
+                                    <button name="action_print_pdf"
+                                            type="object"
+                                            string="Export PDF"
+                                            class="btn-primary"/>
+                                </tree>
+
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="total_sales" class="oe_subtotal_footer_separator"/>
+                                <field name="total_sales_vat" class="oe_subtotal_footer_separator"/>
+                                <field name="total_purchase" class="oe_subtotal_footer_separator"/>
+                                <field name="total_purchase_vat" class="oe_subtotal_footer_separator"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids" options="{'post_refresh': 'recipients'}"/>
+                    </div>
+            </form>
+        </field>
+    </record>
+
+   <record id="view_vat_configration_form" model="ir.ui.view">
+        <field name="name">vat.configration.form</field>
+        <field name="model">vat.configration</field>
+        <field name="arch" type="xml">
+            <form string="VAT">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="vat_input_account_id" />
+                            <field name="vat_output_account_id"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                            <field name="number"/>
+                        </group>
+                    </group>
+
+                </sheet>
+                <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids" options="{'post_refresh': 'recipients'}"/>
+                    </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_vat_declaration_tree" model="ir.ui.view">
+        <field name="name">vat.declaration.tree</field>
+        <field name="model">vat.declaration</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="trn"/>
+            
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_vat_configration_tree" model="ir.ui.view">
+        <field name="name">vat.configration.tree</field>
+        <field name="model">vat.configration</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="vat_input_account_id"/>
+                <field name="vat_output_account_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_vat_declaration_search" model="ir.ui.view">
+        <field name="name">vat.declaration.search</field>
+        <field name="model">vat.declaration</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="trn"/>
+                <field name="legal_name"/>
+                <field name="vat_registration_id"/>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="action_vat_declaration" model="ir.actions.act_window">
+        <field name="name">VAT</field>
+        <field name="res_model">vat.declaration</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_vat_declaration_search"/>
+    </record>
+
+    <record id="action_vat_configration" model="ir.actions.act_window">
+        <field name="name">VAT Configration</field>
+        <field name="res_model">vat.configration</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_uae_vat_main"
+              name="TAX"
+              parent="account.menu_finance"
+              sequence="10"/>
+
+    <menuitem id="menu_corporate_tax_parent"
+              name="Registration"
+              parent="menu_uae_vat_main"
+              sequence="1"/>
+
+    <menuitem id="menu_vat_declaration_parent"
+              name="VAT and Corporate Tax"
+              parent="menu_uae_vat_main"
+              sequence="2"/>
+
+    <menuitem id="menu_vat_declaration_list"
+              name="VAT"
+              action="action_vat_declaration"
+              parent="menu_vat_declaration_parent"
+              sequence="2"/>
+
+    <menuitem id="menu_vat_configration_list"
+              name="VAT Configration"
+              action="action_vat_configration"
+              parent="menu_vat_declaration_parent"
+              sequence="1"/>
+
+    <record id="action_vat_registration" model="ir.actions.act_window">
+        <field name="name">VAT Registration</field>
+        <field name="res_model">vat.registration</field>
+        <field name="context">{'default_create_lines': True}</field>
+        <field name="view_mode">tree,form</field>
+
+    </record>
+
+    <menuitem id="menu_vat_registration"
+              name="VAT"
+              action="action_vat_registration"
+              parent="menu_corporate_tax_parent"
+              sequence="1"/>
+</odoo>

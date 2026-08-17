@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="petty_cash_payment_report">
+    <t t-foreach="docs" t-as="o">
+        <t t-set="qr_code" t-value="o.qr_code" />
+                <t t-set="petty_cash" t-value="o.name" />
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page" style="font-size: 9px;">
+                    <style>
+                            .report-header { background-color: #f5f5f5; color: #000000; padding: 10px; margin-bottom: 20px; }
+                            .info-box { background-color: #f5f5f5; border: 1px solid #87CEEB; padding: 10px; margin-bottom: 15px; }
+                            .info-box strong { color: #d3d3d3; }
+                            .expense-table th { background-color: #f5f5f5; color: #000000; }
+
+                            .total-table { background-color: #f5f5f5; }
+                            .total-table .border-black { border-top: 2px solid #c7c7c7; }
+                    </style>
+                    <h4 style="font-weight: bold; color: #000000; text-align: center;background-color: #f5f5f5;padding:5px;margin-top: -50px"> Petty Cash Statement</h4>
+                    <div class="row" style="padding:10px;">
+                           <div class="col-6">
+                             Petty Cash Code :  <span t-field="o.name"/>
+                           </div>
+                           <div class="col-6">
+                             Petty Cash Date  :
+                                <t t-esc="datetime.datetime.now().strftime('%Y-%m-%d')"/>
+                           </div>
+                       </div>
+                    <div class="row" style="padding:10px;">
+                           <div class="col-6">
+                             Petty Cash Name :  <span t-field="o.employee_id.name"/>
+                           </div>
+                       </div>
+                    <t t-set="related_records" t-value="o.env['petty.cash.payment'].search([('employee_card', '=', o.name), ('state', '=', 'done')])"/>
+                    <t t-if="related_records">
+                      <table class="table table-bordered expense-table" style="width: 100%; margin-top: 20px;">
+                        <thead>
+                            <tr>
+                                <th>SN#</th>
+                                <th>Date</th>
+                                <th>REF</th>
+                                <th>Analytic Account</th>
+                                <th>A/C Name</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>VAT 5%</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="sn_counter" t-value="0"/>
+                            <t t-foreach="related_records" t-as="line">
+                                <t t-foreach="line.expense_details" t-as="detail">
+                                    <t t-set="sn_counter" t-value="sn_counter + 1"/>
+                                    <tr>
+                                        <td><t t-esc="sn_counter"/></td>
+                                        <td><t t-esc="detail.date"/></td>
+                                        <td><t t-esc="detail.reference"/></td>
+                                        <td><t t-esc="detail.analytic_account_id.name"/></td>
+
+                                        <td><t t-esc="detail.account_id.display_name"/></td>
+                                        <td><t t-esc="detail.description"/></td>
+                                        <td><t t-esc="detail.amount" t-options='{"widget": "float", "digits": [12, 2], "precision": 2}'/> </td>
+                                        <td><t t-esc="detail.amount_Tax" t-options='{"widget": "float", "digits": [12, 2], "precision": 2}'/></td>
+                                        <td><t t-esc="detail.amount_total" t-options='{"widget": "float", "digits": [12, 2], "precision": 2}'/></td>
+                                    </tr>
+                                </t>
+                            </t>
+                        </tbody>
+                        <t t-set="amount" t-value="sum(sum(detail.amount for detail in line.expense_details) for line in related_records)"/>
+                        <t t-set="amount_Tax" t-value="sum(sum(detail.amount_Tax for detail in line.expense_details) for line in related_records)"/>
+                        <t t-set="amount_total" t-value="sum(sum(detail.amount_total for detail in line.expense_details) for line in related_records)"/>
+                        <tfoot>
+                            <tr>
+                                <th colspan="6" style="text-align: left; font-weight: bold;">Total</th>
+                                <th class="text-right">
+                                    <t t-esc="amount" t-options='{"widget": "float", "digits": [12, 2], "precision": 2}'/>
+                                </th>
+                                <th class="text-right">
+                                    <t t-esc="amount_Tax" t-options='{"widget": "float", "digits": [12, 2], "precision": 2}'/>
+                                </th>
+                                <th class="text-right">
+                                    <t t-esc="amount_total" t-options='{"widget": "float", "digits": [12, 2], "precision": 2}'/>
+                                </th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    </t>-
+                      <div class="row" style="padding:10px;">
+                          <div class="col-6"/>
+                          <div class="col-6" style="text-align: center;">
+                                <img t-att-src="'data:image/png;base64,%s' % o.qr_code.decode('utf-8')" alt="QR Code"
+                                     style="max-height: 200px; max-width: 210px;"/>
+                              <br/>
+                              <p style="text-align: center;">This QR code has been encoded<br/> according to the requirements of <br/> the Electronic Petty Cash Form.</p>
+                          </div>
+                      </div>
+                </div>
+            </t>
+        </t>
+    </t>
+</template>
+</odoo>

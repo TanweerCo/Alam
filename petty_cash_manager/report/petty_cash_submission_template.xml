@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="petty_cash_submission_report">
+    <t t-foreach="docs" t-as="o">
+        <t t-set="petty_cash_submission" t-value="o.name" />
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style>
+                            .report-header { background-color: #f5f5f5; color: #000000; padding: 10px; margin-bottom: 20px; }
+                            .info-box { background-color: #f5f5f5; border: 1px solid #87CEEB; padding: 10px; margin-bottom: 15px; }
+                            .info-box strong { color: #d3d3d3; }
+                            .expense-table th { background-color: #f5f5f5; color: #000000; }
+
+                            .total-table { background-color: #f5f5f5; }
+                            .total-table .border-black { border-top: 2px solid #c7c7c7; }
+                    </style>
+                    <h4 style="font-weight: bold; color: #000000; text-align: center;background-color: #f5f5f5;padding:5px;margin-top: -50px;font-size: 11px"> Petty Cash Submission</h4>
+                    <div class="row" style="padding:10px;font-size: 9px;">
+                           <div class="col-6">
+                             PC Code :  <span t-field="o.petty_cash_id.name"/>
+                           </div>
+                           <div class="col-6">
+                             Date  :  <t t-esc="o.submission_date"/>
+                           </div>
+                       </div>
+                    <div class="row" style="padding:10px;font-size: 9px;">
+                           <div class="col-6">
+                              PC Name :  <span t-field="o.petty_cash_id.employee_id.name"/>
+                           </div>
+                           <div class="col-6">
+                               REF : <span t-field="o.name"/>
+                            </div>
+                       </div>
+                      <table class="table table-bordered expense-table" style="width: 100%; margin-top: 20px; font-size: 9px;">
+                        <thead>
+                            <tr>
+                                <th>SN#</th>
+                                <th>Date</th>
+                                <th>REF</th>
+                                <t t-if="any(o.expense_details.partner_id)">
+                                    <th>Partner</th>
+                                </t>
+                                <t t-if="any(o.expense_details.analytic_account_id)">
+                                    <th>Analytic Account</th>
+                                </t>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>VAT 5%</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="sn_counter" t-value="0"/>
+                            <t t-foreach="o.expense_details" t-as="line">
+                                <t t-set="sn_counter" t-value="sn_counter + 1"/>
+                                <tr>
+                                    <td><t t-esc="sn_counter"/></td>
+                                    <td><t t-esc="line.date"/></td>
+                                    <td><t t-esc="line.reference"/></td>
+                                    <t t-if="any(o.expense_details.partner_id)">
+                                        <td><t t-esc="line.partner_id.name"/></td>
+                                    </t>
+                                    <t t-if="any(o.expense_details.analytic_account_id)">
+                                        <td><t t-esc="line.analytic_account_id.name or ''"/></td>
+                                    </t>
+                                    <td><t t-esc="line.description"/></td>
+                                    <td><t t-esc="'{:.2f}'.format(line.amount)"/></td>
+                                    <td><t t-esc="'{:.2f}'.format(line.amount_Tax)"/></td>
+                                    <td><t t-esc="'{:.2f}'.format(line.amount_total)"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+
+                        <t t-set="amount" t-value="sum(line.amount or 0 for line in o.expense_details)"/>
+                        <t t-set="amount_Tax" t-value="sum(line.amount_Tax or 0 for line in o.expense_details)"/>
+                        <t t-set="amount_total" t-value="sum(line.amount_total or 0 for line in o.expense_details)"/>
+
+                        <tfoot>
+                            <tr>
+                                <th colspan="4" style="text-align: center; font-weight: bold;">Total</th>
+                                <t t-if="any(o.expense_details.partner_id)">
+                                    <th/>
+                                </t>
+                                <t t-if="any(o.expense_details.analytic_account_id)">
+                                    <th />
+                                </t>
+                                <th class="text-right"><t t-esc="'{:.2f}'.format(amount)"/></th>
+                                <th class="text-right"><t t-esc="'{:.2f}'.format(amount_Tax)"/></th>
+                                <th class="text-right"><t t-esc="'{:.2f}'.format(amount_total)"/></th>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <br/><br/>
+                    <div class="row">
+                        <div class="col-3"/>
+                        <div class="col-3" style="text-align: left; font-size: 9px; font-weight: bold;">
+                            CARD OPENING BALANCE
+                        </div>
+                        <div class="col-3" style="text-align: left; font-size: 9px;">
+                             <t t-esc="o.petty_cash_id.open_balance"/>
+                        </div>
+                        <div class="col-3"/>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <div class="col-3"/>
+                        <div class="col-3" style="text-align: left; font-size: 9px; font-weight: bold;">
+                            PETTY CASH OPENING BALANCE
+                        </div>
+                        <div class="col-3" style="text-align: left; font-size: 9px;">
+                            <t t-esc="o.opening_balance"/>
+                        </div>
+                        <div class="col-3"/>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <div class="col-3"/>
+                        <div class="col-3" style="text-align: left; font-size: 9px; font-weight: bold;">
+                            PETTY CASH SUBMISSION
+                        </div>
+                        <div class="col-3" style="text-align: left; font-size: 9px;">
+                            <t t-esc="o.total_spent"/>
+                        </div>
+                        <div class="col-3"/>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <div class="col-3"/>
+                        <div class="col-3" style="text-align: left; font-size: 9px; font-weight: bold;">
+                            PETTY CASH CLOSING BALANCE
+                        </div>
+                        <div class="col-3" style="text-align: left; font-size: 9px;">
+                            <t t-esc="o.remaining_amount"/>
+                        </div>
+                        <div class="col-3"/>
+                    </div>
+
+                    <br/><br/>
+
+                    <div class="row">
+                        <div class="col-4" style="text-align: center; font-size: 9px; font-weight: bold;">
+                            User Approval:
+                            <span t-field="o.user_approval.name"/>
+                        </div>
+                        <div class="col-8"/>
+                    </div>
+
+                    <br/><br/><br/>
+                </div>
+            </t>
+        </t>
+    </t>
+</template>
+</odoo>
+<!--<odoo>-->
+<!--   <template id="petty_cash_submission_report">-->
+<!--       <t t-call="web.html_container">-->
+<!--           <t t-foreach="docs" t-as="o">-->
+<!--               <t t-call="web.external_layout">-->
+<!--                   <div class="page" style="padding:20px;">-->
+<!--                    <style>-->
+<!--                            .report-header { background-color: #87CEEB; color: white; padding: 10px; margin-bottom: 20px; }-->
+<!--                            .info-box { background-color: #E6F3FF; border: 1px solid #87CEEB; padding: 10px; margin-bottom: 15px; }-->
+<!--                            .info-box strong { color: #d3d3d3; }-->
+<!--                            .expense-table th { background-color: #c7c7c7; color: white; }-->
+<!--                            .expense-table tr:nth-child(even) { background-color: #ededed; }-->
+<!--                            .total-table { background-color: #E6F3FF; }-->
+<!--                            .total-table .border-black { border-top: 2px solid #c7c7c7; }-->
+<!--                    </style>-->
+<!--                       <div class="oe_structure"/>-->
+<!--                       <h2 style="font-weight: bold; color: #FFFFFF; text-align: center;padding:20px; background-color: #c7c7c7;">PETTY CASH SUBMISSION REPORT</h2>-->
+<!--                        <br></br>-->
+<!--                       <div class="row" style="padding:20px;">-->
+<!--                           <div class="col-6">-->
+<!--                             Name :  <span t-field="o.name"/>-->
+<!--                           </div>-->
+<!--                           <div class="col-6">-->
+<!--                             Submission Date : <span t-field="o.submission_date"/>-->
+<!--                           </div>-->
+<!--                       </div>-->
+<!--                       <hr style="border: 2px solid black; width: 100%; margin: 10px 0;" />-->
+<!--                       <div style="padding:20px;">-->
+<!--                        User Approval : <span t-field="o.user_approval"/>-->
+<!--                       </div>-->
+<!--                       <div style="padding:20px;">-->
+<!--                        Petty Card : <span t-field="o.petty_cash_id.name"/>-->
+<!--                       </div>-->
+<!--                       <hr style="border: 2px solid black; width: 100%; margin: 10px 0;" />-->
+<!--                      -->
+<!--                       -->
+<!--                       <div class="row" style="padding:20px;">-->
+<!--                           <div class="col-6">-->
+<!--                            Total Amount Spent : <span t-field="o.total_spent"/>-->
+<!--                           </div>-->
+<!--                           <div class="col-6">-->
+<!--                            Remaining Amount : <span t-field="o.remaining_amount"/>-->
+<!--                           </div>-->
+<!--                       </div>-->
+<!--                       <hr style="border: 2px solid black; width: 100%; margin: 10px 0;" />-->
+<!--                       <br/><br/>-->
+<!--                            <table border="2" class="expense-table" style="width: 100%;padding: 10px;">-->
+<!--                                <thead style="background-color: #0064c3;color: #FFFFFF;">-->
+<!--                                    <tr>-->
+<!--                                        <th style="width: 15%; text-align:left;padding: 10px;">Date</th>-->
+<!--                                        <th style="width: 15%; text-align:right;padding: 10px;">REF</th>-->
+<!--                                        <th style="width: 20%;text-align:right;padding: 10px;">A/C Code</th>-->
+<!--                                        <th style="width: 20%;text-align:right;padding: 10px;">A/C Name</th>-->
+<!--                                        <th style="width: 20%; text-align:right;padding: 10px;">Description</th>-->
+<!--                                        <th style="width: 10%;text-align:right;padding: 10px;">Amount</th>-->
+<!--                                    </tr>-->
+<!--                                </thead>-->
+<!--                                <tbody>-->
+<!--                                    <t t-foreach="o.expense_details" t-as="dec">-->
+<!--                                        <tr>-->
+<!--                                            <td style="text-align: left; padding: 10px;">-->
+<!--                                                <t t-esc="dec.date"/>-->
+<!--                                            </td>-->
+<!--                                            <td style="text-align: right; padding: 10px;">-->
+<!--                                                <t t-esc="dec.reference"/>-->
+<!--                                            </td>-->
+<!--                                            <td style="text-align: right; padding: 10px;">-->
+<!--                                                <t t-esc="dec.account_code"/>-->
+<!--                                            </td>-->
+<!--                                            <td style="text-align: right; padding: 10px;">-->
+<!--                                                <t t-esc="dec.account.name"/>-->
+<!--                                            </td>-->
+<!--                                            <td style="text-align: right; padding: 10px;">-->
+<!--                                                <t t-esc="dec.description"/>-->
+<!--                                            </td>-->
+<!--                                            <td style="text-align: right; padding: 10px;">-->
+<!--                                                <t t-esc="dec.amount"/>-->
+<!--                                            </td>-->
+<!--                                        </tr>-->
+<!--                                    </t>-->
+<!--                                </tbody>-->
+<!--                            </table>-->
+<!--                   </div>-->
+<!--               </t>-->
+<!--           </t>-->
+<!--       </t>-->
+<!--   </template>-->
+<!--</odoo>-->

@@ -1,0 +1,255 @@
+<odoo>
+<data>
+    <record id="view_corporate_tax_form" model="ir.ui.view">
+        <field name="name">corporate.tax.form</field>
+        <field name="model">corporate.tax</field>
+        <field name="arch" type="xml">
+            <form string="Corporate Tax">
+                
+                <header>
+                        <field name="status" widget="statusbar"/>
+                        <button string="Set To Draft" name="set_to_draft" type="object" class="oe_highlight"
+                                invisible="status in  ('draft')" />
+                        <button string="Done" name="set_to_done" type="object" class="oe_highlight"
+                                invisible="status in  ('done')"/>
+                    <button string="Create Line" name="action_create_corporate_line" type="object" class="oe_highlight"
+                               />
+                    <button string="Print Xlsx" name="action_print_excel" type="object" class="oe_highlight"
+                               />
+
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="vat_registration_id" options="{'no_create': True, 'no_open': True}" readonly="status in  ('done')"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="corporate_tax_number"/>
+                    
+                        </group>
+                        <group>
+                            <field name="legal_name"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Corporate Tax Details">
+                                <field name="corporate_tax_line">
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="display_type" invisible="1"/>
+                                                <field name="line_type" invisible="display_type == 'line_section'"/>
+                                                <label for="name" string="Section Name (eg. Products, Services)" invisible="display_type != 'line_section'"/>
+                                                <field name="name" invisible="display_type != 'line_section'" />
+                                            </group>
+                                            <group>
+                                                <field name="seq"  />
+                                                <field name="current_period" readonly="1" />
+                                            </group>
+                                        </group>
+                                        <div string="Account Details">
+                                            <field name="account_id" nolabel="1" invisible="seq ==1">
+                                                <tree>
+                                                    <field name="code" />
+                                                    <field name="name" />
+                                                    <field name="account_type" />
+                                                </tree>
+                                            </field>
+                                        </div>
+
+                                    </form>
+                                   <tree
+                                        decoration-class="
+                                            seq == 0 and 'highlight-zero' or
+                                            seq == 1 and 'highlight-four' or
+                                            seq != 0 and 'highlight-nonzero' or ''"
+                                        class="vat_one2many_tree"
+                                        decoration-info="seq != 4 and seq != 0"
+                                        colors="green:seq==4; red:seq==0; blue:seq != 7" create="false"
+                                        delete="false">
+
+                                        <control>
+                                            <create name="add_product_control" string="Add a Line" />
+                                            <create name="add_section_control" string="Add a Section"
+                                                    context="{'default_display_type': 'line_section', 'extra_info': 'Extra Details'}"/>
+                                        </control>
+
+                                        <field name="sequence" widget="handle" />
+                                        <field name="display_type" column_invisible="True"/>
+                                        <field name="name" class="line_amount" widget="section_and_note_text" readonly="seq in ('1','4')"/>
+                                        <field name="current_period" widget="integer" olumn_invisible="display_type == 'line_section'"  readonly="seq in ('1','4')"/>
+                                        <field name="seq" column_invisible="True"/>
+                                        <field name="type" column_invisible="True" />
+                                        <field name="type_style" column_invisible="True" />
+                                    </tree>
+
+                                </field>
+                            <div>
+                                <div class="col-3">
+
+                                </div>
+                                <div class="col-9 text-end">
+                                    <group>
+                                    <field name="net_profit" widget="integer"/>
+                                    <field name="total_corporate_tax_amount" widget="integer"/>
+                                </group>
+                                </div>
+
+
+                            </div>
+                        </page>
+                        <page string="Statement of Other Comprehensive Income">
+                                <field name="comprehensive_tax_line">
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="display_type" invisible="1"/>
+                                                <field name="comprehensive_type" invisible="display_type == 'line_section'"/>
+                                                <label for="name" string="Section Name (eg. Products, Services)" invisible="display_type != 'line_section'"/>
+                                                <field name="name" invisible="display_type != 'line_section'" />
+                                            </group>
+                                            <group>
+                                                <field name="seq"  />
+                                                <field name="current_period" readonly="1" />
+                                            </group>
+                                        </group>
+                                        <div string="Account Details">
+                                            <field name="account_id" nolabel="1" invisible="seq ==1">
+                                                <tree>
+                                                    <field name="code" />
+                                                    <field name="name" />
+                                                    <field name="account_type" />
+                                                </tree>
+                                            </field>
+                                        </div>
+
+                                    </form>
+                                   <tree
+                                        decoration-class="
+                                            seq == 0 and 'highlight-zero' or
+                                            seq == 1 and 'highlight-four' or
+                                            seq != 0 and 'highlight-nonzero' or ''"
+                                        class="vat_one2many_tree"
+                                        decoration-info="seq != 4 and seq != 0"
+                                        colors="green:seq==4; red:seq==0; blue:seq != 7" create="false"
+                                        delete="false">
+
+                                        <control>
+                                            <create name="add_product_control" string="Add a Line" />
+                                            <create name="add_section_control" string="Add a Section"
+                                                    context="{'default_display_type': 'line_section', 'extra_info': 'Extra Details'}"/>
+                                        </control>
+
+                                        <field name="sequence" widget="handle" />
+                                        <field name="display_type" column_invisible="True"/>
+                                        <field name="name" widget="section_and_note_text" readonly="seq in ('1','4')"/>
+                                        <field name="current_period" widget="integer" olumn_invisible="display_type == 'line_section'"  readonly="seq in ('1','4')"/>
+                                        <field name="seq" column_invisible="True"/>
+                                    </tree>
+
+                                </field>
+                        </page>
+                        <page string="Statement of Financial Position">
+                                <field name="financial_position_tax_line">
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="display_type" invisible="1"/>
+                                                <field name="financial_position_type" invisible="display_type == 'line_section'"/>
+                                                <label for="name" string="Section Name (eg. Products, Services)" invisible="display_type != 'line_section'"/>
+                                                <field name="name" invisible="display_type != 'line_section'" />
+                                            </group>
+                                            <group>
+                                                <field name="seq"  />
+                                                <field name="current_period" readonly="1" />
+                                            </group>
+                                        </group>
+                                        <div string="Account Details">
+                                            <field name="account_id" nolabel="1" invisible="seq ==1">
+                                                <tree>
+                                                    <field name="code" />
+                                                    <field name="name" />
+                                                    <field name="account_type" />
+                                                </tree>
+                                            </field>
+                                        </div>
+
+                                    </form>
+                                   <tree
+                                        decoration-class="
+                                            seq == 0 and 'highlight-zero' or
+                                            seq == 1 and 'highlight-four' or
+                                            seq != 0 and 'highlight-nonzero' or ''"
+                                        class="vat_one2many_tree"
+                                        decoration-info="seq != 4 and seq != 0"
+                                        colors="green:seq==4; red:seq==0; blue:seq != 7" create="false"
+                                        delete="false">
+
+                                        <control>
+                                            <create name="add_product_control" string="Add a Line" />
+                                            <create name="add_section_control" string="Add a Section"
+                                                    context="{'default_display_type': 'line_section', 'extra_info': 'Extra Details'}"/>
+                                        </control>
+
+                                        <field name="sequence" widget="handle" />
+                                        <field name="display_type" column_invisible="True"/>
+                                        <field name="name" widget="section_and_note_text" readonly="seq in ('1','4')"/>
+                                        <field name="current_period" widget="integer" olumn_invisible="display_type == 'line_section'"  readonly="seq in ('1','4')"/>
+                                        <field name="seq" column_invisible="True"/>
+                                    </tree>
+
+                                </field>
+                        </page>
+<!--                        <page string="Information">-->
+<!--                            <group>-->
+<!--                                <group>-->
+<!--                                    <field name="income" readonly='1'/>-->
+<!--                                    <field name="other_income" readonly='1'/>-->
+<!--                                    <field name="expense" readonly='1'/>-->
+<!--                                    <field name="other_expense" readonly='1'/>-->
+<!--                                    <field name="income_total" readonly='1'/>-->
+<!--                                    <field name="total_corporate_tax" readonly='1'/>-->
+<!--                                </group>-->
+<!--                            </group>-->
+<!--                        </page>-->
+                    </notebook>
+                </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids" options="{'post_refresh': 'recipients'}"/>
+                    </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_corporate_tax_tree" model="ir.ui.view">
+        <field name="name">corporate.tax.tree</field>
+        <field name="model">corporate.tax</field>
+        <field name="arch" type="xml">
+            <tree string="Corporate Taxes">
+               <field name="name"/>
+               <field name="corporate_tax_number"/>
+               <field name="status"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_corporate_tax" model="ir.actions.act_window">
+        <field name="name">Corporate Tax</field>
+        <field name="res_model">corporate.tax</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    
+    <menuitem id="menu_corporate_tax_list"
+              name="Corporate Tax"
+              action="action_corporate_tax"
+              parent="menu_vat_declaration_parent"
+              sequence="1"/>
+          </data>
+</odoo>

@@ -1,0 +1,152 @@
+
+.o_petty_cash_dashboard {
+  padding: 16px;
+
+  .o_petty_cash_title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .o_petty_cash_topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .o_petty_cash_subtitle {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .o_pc_chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.04);
+    font-size: 12px;
+    color: rgba(0,0,0,0.75);
+  }
+
+  .o_petty_cash_nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .o_pc_nav_btn {
+    border-radius: 999px;
+    padding: 6px 12px;
+  }
+
+  .o_petty_cash_filters {
+    border-radius: 14px;
+  }
+
+  .o_pc_filters_body {
+    padding: 12px 14px;
+  }
+
+  .o_pc_filters_row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 0.8fr;
+    gap: 12px;
+    align-items: end;
+  }
+
+  .o_pc_filter_btn .btn {
+    border-radius: 10px;
+  }
+
+  .o_pc_filters_hint {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+
+  .o_petty_cash_kpis {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .o_petty_cash_kpi {
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 14px;
+    padding: 12px 12px;
+    background: #fff;
+    min-height: 84px;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .o_petty_cash_kpi_label {
+      font-size: 12px;
+      color: rgba(0,0,0,0.6);
+      margin-bottom: 4px;
+    }
+    .o_petty_cash_kpi_value {
+      font-size: 18px;
+      font-weight: 700;
+      color: rgba(0,0,0,0.85);
+      line-height: 1.15;
+    }
+    .o_petty_cash_kpi_hint {
+      margin-top: 4px;
+      font-size: 11px;
+      color: rgba(0,0,0,0.5);
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: rgba(0,0,0,0.15);
+    }
+  }
+
+  .o_pc_kpi_balance { cursor: pointer; &::before { background: #6f42c1; } }
+  .o_pc_kpi_debit { cursor: pointer; &::before { background: #198754; } }
+  .o_pc_kpi_credit { cursor: pointer; &::before { background: #dc3545; } }
+  .o_pc_kpi_net { &::before { background: #0d6efd; } }
+  .o_pc_kpi_req { cursor: pointer; &::before { background: #fd7e14; } }
+  .o_pc_kpi_sub { cursor: pointer; &::before { background: #20c997; } }
+
+  .o_pc_two_cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .o_pc_row_click {
+    cursor: pointer;
+  }
+
+  .card {
+    border-radius: 14px;
+  }
+
+  .card-header {
+    background: rgba(0,0,0,0.02);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+
+  // Responsive
+  @media (max-width: 1400px) {
+    .o_petty_cash_kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .o_pc_filters_row { grid-template-columns: 1fr 1fr; }
+    .o_pc_two_cols { grid-template-columns: 1fr; }
+  }
+}

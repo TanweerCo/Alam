@@ -1,0 +1,14 @@
+
+/* Parent menu heading text color only */
+.o_main_navbar .dropdown-menu .dropdown-header,
+.o_menu_sections .dropdown-menu .dropdown-header {
+    color: #6f42c1 !important;
+    font-weight: 700 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+.o_main_navbar .dropdown-menu .dropdown-header:hover,
+.o_menu_sections .dropdown-menu .dropdown-header:hover {
+    background: transparent !important;
+}

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="petty_cash_ledger_pdf_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t t-set="w" t-value="docs and docs[0]"/>
+                <t t-if="w">
+                    <t t-set="lines_totals" t-value="w._get_lines()"/>
+                    <t t-set="lines" t-value="lines_totals[0]"/>
+                    <t t-set="totals" t-value="lines_totals[1]"/>
+                    <div class="page">
+                        <h2>Petty Cash Ledger</h2>
+                        <p>
+                            <strong>Employee:</strong>
+                            <t t-esc="w.employee_id.name or ''"/>
+                            &#160; | &#160;
+                            <strong>Card:</strong>
+                            <t t-esc="w.card_id.display_name"/>
+                            &#160; | &#160;
+                            <strong>Account:</strong>
+                            <t t-esc="w.card_id.account_id.display_name"/>
+                        </p>
+                        <p>
+                            <strong>Period:</strong>
+                            <t t-esc="w.date_from or ''"/> → <t t-esc="w.date_to or ''"/>
+                            &#160; | &#160;
+                            <strong>Target:</strong>
+                            <t t-esc="dict(w._fields['target_move'].selection).get(w.target_move)"/>
+                        </p>
+
+                        <table class="table table-sm table-bordered" style="width:100%; font-size:11px;">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Journal</th>
+                                    <th>Move</th>
+                                    <th>Ref</th>
+                                    <th>Label</th>
+                                    <th>Partner</th>
+                                    <th class="text-end">Debit</th>
+                                    <th class="text-end">Credit</th>
+                                    <th class="text-end" t-if="w.show_running_balance">Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="lines" t-as="l">
+                                    <tr>
+                                        <td><t t-esc="l['date']"/></td>
+                                        <td><t t-esc="l['journal']"/></td>
+                                        <td><t t-esc="l['move']"/></td>
+                                        <td><t t-esc="l['ref']"/></td>
+                                        <td><t t-esc="l['label']"/></td>
+                                        <td><t t-esc="l['partner']"/></td>
+                                        <td class="text-end"><t t-esc="('%.2f' % l['debit'])"/></td>
+                                        <td class="text-end"><t t-esc="('%.2f' % l['credit'])"/></td>
+                                        <td class="text-end" t-if="w.show_running_balance"><t t-esc="('%.2f' % l['balance'])"/></td>
+                                    </tr>
+                                </t>
+                                <t t-if="not lines">
+                                    <tr>
+                                        <td colspan="9" class="text-center">No lines</td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="6" class="text-end">Totals</th>
+                                    <th class="text-end"><t t-esc="('%.2f' % totals['debit'])"/></th>
+                                    <th class="text-end"><t t-esc="('%.2f' % totals['credit'])"/></th>
+                                    <th class="text-end" t-if="w.show_running_balance"><t t-esc="('%.2f' % totals['balance'])"/></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </t>
+                <t t-if="not w">
+                    <div class="page"><p>No data.</p></div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_petty_cash_ledger_pdf" model="ir.actions.report">
+        <field name="name">Petty Cash Ledger</field>
+        <field name="model">petty.cash.ledger.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">petty_cash_manager.petty_cash_ledger_pdf_template</field>
+        <field name="report_file">petty_cash_manager.petty_cash_ledger_pdf_template</field>
+        <field name="print_report_name">'Petty Cash Ledger - %s' % (object.card_id.display_name)</field>
+    </record>
+
+    <record id="action_report_petty_cash_ledger_xlsx" model="ir.actions.report">
+        <field name="name">Petty Cash Ledger (XLSX)</field>
+        <field name="model">petty.cash.ledger.wizard</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">petty_cash_manager.petty_cash_ledger_xlsx</field>
+        <field name="report_file">petty_cash_manager.petty_cash_ledger_xlsx</field>
+        <field name="print_report_name">'Petty Cash Ledger - %s' % (object.card_id.display_name)</field>
+    </record>
+</odoo>

@@ -1,0 +1,91 @@
+<odoo>
+    <record id="view_submission_tree" model="ir.ui.view">
+        <field name="name">Petty Cash Submission</field>
+        <field name="model">petty.cash.submission</field>
+        <field name="arch" type="xml">
+            <tree string="Petty Cash Submissions">
+                <field name="name"/>
+                <field name="submission_date"/>
+                <field name="total_spent"/>
+                <field name="remaining_amount"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_submission_form" model="ir.ui.view">
+        <field name="name">Petty Cash Submission</field>
+        <field name="model">petty.cash.submission</field>
+        <field name="arch" type="xml">
+            <form string="Petty Cash Submission" >
+                <header>
+                    <field name="state" widget="statusbar" />
+                      <button string="Submit" type="object" name="action_submit_payment" class="btn-primary" invisible="state not in  ('draft')" />
+<!--                    <button string="Approve" type="object" name="action_submit_payment" class="btn-success" invisible="state in  ('submitted' ,'approved')"/>-->
+                </header>
+                <sheet>
+                    <div class="row">
+                        <div class="oe_title">
+                            <group>
+                               <h1>
+                                    <field name="name"/>
+                                </h1>
+                            </group>
+                            <group>
+                             <field name="user_approval" readonly="state in ('submitted')"/>
+                             <field name="submission_date" readonly="state in ('submitted')"/>
+                            </group>
+                        </div>
+                    </div>
+                     <group string="Petty Cash Details">
+                         <group>
+                             <field name="petty_cash_id" options='{"no_open": True, "no_create": True}' readonly="state in ('submitted')" />
+                            </group>
+                         <group>
+<!--                             <field name="code_petty_cash"/>-->
+                         </group>
+                    </group>
+                     <group string="Amount Details">
+                        <group>
+                            <field name="total_spent" readonly="1" />
+                            <field name="remaining_amount" readonly="1"/>
+                            <field name="opening_balance" invisible="1"/>
+                        </group>
+                    </group>
+                <notebook>
+                    <page string="Expense Details" name="expense_details">
+                       <field name="expense_details" context="{'default_submission_id': active_id}">
+                            <tree editable="bottom">
+                                <field name="date"/>
+                                <field name="reference"/>
+                                <field name="category_id"/>
+                                <field name="partner_id"/>
+                                <field name="analytic_account_id"/>
+                                   <field name="account_id"
+                   options="{'no_create': True}"
+                   placeholder="Select expense account"/>
+                                <field name="description"/>
+                                <field name="amount"/>
+                                <field name="tax_id" widget="many2many_tags" options="{'no_create_edit': True}"/>
+                                <field name="discount" optional="hide" />
+                                <field name="amount_Tax"/>
+                                <field name="amount_total"/>
+                                <field name="company_id" column_invisible="True" />
+                                <field name="currency_id" column_invisible="True" />
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+                 </sheet>
+                 <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+            </form>
+        </field>
+    </record>
+
+
+
+</odoo>

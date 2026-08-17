@@ -1,0 +1,52 @@
+<odoo>
+    <record id="view_vendor_statement_form" model="ir.ui.view">
+        <field name="name">vendor.statement.summary.form</field>
+        <field name="model">vendor.statement.summary</field>
+        <field name="arch" type="xml">
+            <form string="Vendor Statement">
+                <header>
+                    <button name="action_load_preview" type="object" string="Load Preview" class="btn-primary"/>
+                    <button name="action_export_excel" type="object" string="Export Excel"/>
+                    <button name="action_print_pdf" type="object" string="Print PDF"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="report_type"/>
+                        </group>
+                        <group>
+                            <field name="customer_mode"/>
+                            <field name="partner_id" invisible="customer_mode != 'selected'"/>
+                        </group>
+                    </group>
+
+                    <separator string="Preview"/>
+
+                    <field name="preview_html" widget="html" readonly="1" nolabel="1"/>
+
+                    <group invisible="not excel_file">
+                        <field name="excel_filename" invisible="1"/>
+                        <field name="excel_file" filename="excel_filename" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_vendor_statement" model="ir.actions.act_window">
+        <field name="name">Vendor Statement</field>
+        <field name="res_model">vendor.statement.summary</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_vendor_statement_form"/>
+        <field name="target">current</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem id="menu_vendor_statement"
+              name="Vendor Statement"
+              parent="menu_financial_reports_root"
+              action="action_vendor_statement"
+              sequence="45"/>
+</odoo>

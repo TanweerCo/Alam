@@ -1,0 +1,22 @@
+<odoo>
+    <record id="ir_cron_generate_fiscal_year_periods" model="ir.cron">
+        <field name="name">Generate Controlled Fiscal Year Periods</field>
+        <field name="model_id" ref="model_account_fiscal_year_period"/>
+        <field name="state">code</field>
+        <field name="code">model.generate_missing_periods(years_back=5, years_forward=2)</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+    </record>
+    <record id="ir_cron_auto_prepare_year_closing" model="ir.cron">
+        <field name="name">Auto Prepare Fiscal Year Closing</field>
+        <field name="model_id" ref="model_account_fiscal_year_closing"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_auto_prepare_year_closing()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

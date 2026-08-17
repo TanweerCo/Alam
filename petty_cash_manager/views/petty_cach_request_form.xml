@@ -1,0 +1,80 @@
+<odoo>
+    <!-- Petty Cash Request Form -->
+    <record id="view_petty_cash_request_form" model="ir.ui.view">
+        <field name="name">Petty Cash Request</field>
+        <field name="model">petty.cash.request</field>
+        <field name="arch" type="xml">
+            <form string="Petty Cash Request">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                    <button string="Confirm" name="action_approve" type="object" class="oe_highlight"
+                        invisible="state != 'draft' "  />
+                    <button string="To Draft" name="action_to_draft" type="object" class="oe_highlight"
+                        invisible="state != 'approve' "  />
+                    <!-- Pay button, visible only in approved state -->
+                    <!-- Reimburse button, visible only in paid state -->
+                    <button name="action_reimburse" string="Reimburse" type="object" class="btn-primary"
+                        invisible="state != 'approve'"
+                            />
+                </header>
+                <sheet>
+                    <div class="row">
+                        <div class="col-6 oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group class="col-6">
+                            <field name="date" readonly="state != 'draft'"/>
+                        </group>
+                    </div>
+                    <group string="Applicant's Details">
+                        <group>
+                            <field name="petty_card" readonly="state != 'draft'" />
+                            <field name="user_approval" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="account_id" clickable="False" readonly="True"/>
+                            <field name="account_code" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="request_amount" readonly="state != 'draft'"/>
+                            <field name="amount_in_words" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="follow" readonly="state != 'draft'"/>
+                            <field name="note" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+<!--     <record id="action_petty_cash_dashboard" model="ir.actions.client">-->
+<!--        <field name="name">Petty Cash Dashboard</field>-->
+<!--        <field name="tag">petty_cash_dashboard</field>-->
+<!--    </record>-->
+
+<!--    <menuitem id="menu_petty_cash_dashboard"-->
+<!--              name="Petty Cash Dashboard"-->
+<!--              parent="petty_cash_manager.menu_petty_cash_accounting"-->
+<!--              action="action_petty_cash_dashboard"-->
+<!--              sequence="1"/>-->
+
+    <!-- Action for Petty Cash Requests -->
+    <record id="action_petty_cash_request" model="ir.actions.act_window">
+        <field name="name">Petty Cash Requests</field>
+        <field name="res_model">petty.cash.request</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu Item for Petty Cash Requests -->
+    <menuitem id="menu_petty_cash_accounting_root"
+              name="Petty Cash Requests"
+              parent="petty_cash_manager.menu_petty_cash_accounting"
+              action="action_petty_cash_request"
+              sequence="3"/>
+</odoo>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_authorised_signatory_form" model="ir.ui.view">
+        <field name="name">authorised.signatory.form</field>
+        <field name="model">authorised.signatory</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                        <field name="status" widget="statusbar"/>
+                        <button string="Set To Draft" name="set_to_draft" type="object" class="oe_highlight"
+                                invisible="status  in  ('draft')" />
+                        <button string="Done" name="set_to_done" type="object" class="oe_highlight"
+                                 invisible="status  in  ('done')"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name_english"/>
+                            <field name="name_arabic"/>
+                            <field name="mobile_country_code"/>
+                            <field name="mobile_number"/>
+                        </group>
+                        <group>
+                            <field name="email"/>
+                            <field name="date_of_submission"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids" options="{'post_refresh': 'recipients'}"/>
+                    </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_authorised_signatory_tree" model="ir.ui.view">
+        <field name="name">authorised.signatory.tree</field>
+        <field name="model">authorised.signatory</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name_english"/>
+                <field name="name_arabic"/>
+                <field name="mobile_number"/>
+                <field name="email"/>
+                <field name="date_of_submission"/>
+            </tree>
+        </field>
+    </record>
+
+
+
+    <record id="action_authorised_signatory" model="ir.actions.act_window">
+        <field name="name">Authorised Signatory</field>
+        <field name="res_model">authorised.signatory</field>
+        <field name="view_mode">tree,form</field>
+        <!-- <field name="search_view_id" ref="view_vat_declaration_search"/> -->
+    </record>
+
+
+
+
+<!--     <menuitem id="menu_authorised_signatory_parent"
+              name="Authorised Signatory"
+              parent="menu_uae_vat_main"
+              sequence="2"/>
+
+    <menuitem id="menu_authorised_signatory"
+              name="Authorised Signatory"
+              action="action_authorised_signatory"
+              parent="menu_authorised_signatory_parent"
+              sequence="1"/> -->
+
+</odoo>

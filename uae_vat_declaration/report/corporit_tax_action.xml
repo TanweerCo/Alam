@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- PDF Report -->
+    <record id="action_corporate_tax_report_pdf" model="ir.actions.report">
+        <field name="name">PDF All Report</field>
+        <field name="model">corporate.tax</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">uae_vat_declaration.report_corporit_template</field>
+        <field name="report_file">uae_vat_declaration.report_corporit_template</field>
+        <field name="binding_model_id" ref="model_corporate_tax"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_corporate_tax_pdf" model="ir.actions.report">
+        <field name="name">PDF Corporate Tax Report</field>
+        <field name="model">corporate.tax</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">uae_vat_declaration.report_corporate_tax_template</field>
+        <field name="report_file">uae_vat_declaration.report_corporate_tax_template</field>
+        <field name="binding_model_id" ref="model_corporate_tax"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_Comprehensive_tax_pdf" model="ir.actions.report">
+        <field name="name">PDF Comprehensive Report</field>
+        <field name="model">corporate.tax</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">uae_vat_declaration.report_comprehensive_template</field>
+        <field name="report_file">uae_vat_declaration.report_comprehensive_template</field>
+        <field name="binding_model_id" ref="model_corporate_tax"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_financial_position_tax_pdf" model="ir.actions.report">
+        <field name="name">PDF Financial Position Report</field>
+        <field name="model">corporate.tax</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">uae_vat_declaration.report_financial_position_template</field>
+        <field name="report_file">uae_vat_declaration.report_financial_position_template</field>
+        <field name="binding_model_id" ref="model_corporate_tax"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Excel Report -->
+<!--   <record id="action_corporate_tax_report_xlsx" model="ir.actions.report">-->
+<!--        <field name="name">Excel Report</field>-->
+<!--        <field name="model">corporate.tax</field>-->
+<!--        <field name="report_type">xlsx</field>-->
+<!--        <field name="report_name">uae_vat_declaration.report_xlsx</field>-->
+<!--        <field name="binding_model_id" ref="model_corporate_tax"/>-->
+<!--        <field name="binding_type">report</field>-->
+<!--    </record>-->
+
+    
+
+</odoo>

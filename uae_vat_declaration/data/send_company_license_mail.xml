@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+        <record id="commercial_license_expiry_email_template" model="mail.template">
+            <field name="name">Commercial License Expiry Notification</field>
+            <field name="model_id" ref="base.model_res_company"/>
+            <field name="email_from">${(object.company_id.email or 'admin@example.com')|safe}</field>
+            <field name="email_to">${(object.email}</field>
+            <field name="subject">تنبيه: انتهاء الرخصة التجارية قريبًا</field>
+            <field name="body_html">
+                <![CDATA[
+                <p>مرحبًا ${object.name},</p>
+                <p>تنبيه: رخصتك التجارية (${object.commercial_license}) ستنتهي في ${object.commercial_license_expiry_date}.</p>
+                <p>يرجى تجديدها في أقرب وقت ممكن.</p>
+                <p>تحياتنا،</p>
+                <p>فريق الإدارة</p>
+                ]]>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,891 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_corporit_template">
+        <t t-call="web.html_container">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <style>
+                            .report-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                font-size: 12px;
+                            }
+                            .report-table th, .report-table td {
+                                border: 1px solid #000;
+                                padding: 4px;
+                            }
+                            .report-table th {
+                                background-color: #797d7f;
+                            }
+                            .text-right {
+                                text-align: right;
+                            }
+                            .section-header {
+                                background-color: #eee;
+                                font-weight: bold;
+                            }
+                            .subtotal {
+                                background-color: #ddd;
+                                font-weight: bold;
+                            }
+                        </style>
+                    <div class="page" style="margin-top: -50px;">
+
+                    <t t-foreach="docs" t-as="o">
+                        <t t-set="qr_code" t-value="o.qr_code" />
+                   
+                    
+                            <div style=" color: #000000; text-align: center;">
+                                <h6 style="width: 100%; height: 30%;background-color: #D9D9D9; color: #fff; text-align: center; padding:10px ">
+                                   Corporte Tax - ضريبة الشركات 
+                                </h6>
+                            </div>
+
+<!--                            <hr style="border: 2px solid black; width: 100%; margin: 10px 0;font-size:9pt" />-->
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Ref :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span t-esc="o.name"/>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">رقم المرجع</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Corporate Tax NO :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span t-esc="o.vat_registration_id.company_corprate_tax"/>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">رقم ضريبة الشركات</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Legal Name in English :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span ><t t-esc="o.vat_registration_id.legal_name_english"/></span>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">الاسم القانوني باللغة الانجليزية</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Legal Name in Arabic :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span ><t t-esc="o.vat_registration_id.legal_name_arabic"/></span>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">الاسم  القانوني باللغة العربية</span>
+                                </div>
+                            </div>
+                            <br/>
+
+
+                           <table class="report-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th class="text-right">Amount (AED)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.corporate_tax_line" t-as="line">
+                                        <!-- Section Header -->
+                                        <t t-if="line.line_type in [ 'gross_profit_loss', 'non_operating_expense', 'non_operating_revenue',
+                                                                    'other_items', 'net_profit_loss','net_non_operating_expenses',
+                                                                    'net_interest_income', 'net_gains_losses_on_disposal_of_assets']">
+                                            <tr class="section-header">
+                                                <td>
+                                                    <span t-esc="line.name"/>
+                                                </td>
+                                                <td class="text-right">
+                                                     <span t-esc="'{:,.2f} AED'.format(line.current_period or 0.0)"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+
+                                        <!-- Subtotal Row -->
+                                        <t t-elif="line.line_type == 'net_foreign_exchange_losses_gains'">
+                                            <tr class="subtotal">
+                                                <td style="padding-left:25px;">
+                                                    <span t-esc="line.name"/>
+                                                </td>
+                                                <td class="text-right">
+                                                     <span t-esc="'{:,.2f} AED'.format(line.current_period or 0.0)"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+
+                                        <!-- Regular Line -->
+                                        <t t-else="">
+                                            <tr>
+                                                <td>
+                                                    <span t-esc="line.name"/>
+                                                </td>
+                                                <td class="text-right">
+                                                    <span t-esc="'{:,.2f} AED'.format(line.current_period or 0.0)"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                </tbody>
+                            </table>
+                        <br/>
+                        <div class="row">
+                            <div class="col-4"/>
+                            <div class="col-8">
+                                <table class="report-table">
+                                    <tbody>
+                                        <tr>
+                                            <td style="text-align: left; padding: 10px;"><strong>Net Operating Income (AED):</strong></td>
+                                            <td style="text-align: left; padding: 10px; background-color: #ddd;"> <span t-esc="'{:,.2f} AED'.format(o.net_profit or 0.0)"/> </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: left; padding: 10px;"><strong>Cost of Revenue (AED):</strong></td>
+                                            <td style="text-align: left; padding: 10px; background-color: #ddd;"> <span t-esc="'{:,.2f} AED'.format(o.total_corporate_tax_amount or 0.0)"/> </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+
+
+
+<!--                            <div style="font-weight: bold; color: #000000; text-align:left;font-size:7pt;"><t t-esc="o.current_datetime"/></div>-->
+                    </t>
+                  </div>
+                    <div style="page-break-before: always;"/>
+                    <div class="page" style="size: A4 landscape; padding: 10px;">
+                        <main>
+                             <div style=" color: #000000; text-align: center;">
+                                <h6 style="width: 100%; height: 30%;background-color: #D9D9D9; color: #fff; text-align: center; padding:10px ">
+                                   Comprehensive Tax - الضريبة الشاملة
+                                </h6>
+                            </div>
+
+<!--                            <hr style="border: 2px solid black; width: 100%; margin: 10px 0;font-size:9pt" />-->
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Ref :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span t-esc="o.name"/>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">رقم المرجع</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Corporate Tax NO :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span t-esc="o.vat_registration_id.company_corprate_tax"/>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">رقم ضريبة الشركات</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Legal Name in English :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span ><t t-esc="o.vat_registration_id.legal_name_english"/></span>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">الاسم القانوني باللغة الانجليزية</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Legal Name in Arabic :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span ><t t-esc="o.vat_registration_id.legal_name_arabic"/></span>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">الاسم  القانوني باللغة العربية</span>
+                                </div>
+                            </div>
+                            <br/>
+
+
+                               <table class="report-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th class="text-right">Amount (AED)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="o.comprehensive_tax_line" t-as="line">
+                                            <!-- Section Header -->
+                                            <t t-if="line.comprehensive_type == 'total_income_losses_comprehensive_tax_income'">
+                                                <tr class="section-header">
+                                                    <td>
+                                                        <span t-esc="line.name"/>
+                                                    </td>
+                                                    <td class="text-right">
+                                                         <span t-esc="'{:,.2f} AED'.format(line.current_period or 0.0)"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                            <!-- Regular Line -->
+                                            <t t-else="">
+                                                <tr>
+                                                    <td style="padding-left:25px;">
+                                                        <span t-esc="line.name"/>
+                                                    </td>
+                                                    <td class="text-right">
+                                                        <span t-esc="'{:,.2f} AED'.format(line.current_period or 0.0)"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                    </tbody>
+                                </table>
+                        </main>
+                    </div>
+                    <div style="page-break-before: always;"/>
+                    <div class="page" style="size: A4 landscape; padding: 10px;">
+                        <main>
+                             <div style=" color: #000000; text-align: center;">
+                                <h6 style="width: 100%; height: 30%;background-color: #D9D9D9; color: #fff; text-align: center; padding:10px ">
+                                   Financial Position -  المركز المالي
+                                </h6>
+                            </div>
+
+<!--                            <hr style="border: 2px solid black; width: 100%; margin: 10px 0;font-size:9pt" />-->
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Ref :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span t-esc="o.name"/>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">رقم المرجع</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Corporate Tax NO :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span t-esc="o.vat_registration_id.company_corprate_tax"/>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">رقم ضريبة الشركات</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Legal Name in English :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span ><t t-esc="o.vat_registration_id.legal_name_english"/></span>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">الاسم القانوني باللغة الانجليزية</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Legal Name in Arabic :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span ><t t-esc="o.vat_registration_id.legal_name_arabic"/></span>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">الاسم  القانوني باللغة العربية</span>
+                                </div>
+                            </div>
+                            <br/>
+
+
+                               <table class="report-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th class="text-right">Amount (AED)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="o.financial_position_tax_line" t-as="line">
+                                            <!-- Section Header -->
+                                            <t t-if="line.financial_position_type in ['assets', 'liabilities',
+                                                            'equity',]">
+                                                <tr class="section-header">
+                                                    <td>
+                                                        <span t-esc="line.name"/>
+                                                    </td>
+                                                    <td class="text-right">
+                                                         <span t-esc="'{:,.2f} AED'.format(line.current_period or 0.0)"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                            <t t-elif="line.financial_position_type in ['total_assets_current', 'total_non_current_assets',
+                                                        'total_assets',  'total_liabilities',
+                                                         'total_equity','average_number_employees_period']">
+                                                <tr class="subtotal">
+                                                    <td>
+                                                        <span t-esc="line.name"/>
+                                                    </td>
+                                                    <td class="text-right">
+                                                         <span t-esc="'{:,.2f} AED'.format(line.current_period or 0.0)"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                            <!-- Regular Line -->
+                                            <t t-else="">
+                                                <tr>
+                                                    <td style="padding-left:25px;">
+                                                        <span t-esc="line.name"/>
+                                                    </td>
+                                                    <td class="text-right">
+                                                        <span t-esc="'{:,.2f} AED'.format(line.current_period or 0.0)"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                    </tbody>
+                                </table>
+                        </main>
+                    </div>
+            
+                </t>
+            </t>
+        </t>
+    </template>
+    <template id="report_corporate_tax_template">
+        <t t-call="web.html_container">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <style>
+                            .report-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                font-size: 12px;
+                            }
+                            .report-table th, .report-table td {
+                                border: 1px solid #000;
+                                padding: 4px;
+                            }
+                            .report-table th {
+                                background-color: #797d7f;
+                            }
+                            .text-right {
+                                text-align: right;
+                            }
+                            .section-header {
+                                background-color: #eee;
+                                font-weight: bold;
+                            }
+                            .subtotal {
+                                background-color: #ddd;
+                                font-weight: bold;
+                            }
+                        </style>
+                    <div class="page" style="margin-top: -50px;">
+
+                    <t t-foreach="docs" t-as="o">
+                        <t t-set="qr_code" t-value="o.qr_code" />
+
+
+                            <div style=" color: #000000; text-align: center;">
+                                <h6 style="width: 100%; height: 30%;background-color: #D9D9D9; color: #fff; text-align: center; padding:10px ">
+                                   Corporte Tax - ضريبة الشركات
+                                </h6>
+                            </div>
+
+<!--                            <hr style="border: 2px solid black; width: 100%; margin: 10px 0;font-size:9pt" />-->
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Ref :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span t-esc="o.name"/>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">رقم المرجع</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Corporate Tax NO :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span t-esc="o.vat_registration_id.company_corprate_tax"/>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">رقم ضريبة الشركات</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Legal Name in English :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span ><t t-esc="o.vat_registration_id.legal_name_english"/></span>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">الاسم القانوني باللغة الانجليزية</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Legal Name in Arabic :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span ><t t-esc="o.vat_registration_id.legal_name_arabic"/></span>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">الاسم  القانوني باللغة العربية</span>
+                                </div>
+                            </div>
+                            <br/>
+
+
+                           <table class="report-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th class="text-right">Amount (AED)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.corporate_tax_line" t-as="line">
+                                        <!-- Section Header -->
+                                        <t t-if="line.line_type in [ 'gross_profit_loss', 'non_operating_expense', 'non_operating_revenue',
+                                                                    'other_items', 'net_profit_loss','net_non_operating_expenses',
+                                                                    'net_interest_income', 'net_gains_losses_on_disposal_of_assets']">
+                                            <tr class="section-header">
+                                                <td>
+                                                    <span t-esc="line.name"/>
+                                                </td>
+                                                <td class="text-right">
+                                                     <span t-esc="'{:,.2f} AED'.format(line.current_period or 0.0)"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+
+                                        <!-- Subtotal Row -->
+                                        <t t-elif="line.line_type == 'net_foreign_exchange_losses_gains'">
+                                            <tr class="subtotal">
+                                                <td style="padding-left:25px;">
+                                                    <span t-esc="line.name"/>
+                                                </td>
+                                                <td class="text-right">
+                                                     <span t-esc="'{:,.2f} AED'.format(line.current_period or 0.0)"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+
+                                        <!-- Regular Line -->
+                                        <t t-else="">
+                                            <tr>
+                                                <td>
+                                                    <span t-esc="line.name"/>
+                                                </td>
+                                                <td class="text-right">
+                                                    <span t-esc="'{:,.2f} AED'.format(line.current_period or 0.0)"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                </tbody>
+                            </table>
+                        <br/>
+                        <div class="row">
+                            <div class="col-4"/>
+                            <div class="col-8">
+                                <table class="report-table">
+                                    <tbody>
+                                        <tr>
+                                            <td style="text-align: left; padding: 10px;"><strong>Net Operating Income (AED):</strong></td>
+                                            <td style="text-align: left; padding: 10px; background-color: #ddd;"> <span t-esc="'{:,.2f} AED'.format(o.net_profit or 0.0)"/> </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: left; padding: 10px;"><strong>Cost of Revenue (AED):</strong></td>
+                                            <td style="text-align: left; padding: 10px; background-color: #ddd;"> <span t-esc="'{:,.2f} AED'.format(o.total_corporate_tax_amount or 0.0)"/> </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+
+
+
+<!--                            <div style="font-weight: bold; color: #000000; text-align:left;font-size:7pt;"><t t-esc="o.current_datetime"/></div>-->
+                    </t>
+                  </div>
+
+                </t>
+            </t>
+        </t>
+    </template>
+    <template id="report_comprehensive_template">
+        <t t-call="web.html_container">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <style>
+                            .report-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                font-size: 12px;
+                            }
+                            .report-table th, .report-table td {
+                                border: 1px solid #000;
+                                padding: 4px;
+                            }
+                            .report-table th {
+                                background-color: #797d7f;
+                            }
+                            .text-right {
+                                text-align: right;
+                            }
+                            .section-header {
+                                background-color: #eee;
+                                font-weight: bold;
+                            }
+                            .subtotal {
+                                background-color: #ddd;
+                                font-weight: bold;
+                            }
+                        </style>
+                    <div class="page" style="margin-top: -50px;">
+                        <t t-foreach="docs" t-as="o">
+                        <main>
+                             <div style=" color: #000000; text-align: center;">
+                                <h6 style="width: 100%; height: 30%;background-color: #D9D9D9; color: #fff; text-align: center; padding:10px ">
+                                   Comprehensive Tax - الضريبة الشاملة
+                                </h6>
+                            </div>
+
+<!--                            <hr style="border: 2px solid black; width: 100%; margin: 10px 0;font-size:9pt" />-->
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Ref :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span t-esc="o.name"/>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">رقم المرجع</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Corporate Tax NO :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span t-esc="o.vat_registration_id.company_corprate_tax"/>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">رقم ضريبة الشركات</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Legal Name in English :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span ><t t-esc="o.vat_registration_id.legal_name_english"/></span>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">الاسم القانوني باللغة الانجليزية</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Legal Name in Arabic :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span ><t t-esc="o.vat_registration_id.legal_name_arabic"/></span>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">الاسم  القانوني باللغة العربية</span>
+                                </div>
+                            </div>
+                            <br/>
+
+
+                               <table class="report-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th class="text-right">Amount (AED)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="o.comprehensive_tax_line" t-as="line">
+                                            <!-- Section Header -->
+                                            <t t-if="line.comprehensive_type == 'total_income_losses_comprehensive_tax_income'">
+                                                <tr class="section-header">
+                                                    <td>
+                                                        <span t-esc="line.name"/>
+                                                    </td>
+                                                    <td class="text-right">
+                                                         <span t-esc="'{:,.2f} AED'.format(line.current_period or 0.0)"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                            <!-- Regular Line -->
+                                            <t t-else="">
+                                                <tr>
+                                                    <td style="padding-left:25px;">
+                                                        <span t-esc="line.name"/>
+                                                    </td>
+                                                    <td class="text-right">
+                                                        <span t-esc="'{:,.2f} AED'.format(line.current_period or 0.0)"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                    </tbody>
+                                </table>
+                        </main>
+                        </t>
+                    </div>
+
+                </t>
+            </t>
+        </t>
+    </template>
+    <template id="report_financial_position_template">
+        <t t-call="web.html_container">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <style>
+                            .report-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                font-size: 12px;
+                            }
+                            .report-table th, .report-table td {
+                                border: 1px solid #000;
+                                padding: 4px;
+                            }
+                            .report-table th {
+                                background-color: #797d7f;
+                            }
+                            .text-right {
+                                text-align: right;
+                            }
+                            .section-header {
+                                background-color: #eee;
+                                font-weight: bold;
+                            }
+                            .subtotal {
+                                background-color: #ddd;
+                                font-weight: bold;
+                            }
+                        </style>
+                    <div class="page" style="margin-top: -50px;">
+                        <t t-foreach="docs" t-as="o">
+                        <main>
+                             <div style=" color: #000000; text-align: center;">
+                                <h6 style="width: 100%; height: 30%;background-color: #D9D9D9; color: #fff; text-align: center; padding:10px ">
+                                   Financial Position -  المركز المالي
+                                </h6>
+                            </div>
+
+<!--                            <hr style="border: 2px solid black; width: 100%; margin: 10px 0;font-size:9pt" />-->
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Ref :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span t-esc="o.name"/>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">رقم المرجع</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Corporate Tax NO :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span t-esc="o.vat_registration_id.company_corprate_tax"/>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">رقم ضريبة الشركات</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Legal Name in English :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span ><t t-esc="o.vat_registration_id.legal_name_english"/></span>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">الاسم القانوني باللغة الانجليزية</span>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-4">
+                                    <span style=" color: #000000; font-size: 9pt; text-align: left;">Legal Name in Arabic :</span>
+                                </div>
+                                <div class="col-4" style="text-align: center;">
+                                    <span style=" color: #000000; font-size: 9pt;">
+                                    <span ><t t-esc="o.vat_registration_id.legal_name_arabic"/></span>
+                                </span>
+                                </div>
+                                <div class="col-4" style="text-align: right;">
+                                    <span style=" color: #000000; font-size: 9pt;">الاسم  القانوني باللغة العربية</span>
+                                </div>
+                            </div>
+                            <br/>
+
+
+                               <table class="report-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th class="text-right">Amount (AED)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="o.financial_position_tax_line" t-as="line">
+                                            <!-- Section Header -->
+                                            <t t-if="line.financial_position_type in ['assets', 'liabilities',
+                                                            'equity',]">
+                                                <tr class="section-header">
+                                                    <td>
+                                                        <span t-esc="line.name"/>
+                                                    </td>
+                                                    <td class="text-right">
+                                                         <span t-esc="'{:,.2f} AED'.format(line.current_period or 0.0)"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                            <t t-elif="line.financial_position_type in ['total_assets_current', 'total_non_current_assets',
+                                                        'total_assets',  'total_liabilities',
+                                                         'total_equity','average_number_employees_period']">
+                                                <tr class="subtotal">
+                                                    <td>
+                                                        <span t-esc="line.name"/>
+                                                    </td>
+                                                    <td class="text-right">
+                                                         <span t-esc="'{:,.2f} AED'.format(line.current_period or 0.0)"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                            <!-- Regular Line -->
+                                            <t t-else="">
+                                                <tr>
+                                                    <td style="padding-left:25px;">
+                                                        <span t-esc="line.name"/>
+                                                    </td>
+                                                    <td class="text-right">
+                                                        <span t-esc="'{:,.2f} AED'.format(line.current_period or 0.0)"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                    </tbody>
+                                </table>
+                        </main>
+                        </t>
+                    </div>
+
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

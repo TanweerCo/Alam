@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_petty_cash_ledger_report" model="ir.actions.client">
+    <field name="name">Petty Cash Ledger</field>
+    <field name="tag">petty_cash_ledger_report</field>
+  </record>
+
+  <menuitem id="menu_petty_cash_ledger_report_screen"
+            name="Petty Cash Ledger"
+            parent="petty_cash_manager.menu_petty_cash_accounting"
+            action="action_petty_cash_ledger_report"
+            sequence="90"/>
+</odoo>

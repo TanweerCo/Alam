@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="petty_cash_manager.PettyCashDashboard" owl="1">
+        <div class="o_petty_cash_dashboard">
+            <div class="o_petty_cash_topbar">
+                <div class="o_petty_cash_topbar_left">
+                    <h2 class="o_petty_cash_title">Petty Cash Dashboard</h2>
+                    <t t-if="state.data and state.data.selected">
+                        <div class="o_petty_cash_subtitle">
+                            <span class="o_pc_chip">
+                                <i class="fa fa-user me-1"/> <t t-esc="state.data.selected.employee_name"/>
+                            </span>
+                            <t t-if="state.data.selected.department">
+                                <span class="o_pc_chip">
+                                    <i class="fa fa-building me-1"/> <t t-esc="state.data.selected.department"/>
+                                </span>
+                            </t>
+                            <t t-if="state.data.selected.job">
+                                <span class="o_pc_chip">
+                                    <i class="fa fa-briefcase me-1"/> <t t-esc="state.data.selected.job"/>
+                                </span>
+                            </t>
+                            <t t-if="state.data.selected.account_display">
+                                <span class="o_pc_chip">
+                                    <i class="fa fa-book me-1"/> <t t-esc="state.data.selected.account_display"/>
+                                </span>
+                            </t>
+                        </div>
+                    </t>
+                </div>
+
+                <div class="o_petty_cash_topbar_right">
+                    <div class="o_petty_cash_nav">
+                        <button type="button" class="btn btn-light o_pc_nav_btn" t-on-click="() => openCards()">
+                            <i class="fa fa-id-card-o me-1"/> Cards
+                        </button>
+                        <button type="button" class="btn btn-light o_pc_nav_btn" t-on-click="() => openRequests()">
+                            <i class="fa fa-file-text-o me-1"/> Requests
+                        </button>
+                        <button type="button" class="btn btn-light o_pc_nav_btn" t-on-click="() => openPayments()">
+                            <i class="fa fa-exchange me-1"/> Payments
+                        </button>
+                        <button type="button" class="btn btn-light o_pc_nav_btn" t-on-click="() => openSubmissions()">
+                            <i class="fa fa-paperclip me-1"/> Submissions
+                        </button>
+                        <button type="button" class="btn btn-light o_pc_nav_btn" t-on-click="() => openLedger('all')">
+                            <i class="fa fa-book me-1"/> Ledger
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <t t-if="state.loading">
+                <div class="alert alert-info mt-3">Loading…</div>
+            </t>
+            <t t-elif="state.error">
+                <div class="alert alert-danger mt-3">
+                    <strong>Error:</strong> <t t-esc="state.error"/>
+                </div>
+            </t>
+            <t t-else="">
+                <t t-set="d" t-value="state.data"/>
+
+                <!-- Filters -->
+                <div class="o_petty_cash_filters card mt-2">
+                    <div class="card-body o_pc_filters_body">
+                        <div class="o_pc_filters_row">
+                            <div class="o_pc_filter">
+                                <label class="form-label">Employee / Card</label>
+                                <select class="form-select" t-on-change="onCardChange">
+                                    <option value="">All Cards</option>
+                                    <t t-foreach="d.cards" t-as="c" t-key="c.id">
+                                        <option t-att-value="c.id" t-att-selected="c.id === state.filters.card_id">
+                                            <t t-esc="c.employee_name"/> — <t t-esc="c.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+
+                            <div class="o_pc_filter">
+                                <label class="form-label">From</label>
+                                <input type="date" class="form-control"
+                                       t-att-value="state.filters.date_from"
+                                       t-on-input="onDateFromChange"/>
+                            </div>
+
+                            <div class="o_pc_filter">
+                                <label class="form-label">To</label>
+                                <input type="date" class="form-control"
+                                       t-att-value="state.filters.date_to"
+                                       t-on-input="onDateToChange"/>
+                            </div>
+
+                            <div class="o_pc_filter o_pc_filter_btn">
+                                <label class="form-label d-block">&#160;</label>
+
+                                <button type="button"
+        class="btn btn-primary w-100"
+        t-on-click="applyDateFilter">
+    Apply
+</button>
+
+                            </div>
+                        </div>
+
+                        <div class="o_pc_filters_hint text-muted">
+                            Period: <t t-esc="d.period_start"/> → <t t-esc="d.period_end"/>
+                            <t t-if="d.selected">
+                                • Card Balance: <strong><t t-esc="d.selected.balance_fmt"/></strong>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI cards -->
+                <div class="o_petty_cash_kpis mt-3">
+                    <div class="o_petty_cash_kpi o_pc_kpi_balance" t-on-click="() => openLedger('all')">
+                        <div class="o_petty_cash_kpi_label">Balance</div>
+                        <div class="o_petty_cash_kpi_value"><t t-esc="d.kpis.balance"/></div>
+                        <div class="o_petty_cash_kpi_hint">Click to open ledger</div>
+                    </div>
+
+                    <div class="o_petty_cash_kpi o_pc_kpi_debit" t-on-click="() => openLedger('debit')">
+                        <div class="o_petty_cash_kpi_label">Debit</div>
+                        <div class="o_petty_cash_kpi_value"><t t-esc="d.kpis.debit_period"/></div>
+                        <div class="o_petty_cash_kpi_hint">Selected period</div>
+                    </div>
+
+                    <div class="o_petty_cash_kpi o_pc_kpi_credit" t-on-click="() => openLedger('credit')">
+                        <div class="o_petty_cash_kpi_label">Credit</div>
+                        <div class="o_petty_cash_kpi_value"><t t-esc="d.kpis.credit_period"/></div>
+                        <div class="o_petty_cash_kpi_hint">Selected period</div>
+                    </div>
+
+                    <div class="o_petty_cash_kpi o_pc_kpi_net">
+                        <div class="o_petty_cash_kpi_label">Net</div>
+                        <div class="o_petty_cash_kpi_value"><t t-esc="d.kpis.net_period"/></div>
+                        <div class="o_petty_cash_kpi_hint">Debit − Credit</div>
+                    </div>
+
+                    <div class="o_petty_cash_kpi o_pc_kpi_req" t-on-click="() => openRequests('draft')">
+                        <div class="o_petty_cash_kpi_label">Requests Pending</div>
+                        <div class="o_petty_cash_kpi_value"><t t-esc="d.kpis.pending_requests"/></div>
+                    </div>
+
+                    <div class="o_petty_cash_kpi o_pc_kpi_req" t-on-click="() => openRequests('approved')">
+                        <div class="o_petty_cash_kpi_label">Approved Requests</div>
+                        <div class="o_petty_cash_kpi_value"><t t-esc="d.kpis.approved_requests"/></div>
+                    </div>
+
+                    <div class="o_petty_cash_kpi o_pc_kpi_req" t-on-click="() => openRequests('paid')">
+                        <div class="o_petty_cash_kpi_label">Paid Requests</div>
+                        <div class="o_petty_cash_kpi_value"><t t-esc="d.kpis.paid_requests"/></div>
+                    </div>
+
+                    <div class="o_petty_cash_kpi o_pc_kpi_sub" t-on-click="() => openSubmissions()">
+                        <div class="o_petty_cash_kpi_label">Open Submissions</div>
+                        <div class="o_petty_cash_kpi_value"><t t-esc="d.kpis.open_submissions"/></div>
+                        <div class="o_petty_cash_kpi_hint">Click to open submissions</div>
+                    </div>
+                </div>
+
+                <!-- Top accounts -->
+                <div class="o_pc_two_cols mt-3">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between">
+                            <span>Top Funding Sources (Credit)</span>
+                            <span class="text-muted"><t t-esc="d.period_start"/> – <t t-esc="d.period_end"/></span>
+                        </div>
+                        <div class="card-body p-0">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Account</th>
+                                        <th class="text-end">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="d.top_in_accounts" t-as="a" t-key="a.id">
+                                        <tr class="o_pc_row_click" t-on-click="() => openAccountLines(a.id, 'credit')">
+                                            <td><t t-esc="a.display_name"/></td>
+                                            <td class="text-end"><t t-esc="a.amount_fmt"/></td>
+                                        </tr>
+                                    </t>
+                                    <t t-if="!d.top_in_accounts.length">
+                                        <tr><td colspan="2" class="text-center text-muted p-3">No data</td></tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between">
+                            <span>Top Expense Accounts (Debit)</span>
+                            <span class="text-muted"><t t-esc="d.period_start"/> – <t t-esc="d.period_end"/></span>
+                        </div>
+                        <div class="card-body p-0">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Account</th>
+                                        <th class="text-end">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="d.top_out_accounts" t-as="a" t-key="a.id">
+                                        <tr class="o_pc_row_click" t-on-click="() => openAccountLines(a.id, 'debit')">
+                                            <td><t t-esc="a.display_name"/></td>
+                                            <td class="text-end"><t t-esc="a.amount_fmt"/></td>
+                                        </tr>
+                                    </t>
+                                    <t t-if="!d.top_out_accounts.length">
+                                        <tr><td colspan="2" class="text-center text-muted p-3">No data</td></tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Latest requests -->
+                <div class="card mt-3">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>Latest Requests</span>
+                        <button type="button" class="btn btn-outline-primary btn-sm" t-on-click="() => openRequests()">
+                            All Requests
+                        </button>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-striped mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Request Code</th>
+                                    <th>Date</th>
+                                    <th class="text-end">Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="d.transactions" t-as="t" t-key="t.id">
+                                    <tr>
+                                        <td><t t-esc="t.name"/></td>
+                                        <td><t t-esc="t.date"/></td>
+                                        <td class="text-end"><t t-esc="t.amount"/></td>
+                                        <td><t t-esc="t.state"/></td>
+                                    </tr>
+                                </t>
+                                <t t-if="!d.transactions.length">
+                                    <tr>
+                                        <td colspan="4" class="text-center text-muted p-3">No requests found</td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </t>
+        </div>
+    </t>
+</templates>

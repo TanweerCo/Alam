@@ -1,0 +1,243 @@
+<odoo>
+    <record id="view_account_fiscal_year_period_tree" model="ir.ui.view">
+        <field name="name">account.fiscal.year.period.tree</field>
+        <field name="model">account.fiscal.year.period</field>
+        <field name="arch" type="xml">
+            <tree create="0" delete="0" edit="0" decoration-success="is_closed" decoration-warning="not is_closed and can_be_closed" decoration-danger="not can_be_closed">
+                <field name="is_closed" invisible="1"/>
+                <field name="has_posted_entries" invisible="1"/>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="previous_period_id"/>
+                <field name="closing_state" widget="badge"/>
+                <field name="posted_move_count"/>
+                <field name="can_be_closed"/>
+                <field name="closing_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_account_fiscal_year_period_form" model="ir.ui.view">
+        <field name="name">account.fiscal.year.period.form</field>
+        <field name="model">account.fiscal.year.period</field>
+        <field name="arch" type="xml">
+            <form string="Fiscal Year Period" create="0" delete="0" edit="0">
+                <header>
+                    <button name="action_create_closing" type="object" string="Create / Open Closing" class="btn-primary" groups="account_fiscal_year_closing.group_fiscal_year_closing_manager" invisible="is_closed or not can_be_closed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="is_closed"/>
+                            <field name="company_id" readonly="is_closed"/>
+                            <field name="date_from" readonly="is_closed"/>
+                            <field name="date_to" readonly="is_closed"/>
+                        </group>
+                        <group>
+                            <field name="previous_period_id" readonly="1"/>
+                            <field name="can_be_closed" readonly="1"/>
+                            <field name="is_closed" readonly="1"/>
+                            <field name="closing_state" readonly="1"/>
+                            <field name="closing_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Internal notes..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_account_fiscal_year_period_search" model="ir.ui.view">
+        <field name="name">account.fiscal.year.period.search</field>
+        <field name="model">account.fiscal.year.period</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="company_id"/>
+                <filter name="with_entries" string="Years With Entries" domain="[('has_posted_entries','=',True)]"/>
+                <filter name="unclosed" string="Unclosed Years" domain="[('is_closed','=',False)]"/>
+                <filter name="ready" string="Ready to Close" domain="[('is_closed','=',False),('can_be_closed','=',True)]"/>
+                <filter name="blocked" string="Blocked by Previous Year" domain="[('is_closed','=',False),('can_be_closed','=',False)]"/>
+                <filter name="closed" string="Closed Years" domain="[('is_closed','=',True)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="Closing Status" context="{'group_by':'closing_state'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_account_fiscal_year_period" model="ir.actions.act_window">
+        <field name="name">Fiscal Years to Close</field>
+        <field name="res_model">account.fiscal.year.period</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_account_fiscal_year_period_search"/>
+        <field name="domain">[('has_posted_entries','=',True)]</field>
+        <field name="context">{'search_default_unclosed': 1, 'search_default_with_entries': 1}</field>
+    </record>
+
+    <record id="view_account_fiscal_year_closing_tree" model="ir.ui.view">
+        <field name="name">account.fiscal.year.closing.tree</field>
+        <field name="model">account.fiscal.year.closing</field>
+        <field name="arch" type="xml">
+            <tree create="0" delete="0" decoration-success="state in ('closed','locked','reclosed')" decoration-warning="state == 'reopened'" decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="fiscal_year_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="closing_date"/>
+                <field name="net_result"/>
+                <field name="net_result_difference"/>
+                <field name="draft_move_count"/>
+                <field name="draft_invoice_count"/>
+                <field name="reopen_method"/>
+                <field name="state" widget="badge"/>
+                <field name="move_id"/>
+                <field name="reversal_move_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_account_fiscal_year_closing_form" model="ir.ui.view">
+        <field name="name">account.fiscal.year.closing.form</field>
+        <field name="model">account.fiscal.year.closing</field>
+        <field name="arch" type="xml">
+            <form string="Fiscal Year Closing" create="0" delete="0">
+                <header>
+                    <button name="action_check_before_closing" string="Check Before Closing" type="object" class="btn-secondary" groups="account_fiscal_year_closing.group_fiscal_year_closing_manager" invisible="state not in ('draft','generated','reopened')"/>
+                    <button name="action_generate_closing_entry" string="Generate / Update Closing Entry" type="object" class="btn-primary" groups="account_fiscal_year_closing.group_fiscal_year_closing_manager" invisible="state not in ('draft','reopened')"/>
+                    <button name="action_post_closing_entry" string="Post Closing Entry" type="object" class="btn-primary" groups="account_fiscal_year_closing.group_fiscal_year_closing_manager" invisible="state != 'generated'"/>
+                    <button name="action_lock_fiscal_year" string="Lock Fiscal Year" type="object" groups="account_fiscal_year_closing.group_fiscal_year_closing_manager" invisible="state not in ('closed','reclosed')"/>
+                    <button name="action_open_reopen_wizard" string="Reopen Fiscal Year" type="object" class="btn-secondary" groups="account_fiscal_year_closing.group_fiscal_year_closing_manager" invisible="state not in ('closed','locked','reclosed')"/>
+                    <button name="action_reclose" string="Update &amp; Post Closing Entry" type="object" class="btn-primary" groups="account_fiscal_year_closing.group_fiscal_year_closing_manager" invisible="state != 'reopened'"/>
+                    <button name="action_cancel" string="Cancel" type="object" groups="account_fiscal_year_closing.group_fiscal_year_closing_manager" invisible="1"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,generated,closed,locked,reopened,reclosed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(account.action_move_journal_line)d" type="action" class="oe_stat_button" icon="fa-bars" invisible="not move_id" context="{'search_default_move_id': move_id}">
+                            <field name="move_id" string="Closing Entry" widget="statinfo"/>
+                        </button>
+                        <button name="%(account.action_move_journal_line)d" type="action" class="oe_stat_button" icon="fa-undo" invisible="not reversal_move_id" context="{'search_default_move_id': reversal_move_id}">
+                            <field name="reversal_move_id" string="Reopen Entry" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Controlled Fiscal Year">
+                            <field name="company_id" readonly="state not in ('draft')"/>
+                            <field name="fiscal_year_id" readonly="state not in ('draft')" options="{'no_create': True, 'no_create_edit': True}"/>
+                            <field name="fiscal_year" readonly="1"/>
+                            <field name="date_from" readonly="1"/>
+                            <field name="date_to" readonly="1"/>
+                            <field name="closing_date" readonly="state not in ('draft')"/>
+                        </group>
+                        <group string="Accounting Setup">
+                            <field name="journal_id" readonly="state not in ('draft')"/>
+                            <field name="retained_earnings_account_id" readonly="state not in ('draft')"/>
+                            <field name="reopen_method" readonly="state not in ('draft','generated','closed','locked','reclosed')"/>
+                            <field name="reopen_adjustment_account_id" invisible="reopen_method != 'adjustment_account'" required="reopen_method == 'adjustment_account'" readonly="state not in ('draft','generated','closed','locked','reclosed')"/>
+                            <field name="auto_lock_after_post" readonly="state not in ('draft','generated')"/>
+                            <field name="immutable_posted" readonly="state not in ('draft','generated')"/>
+                        </group>
+                    </group>
+                    <group string="Result Snapshot">
+                        <field name="total_income" readonly="1"/>
+                        <field name="total_expense" readonly="1"/>
+                        <field name="net_result" readonly="1"/>
+                        <field name="previous_net_result" readonly="1"/>
+                        <field name="net_result_difference" readonly="1"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Pre-closing Checklist">
+                            <group>
+                                <group>
+                                    <field name="checklist_checked" readonly="1"/>
+                                    <field name="draft_move_count" readonly="1"/>
+                                    <field name="draft_invoice_count" readonly="1"/>
+                                    <field name="posted_move_count" readonly="1"/>
+                                    <field name="adjustment_move_count" readonly="1"/>
+                                </group>
+                                <group>
+                                    <field name="previous_lock_date" readonly="1"/>
+                                    <field name="immutable_posted" readonly="1"/>
+                                </group>
+                            </group>
+                            <field name="checklist_note" readonly="1" nolabel="1"/>
+                        </page>
+                        <page string="Closing Lines">
+                            <field name="line_ids" readonly="1">
+                                <tree>
+                                    <field name="account_id"/>
+                                    <field name="debit" sum="Debit"/>
+                                    <field name="credit" sum="Credit"/>
+                                    <field name="balance" sum="Balance"/>
+                                    <field name="closing_debit" sum="Closing Debit"/>
+                                    <field name="closing_credit" sum="Closing Credit"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Entries">
+                            <group>
+                                <field name="move_id" readonly="1"/>
+                                <field name="reversal_move_id" readonly="1"/>
+                                <field name="previous_closing_id" readonly="1"/>
+                                <field name="reclose_count" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Reopen Reason" invisible="not reopen_reason">
+                            <field name="reopen_reason" readonly="1" nolabel="1"/>
+                        </page>
+                        <page string="Audit Log">
+                            <field name="audit_ids" readonly="1">
+                                <tree>
+                                    <field name="create_date"/>
+                                    <field name="action"/>
+                                    <field name="user_id"/>
+                                    <field name="state"/>
+                                    <field name="move_id"/>
+                                    <field name="note"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_account_fiscal_year_closing_search" model="ir.ui.view">
+        <field name="name">account.fiscal.year.closing.search</field>
+        <field name="model">account.fiscal.year.closing</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="fiscal_year_id"/>
+                <field name="company_id"/>
+                <field name="state"/>
+                <filter name="open_records" string="Open/Reopened" domain="[('state','in',['draft','generated','reopened'])]"/>
+                <filter name="closed_records" string="Closed/Locked" domain="[('state','in',['closed','locked','reclosed'])]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_year" string="Fiscal Year" context="{'group_by':'fiscal_year_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_account_fiscal_year_closing" model="ir.actions.act_window">
+        <field name="name">Fiscal Year Closings</field>
+        <field name="res_model">account.fiscal.year.closing</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_account_fiscal_year_closing_search"/>
+    </record>
+</odoo>

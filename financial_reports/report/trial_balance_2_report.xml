@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_trial_balance_2" model="ir.actions.report">
+        <field name="name">Trial Balance</field>
+        <field name="model">trial.balance.2.filter</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">financial_reports.report_trial_balance_2_template</field>
+        <field name="report_file">financial_reports.report_trial_balance_2_template</field>
+        <field name="binding_model_id" eval="False"/>
+        <field name="print_report_name">'Trial Balance - %s - %s' % (object.date_from, object.date_to)</field>
+    </record>
+
+    <template id="report_trial_balance_2_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <div class="o_qb_tb_report p-3">
+                            <style>
+                                .o_qb_tb_report { font-family: Arial, Helvetica, sans-serif; color:#444; }
+                                .o_qb_tb_report table.tb-table { max-width:900px; margin:auto; width:100%; border-collapse:collapse; font-size:9px; }
+                                .o_qb_tb_report table.tb-table th { border-bottom:1px solid #ddd; padding:8px 10px; font-weight:600; background:#f4f4f4; text-align:center; }
+                                .o_qb_tb_report table.tb-table td { border-bottom:1px solid #e5e5e5; padding:6px 10px; vertical-align:middle; }
+                                .o_qb_tb_report .text-end { text-align:right; white-space:nowrap; }
+                                .o_qb_tb_report .text-center { text-align:center; }
+                                .o_qb_tb_report tr.total-row td { border-top:2px solid #333; font-weight:bold; background:#eaf2f8; }
+                                .o_qb_tb_report table.tb-table { page-break-inside:auto; }
+                                .o_qb_tb_report table.tb-table tr { page-break-inside:avoid; page-break-after:auto; }
+                                .o_qb_tb_report table.tb-table thead { display:table-header-group; }
+                            </style>
+
+                            <div style="max-width:900px;margin:auto;margin-bottom:16px;">
+                                <div class="row align-items-center">
+                                    <div class="col-3">
+                                        <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" style="max-height:70px;max-width:160px;"/>
+                                    </div>
+                                    <div class="col-6 text-center">
+                                        <h3 style="font-size:18px;font-weight:600;margin:0 0 4px 0;" t-esc="doc.company_id.name"/>
+                                        <h4 style="font-size:16px;font-weight:600;margin:0 0 4px 0;">Trial Balance</h4>
+                                        <h5 style="font-size:13px;font-weight:500;margin:0;"><span t-field="doc.date_from"/> through <span t-field="doc.date_to"/></h5>
+                                    </div>
+                                    <div class="col-3 text-end">
+                                        <div><strong>User:</strong> <span t-esc="doc.env.user.name"/></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <table class="tb-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:6%;">Sl No</th>
+                                        <th style="width:14%;">Account ID</th>
+                                        <th style="width:34%;">Account Name</th>
+                                        <th style="width:11.5%;">Opening Balance</th>
+                                        <th style="width:11.5%;">Debit</th>
+                                        <th style="width:11.5%;">Credit</th>
+                                        <th style="width:11.5%;">Closing Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="lines" t-value="doc.env['trial.balance.2.line'].search([('filter_id', '=', doc.id), ('line_type', '=', 'account')], order='sequence, id')"/>
+                                    <t t-foreach="lines" t-as="line">
+                                        <tr>
+                                            <td class="text-center"><span t-esc="line.sl_no"/></td>
+                                            <td><span t-esc="line.account_code or ''"/></td>
+                                            <td><span t-esc="line.account_name or ''"/></td>
+                                            <td class="text-end"><span t-field="line.opening_balance" t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/></td>
+                                            <td class="text-end"><span t-field="line.debit" t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/></td>
+                                            <td class="text-end"><span t-field="line.credit" t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/></td>
+                                            <td class="text-end"><span t-field="line.closing_balance" t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/></td>
+                                        </tr>
+                                    </t>
+                                    <t t-set="totals" t-value="doc._get_report_totals()"/>
+                                    <tr class="total-row">
+                                        <td colspan="3" class="text-end">TOTAL</td>
+                                        <td class="text-end"><span t-esc="totals.get('opening_balance', 0.0)" t-options="{'widget': 'monetary', 'display_currency': doc.company_id.currency_id}"/></td>
+                                        <td class="text-end"><span t-esc="totals.get('debit', 0.0)" t-options="{'widget': 'monetary', 'display_currency': doc.company_id.currency_id}"/></td>
+                                        <td class="text-end"><span t-esc="totals.get('credit', 0.0)" t-options="{'widget': 'monetary', 'display_currency': doc.company_id.currency_id}"/></td>
+                                        <td class="text-end"><span t-esc="totals.get('closing_balance', 0.0)" t-options="{'widget': 'monetary', 'display_currency': doc.company_id.currency_id}"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

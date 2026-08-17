@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_contract_template">
+        <t t-call="web.html_container">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+
+                    <div class="page" style="margin-top: -50px;">
+                        <t t-foreach="docs" t-as="o">
+                            <t t-set="qr_code" t-value="o.qr_code" />
+
+                            <!-- HEADER -->
+                            <div style=" color: #000000; text-align: center;">
+                                <h6 style="width: 100%; height: 30%; text-align: center; padding:10px; underline ">
+                                    VAT 201 Return -
+                                    إقرار ضريبة القيمة المضافة
+                                </h6>
+                            </div>
+                            <div style=" color: #000000; text-align: center;">
+                                <h6 style="width: 100%; height: 30%;background-color:  #D9D9D9;color:black; text-align: center; padding:10px ">
+                                    Taxpayer Information<br/>
+                                    معلومات دافعي الضريبة
+                                </h6>
+                            </div>
+
+                            <!-- Company Info Section -->
+                            <!-- REF -->
+                            <div class="row">
+                                <div class="col-4"><span style="font-size: 9pt;">Ref :</span></div>
+                                <div class="col-4" style="text-align: center;"><span style="font-size: 9pt;"><span t-esc="o.name"/></span></div>
+                                <div class="col-4" style="text-align: right;"><span style="font-size: 9pt;">رقم المرجع</span></div>
+                            </div>
+
+                            <!-- DATE -->
+                            <div class="row">
+                                <div class="col-4"><span style="font-size: 9pt;">Date :</span></div>
+                                <div class="col-4" style="text-align: center;"><span style="font-size: 9pt;"><span><t t-esc="o.date_from.strftime('%d %b %Y')"/> - <t t-esc="o.date_to.strftime('%d %b %Y')"/></span></span></div>
+                                <div class="col-4" style="text-align: right;"><span style="font-size: 9pt;">التاريخ</span></div>
+                            </div>
+
+                            <!-- TRN -->
+                            <div class="row">
+                                <div class="col-4"><span style="font-size: 9pt;">Tax Registration Number(TRN) :</span></div>
+                                <div class="col-4" style="text-align: center;"><span style="font-size: 9pt;"><span><t t-esc="o.vat_registration_id.company_vat"/></span></span></div>
+                                <div class="col-4" style="text-align: right;"><span style="font-size: 9pt;"> رقم التسجيل الضريبي</span></div>
+                            </div>
+
+                            <!-- Effective Date -->
+                            <div class="row">
+                                <div class="col-4"><span style="font-size: 9pt;">Effective Reggester Date :</span></div>
+                                <div class="col-4" style="text-align: center;"><span style="font-size: 9pt;"><span><t t-esc="o.effective_reg_date"/></span></span></div>
+                                <div class="col-4" style="text-align: right;"><span style="font-size: 9pt;">تاريخ التسجيل الفعلي</span></div>
+                            </div>
+
+                            <!-- Legal Names -->
+                            <div class="row">
+                                <div class="col-4"><span style="font-size: 9pt;">Legal Name in English :</span></div>
+                                <div class="col-4" style="text-align: center;"><span style="font-size:9pt;"><span><t t-esc="o.vat_registration_id.legal_name_english"/></span></span></div>
+                                <div class="col-4" style="text-align: right;"><span style="font-size: 9pt;">الاسم القانوني باللغة الانجليزية</span></div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-4"><span style="font-size: 9pt;">Legal Name in Arabic :</span></div>
+                                <div class="col-4" style="text-align: center;"><span style="font-size: 9pt;"><span><t t-esc="o.vat_registration_id.legal_name_arabic"/></span></span></div>
+                                <div class="col-4" style="text-align: right;"><span style="font-size: 9pt;">الاسم  القانوني باللغة العربية</span></div>
+                            </div>
+                            <br/>
+
+                            <!-- Sales Output Table -->
+                            <table border="2" style="width: 100%;padding: 10px; font-size: 9pt">
+                                <thead style="background-color:  #D9D9D9;color:black">
+                                    <tr>
+                                        <th style="width: 40%; text-align:left;padding: 10px;">Description<br/>وصف</th>
+                                        <th style="width: 20%; text-align:right;padding: 10px;">Amount(AED)<br/>المبلغ درهم</th>
+                                        <th style="width: 20%;text-align:right;padding: 10px;">VAT Amount(AED)<br/>قسمة ضريبة القيمة المضافة (درهم)</th>
+                                        <th style="width: 20%;text-align:right;padding: 10px;">Adjstment(AED)<br/>تسوية(درهم )</th>
+                                    </tr>
+                                     <tr style="font-weight: bold; background-color: #fff !important;color:black; text-align: left">
+                                         <th colspan="4">Value Added Tax on sales and all other outputsضريبة القيمة المضافة على المبيعات وجميع المخرجات الأخرى </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    <t t-set="total_amount_sale" t-value="0"/>
+                                    <t t-set="total_taxamount_sele" t-value="0"/>
+                                    <t t-foreach="o.vat_sales_outputs" t-as="line">
+                                        <t t-if="line.line_type == 'sale'">
+                                            <t t-set="total_amount_sale" t-value="total_amount_sale + (line.amount or 0)"/>
+                                            <t t-set="total_taxamount_sele" t-value="total_taxamount_sele + (line.taxamount or 0)"/>
+                                            <tr>
+                                                <td style="text-align: left; padding: 10px;"><t t-esc="line.description"/><br/><t t-esc="line.description_in_arabic"/></td>
+                                                <td style="text-align: right; padding: 8px;">
+                                                    <t t-esc="line.amount" t-options='{"widget": "float", "precision": 2}'/>
+                                                </td>
+                                                <td style="text-align: right; padding: 8px;">
+                                                    <t t-esc="line.taxamount" t-options='{"widget": "float", "precision": 2}'/>
+                                                </td>
+                                                <td style="text-align: right; padding: 8px;">
+                                                    <t t-esc="line.adjustment" t-options='{"widget": "float", "precision": 2}'/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <tr>
+                                        <td style="text-align: left; padding: 10px;">8 Total<br/>المجموع</td>
+                                        <td style="text-align: right; padding: 10px;"><t t-esc="total_amount_sale"  t-options='{"widget": "float", "precision": 2}'/></td>
+                                        <td style="text-align: right; padding: 10px;"><t t-esc="total_taxamount_sele"  t-options='{"widget": "float", "precision": 2}'/></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <br/>
+
+                            <!-- Expenses Table -->
+                                <table border="2" style="width: 100%;padding: 10px; font-size: 9pt">
+                                <thead style="background-color: #D9D9D9;color:black">
+                                    <tr>
+                                        <th style="width: 40%; text-align:left;padding: 10px;">Description<br/>وصف</th>
+                                        <th style="width: 20%; text-align:right;padding: 10px;">Amount(AED)<br/>المبلغ درهم</th>
+                                        <th style="width: 20%;text-align:right;padding: 10px;">VAT Amount(AED)<br/>قسمة ضريبة القيمة المضافة (درهم)</th>
+                                        <th style="width: 20%;text-align:right;padding: 10px;">Adjstment(AED)<br/>تسوية(درهم )</th>
+                                    </tr>
+                                     <tr style="font-weight: bold; background-color: #fff !important;color:black; text-align: left">
+                                         <th colspan="4">Value Added Tax on expenses and all other inputsضريبة القيمة المضافة على المصروفات وجميع المدخلات الأخرى     </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="total_purchase" t-value="0"/>
+                                    <t t-set="total_purchase_vat" t-value="0"/>
+                                    <t t-foreach="o.vat_sales_outputs" t-as="line">
+                                        <t t-if="line.line_type == 'purchase'">
+                                            <t t-set="total_purchase" t-value="total_purchase + (line.amount or 0)"/>
+                                            <t t-set="total_purchase_vat" t-value="total_purchase_vat + (line.taxamount or 0)"/>
+                                            <tr>
+                                                <td style="text-align: left; padding: 10px;"><t t-esc="line.description"/><br/><t t-esc="line.description_in_arabic"/></td>
+                                                <td style="text-align: right; padding: 8px;">
+                                                    <t t-esc="line.amount" t-options='{"widget": "float", "precision": 2}'/>
+                                                </td>
+                                                <td style="text-align: right; padding: 8px;">
+                                                    <t t-esc="line.taxamount" t-options='{"widget": "float", "precision": 2}'/>
+                                                </td>
+                                                <td style="text-align: right; padding: 8px;">
+                                                    <t t-esc="line.adjustment" t-options='{"widget": "float", "precision": 2}'/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <tr>
+                                        <td style="text-align: left; padding: 10px;">11 Total<br/>المجموع</td>
+                                        <td style="text-align: right; padding: 10px;"><t t-esc="total_purchase"  t-options='{"widget": "float", "precision": 2}'/></td>
+                                        <td style="text-align: right; padding: 10px;"><t t-esc="total_purchase_vat"  t-options='{"widget": "float", "precision": 2}'/></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <br/>
+
+                            <table border="2" style="width: 100%;padding: 10px; font-size: 9pt">
+                                <thead style="background-color: #D9D9D9;color:black">
+                                    <th style="width: 40%; text-align:left;padding: 10px;"> Net Vat Due <br/> ضريبة القيمة المضافة المستحقة</th>
+                                    <th style="width: 20%; text-align:right;padding: 10px;"> Amount (AED) المبلغ درهم</th>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="text-align: left; padding: 10px;" >12 Total value of due Tax the period <br/> إجمالي قيمة الضريبة المستحقة عن الفترة (درهم)</td>
+                                        <td style="text-align: right; padding: 10px;"><t t-esc="total_taxamount_sele"  t-options='{"widget": "float", "precision": 2}'/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: left; padding: 10px;">13 Total value of recoverable Tax the period <br/> إجمالي قيمة الضريبة القابلة للاسترداد للفترة (درهم)</td>
+                                        <td style="text-align: right; padding: 10px;"><t t-esc="total_purchase_vat"  t-options='{"widget": "float", "precision": 2}'/></td>
+                                    </tr>
+                                </tbody>
+                                <footer>
+                                    <tr>
+                                        <td style="text-align: left; padding: 10px;">14 Payable tax for the period <br/> الضريبة المستحقة الدفع عن الفترة (درهم)</td>
+                                        <td style="text-align: right; padding: 10px;"><t t-esc="total_taxamount_sele - total_purchase_vat"  t-options='{"widget": "float", "precision": 2}'/></td>
+                                    </tr>
+                                </footer>
+                            </table>
+
+                            <br/>
+                            <div  style=" border-top: 2px solid black"/>
+                            <br/>
+                            <div>
+                                <span>
+                                    Do you wish to request a refund for the above amount of excess recoverable tax ?
+                                </span>
+                                <br/>
+                                <span>
+                                    هل ترغب في إسترداد المبلغ المذكور أعلاه من الضريبة الزائدة القابلة للاسترداد
+                                </span>
+                            </div>
+                             <br/>
+                            <div  style=" border-top: 2px solid black"/>
+
+                            <br/>
+                             <div style=" color: #000000; text-align: center;">
+                                <h6 style="width: 100%; height: 30%;background-color: #D9D9D9; color: black; text-align: left; padding:10px ">
+                                    <span>
+                                        Profit Margin Scheme
+                                    </span>
+                                    <br/>
+                                    <span>
+                                        هامش الربح
+                                    </span>
+                                </h6>
+                            </div>
+                             <br/>
+                            <div  style=" border-top: 2px solid black"/>
+                            <br/>
+                             <div>
+                                <span>
+                                    Do you wish to request a refund for the above amount of excess recoverable tax ?
+                                </span>
+                                <br/>
+                                <span>
+                                    هل ترغب في إسترداد المبلغ المذكور أعلاه من الضريبة الزائدة القابلة للاسترداد
+                                </span>
+                            </div>
+                            <div  style=" border-top: 2px solid black"/>
+                            <br/>
+                             <div style=" color: #000000; text-align: center;">
+                                <h6 style="font-weight: bold; width: 100%; height: 30%;background-color: #D9D9D9; color: black; text-align: center; padding:10px; border: 2px solid black">
+                                    <span>
+                                        Authorised Signatory
+                                    </span>
+                                    <br/>
+                                    <span>
+                                        المفوضين بالتوقيع
+                                    </span>
+                                </h6>
+                            </div>
+                            <div class="row" style="font-size: 9pt">
+                                <div class="col-6">
+                                    <div class="row">
+                                        <div class="col-6" style="text-align: left; padding: 10px;" >Name in English <br/> الإسم بالإنجليزي</div>
+                                        <div class="col-6" style="text-align: left; padding: 10px;"> </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-6" style="text-align: left; padding: 10px;">Mobile Country Code <br/> رمز الدولة</div>
+                                        <div class="col-6" style="text-align: left; padding: 10px;"> </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-6" style="text-align: left; padding: 10px;">Date of Submission <br/> تاريخ التقديم </div>
+                                        <div class="col-6" style="text-align: left; padding: 10px;"></div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="row">
+                                        <div class="col-6" style="text-align: left; padding: 10px;">Name in Arabic <br/> الإسم بالعربي </div>
+                                        <div class="col-6" style="text-align: left; padding: 10px;"></div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-6" style="text-align: left; padding: 10px;">Mobile Number<br/> رقم الهاتف </div>
+                                        <div class="col-6" style="text-align: left; padding: 10px;"></div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-3" style="text-align: left; padding: 10px;">Email Address <br/> البريد الإلكتروني </div>
+                                        <div class="col-6" style="text-align: left; padding: 10px;"></div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                            <!-- Expenses Table (same as before) -->
+                            <!-- ...[omitted for brevity; your existing expense table remains unchanged]... -->
+
+                            <!-- Final Totals -->
+                            <!-- ...[omitted for brevity; your net VAT table remains unchanged]... -->
+
+                            <br/><br/>
+                            <div style=" color: #000000; text-align:left;font-size:7pt"><t t-esc="o.current_datetime"/></div>
+                        </t>
+                    </div>
+
+                    <!-- LANDSCAPE PAGE START -->
+                     <t t-foreach="docs" t-as="o">
+                        <t t-foreach="o.vat_sales_outputs" t-as="lines">
+                            <t t-if="lines.taxamount">
+                                <div style="page-break-before: always;"/>
+                                    <div class="page" style="size: A4 landscape; padding: 10px;">
+
+                                    <main>
+                                        <h2 style="text-align: center; margin-bottom: 20px;">
+                                          VAT <t t-esc="'Output' if lines.line_type == 'sale' else 'Input' if lines.line_type == 'purchase' else ''"/> Details
+                                        </h2>
+
+                                        <table class="table table-sm mt32" style="width: 100%; border: 1px solid black; border-collapse: collapse;  font-size: 10px;">
+                                            <thead>
+                                                <tr style="background-color: #d3d3d3; text-align: center;">
+                                                    <th>Date</th>
+                                                    <th>Tax Description</th>
+                                                    <th>Entry Number</th>
+                                                    <th>Partner</th>
+                                                    <th>Journal</th>
+                                                    <th>Account</th>
+                                                    <th>Amount</th>
+                                                    <th>Tax Amount</th>
+                                                    <th>Total Amount</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-set="total_tax" t-value="0.0"/>
+                                                <t t-set="total_without_tax" t-value="0.0"/>
+                                                <t t-set="total_amount" t-value="0.0"/>
+                                                <t t-foreach="lines.move_line_ids" t-as="line">
+                                                    <tr>
+                                                        <td><t t-esc="line.date"/></td>
+                                                        <td><t t-esc="line.name"/></td>
+                                                        <td><t t-esc="line.move_name"/></td>
+                                                        <td><t t-esc="line.partner_id.name"/></td>
+                                                        <td><t t-esc="line.journal_id.name"/></td>
+                                                        <td><t t-esc="line.account_id.name"/></td>
+
+                                                         <td>
+                                                            <t t-set="total_tax" t-value="total_tax + (line.tax_base_amount or 0.0)"/>
+                                                            <t t-esc="'{:,.2f} AED'.format(line.tax_base_amount or 0.0)"/>
+                                                        </td>
+                                                        <td>
+                                                            <t t-set="total_amount" t-value="total_amount + (line.debit or line.credit or 0.0)"/>
+                                                            <t t-esc="'{:,.2f} AED'.format(line.debit or line.credit or 0.0)"/>
+                                                        </td>
+                                                        <td>
+                                                            <t t-set="total_without_tax" t-value="total_without_tax + ((line.tax_base_amount or 0.0)+(line.debit or line.credit or 0.0))"/>
+                                                            <t t-esc="'{:,.2f} AED'.format((line.tax_base_amount or 0.0)+(line.debit or line.credit or 0.0))"/>
+                                                        </td>
+
+                                                    </tr>
+                                                </t>
+                                                <tr style="font-weight: bold; background-color: #f0f0f0;">
+                                                    <td colspan="6" style="text-align: right;">TOTAL</td>
+                                                    <td><t t-esc="'{:,.2f} AED'.format(total_tax)"/></td>
+                                                    <td><t t-esc="'{:,.2f} AED'.format(total_amount)"/></td>
+                                                    <td><t t-esc="'{:,.2f} AED'.format(total_without_tax)"/></td>
+
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </main>
+                                </div>
+                            </t>
+                        </t>
+                     </t>
+                    <!-- LANDSCAPE PAGE END -->
+
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

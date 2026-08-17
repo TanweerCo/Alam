@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_trial_balance_2_filter_form" model="ir.ui.view">
+        <field name="name">trial.balance.2.filter.form</field>
+        <field name="model">trial.balance.2.filter</field>
+        <field name="arch" type="xml">
+            <form string="Trial Balance" create="false" delete="false" class="tb2_trial_balance_form">
+                <sheet>
+                    <div style="width:100%; margin-bottom:12px;">
+                        <div style="font-weight:bold; font-size:14px; text-transform:uppercase;">
+                            <field name="company_id" readonly="1" nolabel="1"/>
+                        </div>
+                        <h2 style="text-align:center; color:#1F4E79; font-weight:bold; margin:8px 0 4px 0;">Trial Balance</h2>
+                    </div>
+                    <group string="Filters">
+                        <group>
+                            <field name="date_from" required="1"/>
+                            <field name="date_to" required="1"/>
+                        </group>
+                        <group>
+                            <field name="account_code_id" options="{'no_create': True, 'no_open': True}" placeholder="All Account Codes"/>
+                            <field name="account_id" options="{'no_create': True, 'no_open': True}" placeholder="All Accounts"/>
+                            <field name="display_mode" string="Show Accounts"/>
+                            <field name="account_ids" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <div class="oe_button_box" style="margin-bottom: 12px;">
+                        <button name="action_generate" string="Search" type="object" class="btn btn-primary"/>
+                        <button name="action_reset_search" string="Reset" type="object" class="btn btn-secondary"/>
+                        <button name="action_print_pdf" string="Print PDF" type="object" class="btn btn-secondary"/>
+                        <button name="action_export_xlsx" string="Export Excel" type="object" class="btn btn-secondary"/>
+                    </div>
+
+                    <separator string="Preview"/>
+                    <div class="tb2_single_page_preview" style="width:100%; overflow-x:auto; padding:12px 0;">
+                        <field name="report_header_html" nolabel="1" readonly="1" widget="html"/>
+                        <field name="line_ids" nolabel="1" readonly="1"
+                               domain="[('line_type', '=', 'account')]">
+                            <tree create="false" edit="false" delete="false"
+                                  limit="100000" default_order="sequence,id"
+                                  decoration-bf="is_group == True">
+                                <field name="line_type" column_invisible="1"/>
+                                <field name="is_group" column_invisible="1"/>
+                                <field name="account_id" column_invisible="1"/>
+                                <button name="action_open_general_ledger" type="object"
+                                        icon="fa-book"
+                                        title="Open General Ledger for this account and period"
+                                        invisible="not account_id"/>
+                                <field name="sl_no" string="Sl No"/>
+                                <field name="account_code" string="Account ID"/>
+                                <field name="account_name" string="Account Name"/>
+                                <field name="opening_balance" string="Opening Balance" sum="Opening Balance"/>
+                                <field name="debit" string="Debit" sum="Debit"/>
+                                <field name="credit" string="Credit" sum="Credit"/>
+                                <field name="closing_balance" string="Closing Balance" sum="Closing Balance"/>
+                                <field name="currency_id" column_invisible="1"/>
+                            </tree>
+                        </field>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_trial_balance_2_open" model="ir.actions.server">
+        <field name="name">Trial Balance 2</field>
+        <field name="model_id" ref="model_trial_balance_2_filter"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_report()</field>
+    </record>
+</odoo>

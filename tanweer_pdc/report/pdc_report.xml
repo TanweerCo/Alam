@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pdc_report" model="ir.actions.report">
+        <field name="name">PDC Receipt Voucher</field>
+        <field name="model">pdc.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_file">tanweer_pdc.report_pdc_payment</field>
+        <field name="report_name">tanweer_pdc.report_pdc_payment</field>
+        <field name="binding_model_id" ref="tanweer_pdc.model_pdc_wizard" />
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_pdc_payment" name="PDC Payment">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+        <t t-foreach="docs" t-as="o">
+            <div class="page" style="margin-top: -50px;font-size:9pt;">
+                <div class="oe_structure"/>
+                <h2 style="font-weight: bold; color: black; text-align: center;background-color: #f0f5f5;padding:10px;font-size:10pt;">PDC Receipt Voucher</h2>
+                <br/>
+                <div class="row">
+                    <div class="col-6" style="text-align: left">
+                       <div style="text-align: left;padding:10px"> PV No. : <t t-esc="o.name"/> </div>
+                        <div style="text-align: left;padding:10px"> Date : <t t-esc="o.payment_date"/> </div>
+                        <div style="text-align: left;padding:10px"> Amount : <t t-esc="o.payment_amount"  t-options='{"widget": "float", "digits": [12, 2], "precision": 2}'/> </div>
+                    </div>
+                    <div class="col-6" style="text-align: left">
+                        <div style="text-align: left;padding:10px"> Bank Name : <t t-esc="o.bank_id.name"/> </div>
+                        <div t-if="o.payment_type == 'send_money'" style="text-align: left;padding:10px"> Bank Account No  : <t t-esc="o.bank_id.routing_code"/> </div>
+                        <div t-if="o.payment_type == 'send_money'" style="text-align: left;padding:10px"> Bank IBN : <t t-esc="o.bank_id.bic"/> </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6" style="text-align: left">
+                       <div style="text-align: left;padding:10px"> Recived From : <t t-esc="o.payment_date"/> </div>
+                        <div style="text-align: left;padding:10px">
+                            <span t-if="o.payment_type != 'send_money'">Tenancy Code :</span>
+                            <span t-if="o.payment_type == 'send_money'">Vendor Code :</span>
+                            <t t-esc="o.partner_id.ref or ''"/> </div>
+                        <div style="text-align: left;padding:10px">
+                            <span t-if="o.payment_type != 'send_money'">Tenancy Name :</span>
+                            <span t-if="o.payment_type == 'send_money'">Vendor Name :</span>
+                            <t t-esc="o.partner_id.name"/> </div>
+                    </div>
+                </div>
+                <br/>
+                <div class="row">
+                    <div classs="col-6" style="text-align: left">
+                       <div style="text-align: left;padding:10px"> Amount in Word : <t t-esc="o.amount_in_word"/> </div>
+                    </div>
+                </div>
+                <br/><br/>
+                <table class="table table-bordered expense-table" style="width: 100%; margin-top: 20px;">
+                    <thead>
+                        <tr>
+                            <th style="padding:10px">SN#</th>
+                            <th style="padding:10px">Invoice No.</th>
+                            <th style="padding:10px">Invoice Date</th>
+                            <th style="padding:10px">Total Amount</th>
+                            <th style="padding:10px">Partial Amount</th>
+                            <th style="padding:10px">Due Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="sn_counter" t-value="0"/>
+                        <t t-set="total_amount" t-value="0"/>
+                        <t t-set="total_partial" t-value="0"/>
+                        <t t-set="total_due" t-value="0"/>
+                        <t t-foreach="o.line_invoice_partial" t-as="line">
+                            <t t-set="sn_counter" t-value="sn_counter + 1"/>
+                            <t t-set="total_amount" t-value="total_amount + line.amount_total"/>
+                            <t t-set="total_partial" t-value="total_partial + line.partial_amount"/>
+                            <t t-set="total_due" t-value="total_due + line.total_amount_residual"/>
+                            <tr>
+                                <td style="padding:10px"><t t-esc="sn_counter"/></td>
+                                <td style="padding:10px"><t t-esc="line.invoice_id.name"/></td>
+                                <td style="padding:10px"><t t-esc="line.invoice_date_due"/></td>
+                                <td style="padding:10px"><t t-esc="line.amount_total"  t-options='{"widget": "float", "digits": [12, 2], "precision": 2}'/></td>
+                                <td style="padding:10px"><t t-esc="line.partial_amount"  t-options='{"widget": "float", "digits": [12, 2], "precision": 2}'/></td>
+                                <td style="padding:10px"><t t-esc="line.total_amount_residual"  t-options='{"widget": "float", "digits": [12, 2], "precision": 2}'/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3" style="text-align: left; font-weight: bold;">Total</td>
+                            <td style="padding:10px"><t t-esc="total_amount"  t-options='{"widget": "float", "digits": [12, 2], "precision": 2}'/></td>
+                            <td style="padding:10px"><t t-esc="total_partial"  t-options='{"widget": "float", "digits": [12, 2], "precision": 2}'/></td>
+                            <td style="padding:10px"><t t-esc="total_due"  t-options='{"widget": "float", "digits": [12, 2], "precision": 2}'/></td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+
+                <br/>
+                <br/>
+                <br/><br/><br/>
+                <div class="row">
+                    <div class="col-6" style="text-align: center;">Prepared By :<t t-esc="user.name"/></div>
+                    <div class="col-6" style="text-align: center;">Received By : <t t-esc="o.partner_id.name"/></div>
+                </div>
+            </div>
+        </t>
+
+        </t>
+        </t>
+
+
+<!--            <style>-->
+<!--                        * {-->
+<!--                            font-family: 'Cairo';-->
+<!--                             color:black !important;-->
+<!--                        }-->
+<!--                              p {-->
+<!--                            font-family: 'Cairo';-->
+<!--                            line-height: 1.4 !important;-->
+<!--                                 color:black !important;-->
+<!--                            font-weight: bold !important;-->
+<!--                        }-->
+<!--                             .col-3,.col-10,.col-4,.col-8{-->
+<!--                            line-height: 1.7 !important;-->
+<!--                            font-family: 'Cairo';-->
+<!--                            font-size: 25 !important;-->
+<!--                            color: black !important;-->
+<!--                             font-weight: bold !important;-->
+
+<!--                        }-->
+<!--                             .col-2{-->
+<!--                            line-height: 1.7 !important;-->
+<!--                            font-family: 'Cairo';-->
+<!--                            font-size: 25 !important;-->
+<!--                            color: black !important;-->
+<!--                             font-weight: bold !important;-->
+
+<!--                        } .col-1{-->
+<!--                            line-height: 1.7 !important;-->
+<!--                            font-family: 'Cairo';-->
+<!--                            font-size: 25 !important;-->
+<!--                            color: black !important;-->
+<!--                             font-weight: bold !important;-->
+
+<!--                        }-->
+<!--                              #row {-->
+<!--                            width: 100%;-->
+
+
+<!--                            border: 2px solid black; border-radius: 15px;-->
+<!--                            font-family: 'Cairo';-->
+<!--                        color: black;-->
+<!--                        }-->
+<!--                       .text2 {-->
+<!--                            position: absolute;-->
+<!--                              top: 35%;-->
+<!--                              left: 78%;-->
+<!--                                font-size: 25 !important;-->
+<!--                                font-family: 'Cairo';-->
+<!--                                font-weight: bold !important;-->
+<!--                                color: black;-->
+<!--                        text-align: right;-->
+<!--                        }-->
+<!--                        </style>-->
+<!--        <div class="page" style="font-size:16pt;">-->
+<!--                 <div  class="text-center" style="margin-bottom:-5pt; font-family: 'Cairo'!important; font-weight: bold !important; color:black;" >ســــــــند قـــــــبض </div>-->
+<!--                 <div  class="text-center" style="margin-bottom:-5pt; font-family: 'Cairo'; font-weight: 700; color:black;" >ســــــــند دفــــــــع </div><br/>-->
+<!--&lt;!&ndash;                 <p class="text-center" ><span style="border: 2px solid black; border-radius: 10px; font-family: 'Cairo'; font-weight: bold !important;background-color:#008080; color:white; padding: 2px;" t-field="o.name" /></p>&ndash;&gt;-->
+<!--                <div class="row" style="margin-top:-20pt;">-->
+<!--                    <div class="col-3 text-center" >-->
+<!--                        المبلغ-->
+<!--                    </div>-->
+<!--                    <div class="col-6">-->
+
+<!--                    </div>-->
+<!--                    <div class="col-3 text-center">-->
+<!--                        التاريخ-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="row">-->
+<!--                    <div class="col-3 text-center" style="border: 2px solid black; border-radius: 10px; padding: 2px; background-color:#008080; color:white">-->
+<!--                        <span t-field="o.amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>-->
+<!--                    </div>-->
+<!--                    <div class="col-6">-->
+
+<!--                    </div>-->
+<!--                    <div class="col-3 text-center" style="border: 2px solid black; border-radius: 10px; padding: 2px; background-color:#008080; color:white">-->
+<!--                          <span t-esc="datetime.datetime.today().strftime('%Y-%m-%d')" />-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <br/>-->
+<!--                <div id="row " style="border: 2px solid black; border-radius: 10px; padding: 3px;">-->
+
+<!--                    <div class="row">-->
+<!--                        <div class="col-10"> <span  style="te;text-align: right">إستلمت من المكرم /  </span><span>تم تسليم المكرم /  </span> <span t-field="o.partner_id"/> </div>-->
+<!--&lt;!&ndash;                        <div class="col-2 text-center">المحترم</div>&ndash;&gt;-->
+<!--                    </div>-->
+<!--                    <br/>-->
+<!--                    <div class="row">-->
+<!--                        <div class="col-2">مبلغ وقدره </div>-->
+<!--                        <div class="col-8 " style="font-size:15pt!important;border: 2px solid black; border-radius: 10px; padding: 2px;">-->
+<!--&lt;!&ndash;                            <span t-field="o.amount_total_words"/>&ndash;&gt;-->
+<!--                        </div>-->
+<!--                        <div class="col-2 text-center">فقط لا غير </div>-->
+<!--                    </div>-->
+<!--                <br/>-->
+<!--                    <div class="row">-->
+<!--                        <div class="col-2">نقداً/شيك رقم </div>-->
+<!--                        <div class="col-2 text-center" style="border: 2px solid black; border-radius: 10px; padding: 2px;"><span t-field="o.payment_method_id.name"/></div>-->
+<!--                        <div class="col-2 text-center">على بنك </div>-->
+<!--                        <div class="col-3 text-center" style="border: 2px solid black; border-radius: 10px; padding: 2px;"><span t-field="o.journal_id.name"/></div>-->
+<!--                        <div class="col-1 text-center">بتاريخ </div>-->
+<!--                        <div class="col-2 text-center" style="border: 2px solid black; border-radius: 10px; padding: 2px;"><span t-esc="o.date.strftime('%Y-%m-%d')"/></div>-->
+<!--                    </div>-->
+<!--                <br/>-->
+<!--                 <div class="row">-->
+<!--                        <div class="col-2" style="">المرجع </div>-->
+<!--                        <div class="col-10" style="border: 2px solid black; border-radius: 10px; padding: 2px;"><span t-field="o.ref"/></div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <br/>-->
+<!--&lt;!&ndash;                <h3><strong id="payment_title">Payment Receipt: <span t-field="o.name"/>INV0001</strong></h3>&ndash;&gt;-->
+
+<!--&lt;!&ndash;                <div class="mb-4 mt-3">&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div name="date" class="row">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <div class="col-6" t-if="o.date">&ndash;&gt;-->
+<!--&lt;!&ndash;                            Payment Date: <span t-field="o.date">2023-01-01</span>&ndash;&gt;-->
+<!--&lt;!&ndash;                        </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="oe_structure"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="row">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <div class="col-6" t-if="o.partner_type">&ndash;&gt;-->
+<!--&lt;!&ndash;                            <t t-if="o.partner_type == 'customer'">&ndash;&gt;-->
+<!--&lt;!&ndash;                                Customer:&ndash;&gt;-->
+<!--&lt;!&ndash;                            </t>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <t t-else="o.partner_type == 'supplier'">&ndash;&gt;-->
+<!--&lt;!&ndash;                                Vendor:&ndash;&gt;-->
+<!--&lt;!&ndash;                            </t><span t-field="o.partner_id">Marc Demo</span>&ndash;&gt;-->
+<!--&lt;!&ndash;                        </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                        <div name="payment_method" t-if="values['display_payment_method'] and o.payment_method_id" class="col-6">&ndash;&gt;-->
+<!--&lt;!&ndash;                            Payment Method: <span t-field="o.payment_method_id.name">Credit card</span>&ndash;&gt;-->
+<!--&lt;!&ndash;                        </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="oe_structure"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="row">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <div class="col-6" t-if="o.amount">&ndash;&gt;-->
+<!--&lt;!&ndash;                            Payment Amount: <span t-field="o.amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}">50 USD</span>&ndash;&gt;-->
+<!--&lt;!&ndash;                         </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                        <div class="col-6" t-if="o.ref">&ndash;&gt;-->
+<!--&lt;!&ndash;                            Memo: <span t-field="o.ref">Sample Memo</span>&ndash;&gt;-->
+<!--&lt;!&ndash;                         </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                </div>&ndash;&gt;-->
+<!--            <br/>-->
+<!--                <div style="position: relative; text-align: right; margin-top:-11pt;  " >-->
+<!--&lt;!&ndash;                    <img src="/elevator_contract/static/img/res.png" width="500" height="70" />&ndash;&gt;-->
+<!--                    <div class="mt0 h3 text2 " style="left: 70% !important;" >وذلك مقابل  </div>-->
+<!--                     <div class="mt0 h3 text2 " style="left: 57% !important;">التفاصيل</div>-->
+<!--&lt;!&ndash;                     <div class="mt0 h3 text2 " style="left: 55% !important;">تير</div>&ndash;&gt;-->
+<!--                     <div class="mt0 h3 text2 " style="left: 48% !important;">ادناه:- </div>-->
+<!--                </div>-->
+<!--                <br/>-->
+<!--                <div class="oe_structure"/>-->
+<!--                <br/><br/>-->
+
+<!--                <table style="border: 2px solid black !important; border-radius: 10px !important; padding: 2px !important;" name="invoices"  class="table table-sm">-->
+<!--                    <t t-set="partials" t-value="o.move_id._get_reconciled_invoices_partials()[0]"/>-->
+<!--                    <t t-set="invoices" t-value="{partial[2].move_id for partial in partials}"/>-->
+<!--                    &lt;!&ndash; Check if invoices include different currencies &ndash;&gt;-->
+<!--                    <t t-foreach="invoices" t-as="inv">-->
+<!--                        <t t-if="any(inv.currency_id != par[2].currency_id for par in inv._get_reconciled_invoices_partials()[0])" t-set="otherCurrency" t-value="True"/>-->
+<!--                    </t>-->
+<!--                    <thead t-if="o.reconciled_invoices_count != 0 " style="background-color:#008080; color:white; ">-->
+<!--                        <tr>-->
+<!--                            <th><span>التاريخ </span></th>-->
+<!--                            <th><span>رقم الفاتورة </span></th>-->
+<!--                            <th><span>المرجع </span></th>-->
+<!--                            &lt;!&ndash; Add a column if there are different currencies &ndash;&gt;-->
+<!--                            <th t-if="otherCurrency" class="text-end"><span>المبلغ بالعملة</span></th>-->
+<!--                            <th class="text-end"><span>المبلغ</span></th>-->
+<!--                        </tr>-->
+<!--                    </thead>-->
+<!--                    <tbody>-->
+<!--                        <t t-foreach="invoices" t-as="inv">-->
+<!--                            &lt;!&ndash; MOVE &ndash;&gt;-->
+<!--                            <t t-if="inv.move_type != 'entry'">-->
+<!--                                <tr>-->
+<!--                                    <td><span t-esc="inv.invoice_date.strftime('%Y-%m-%d')">2023-01-01</span></td>-->
+<!--                                    <td><span t-field="inv.name">INV001</span></td>-->
+<!--                                    <td><span t-field="inv.ref">Sample Ref</span></td>-->
+<!--                                    <td t-if="otherCurrency"/>-->
+<!--                                    <td class="text-end"><span t-field="inv.amount_total">100.00 USD</span></td>-->
+<!--                                </tr>-->
+<!--                                &lt;!&ndash; PAYMENTS/REVERSALS &ndash;&gt;-->
+<!--                                <tr t-foreach="inv._get_reconciled_invoices_partials()[0]" t-as="par">-->
+<!--                                    <t t-set="payment" t-value="par[2].move_id"/>-->
+<!--                                    <td><span t-esc="payment.date.strftime('%Y-%m-%d')">2023-01-05</span></td>-->
+<!--                                    <td><span t-field="payment.name">PAY001</span></td>-->
+<!--                                    <td><span t-field="payment.ref">Payment Ref</span></td>-->
+<!--                                    <t t-set="amountPayment" t-value="-payment.amount_total"/>-->
+<!--                                    <t t-set="amountInvoice" t-value="-par[1]"/>-->
+<!--                                    <t t-set="currencyPayment" t-value="payment.currency_id"/>-->
+<!--                                    <t t-set="currencyInvoice" t-value="inv.currency_id"/>-->
+<!--                                    &lt;!&ndash; Fill the column "Amount In Currency" only if necessary &ndash;&gt;-->
+<!--                                    <td t-if="otherCurrency" class="text-end"><span t-if="currencyPayment != currencyInvoice" t-out="amountPayment" t-options="{'widget': 'monetary', 'display_currency': currencyPayment}">50.00 EUR</span></td>-->
+<!--                                    <td class="text-end"><span t-out="amountInvoice" t-options="{'widget': 'monetary', 'display_currency': currencyInvoice}">25.00 USD</span></td>-->
+<!--                                </tr>-->
+<!--                                &lt;!&ndash; BALANCE &ndash;&gt;-->
+<!--                                <tr>-->
+<!--                                    <td/>-->
+<!--                                    <td><strong>Due Amount for <span t-field="inv.name">INV001</span></strong></td>-->
+<!--                                    <td/>-->
+<!--                                    <td t-if="otherCurrency"/>-->
+<!--                                    <td class="text-end"><strong><span t-field="inv.amount_residual">25.0 USD</span></strong></td>-->
+<!--                                </tr>-->
+<!--                            </t>-->
+<!--                        </t>-->
+<!--                    </tbody>-->
+<!--                </table>-->
+<!--                <div class="row" style="">-->
+<!--                    <div class="col-3 " >-->
+<!--                        <span >إسـم المـستلم:</span>-->
+<!--                        <span >إسـم المســلم:</span>-->
+
+<!--                    </div>-->
+<!--                    <div class="col-5">-->
+
+<!--                    </div>-->
+<!--                    <div class="col-4 ">-->
+<!--                        أمين الصندوق:-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="row" style="">-->
+<!--                    <div class="col-3" >-->
+<!--                        الـــــتوقـــــــيع:-->
+<!--                    </div>-->
+<!--                    <div class="col-5">-->
+
+<!--                    </div>-->
+<!--                    <div class="col-4">-->
+<!--                        الـــــتوقـــــــيع:-->
+<!--                    </div>-->
+<!--                </div>-->
+
+
+<!--                <div class="text-center" style="margin-top: -10%;">-->
+<!--&lt;!&ndash;                                        <img src="/elevator_contract/static/img/alz.png" width="170" height="170" />&ndash;&gt;-->
+<!--                                </div>-->
+<!--            </div>-->
+
+    </template>
+</odoo>

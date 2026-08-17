@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pdc_executive_dashboard_form" model="ir.ui.view">
+        <field name="name">pdc.executive.dashboard.form</field>
+        <field name="model">pdc.executive.dashboard</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" edit="1" class="o_pdc_dashboard_form">
+                <sheet>
+                    <div class="pdc-control-center">
+                        <div class="pdc-header-row">
+                            <div>
+                                <h1><i class="fa fa-dashboard"/> PDC Control Center</h1>
+                                <p>Real-time overview of Post Dated Cheques</p>
+                            </div>
+                            <div class="pdc-filter-box">
+                                <group col="4">
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                    <field name="currency_id" invisible="1"/>
+                                </group>
+                            </div>
+                        </div>
+                        <div class="pdc-kpi-grid top">
+                            <button type="object" name="action_open_receivable" class="pdc-kpi-card green">
+                                <span class="pdc-icon"><i class="fa fa-line-chart"/></span><span class="pdc-title">Receivable PDC Value</span><field name="receivable_value" widget="monetary" options="{'currency_field':'currency_id'}"/><small><field name="receivable_count"/> Cheques</small>
+                            </button>
+                            <button type="object" name="action_open_payable" class="pdc-kpi-card blue">
+                                <span class="pdc-icon"><i class="fa fa-level-down"/></span><span class="pdc-title">Payable PDC Value</span><field name="payable_value" widget="monetary" options="{'currency_field':'currency_id'}"/><small><field name="payable_count"/> Cheques</small>
+                            </button>
+                            <div class="pdc-kpi-card purple"><span class="pdc-icon"><i class="fa fa-balance-scale"/></span><span class="pdc-title">Net PDC Position</span><field name="net_position" widget="monetary" options="{'currency_field':'currency_id'}"/><small>Receivable - Payable</small></div>
+                            <button type="object" name="action_open_pdc" class="pdc-kpi-card orange"><span class="pdc-icon"><i class="fa fa-calendar"/></span><span class="pdc-title">Due This Week</span><field name="due_week_value" widget="monetary" options="{'currency_field':'currency_id'}"/><small><field name="due_week_count"/> Cheques</small></button>
+                            <button type="object" name="action_open_overdue" class="pdc-kpi-card red"><span class="pdc-icon"><i class="fa fa-warning"/></span><span class="pdc-title">Overdue / Not Cleared</span><field name="overdue_value" widget="monetary" options="{'currency_field':'currency_id'}"/><small><field name="overdue_count"/> Cheques</small></button>
+                            <div class="pdc-kpi-card orange"><span class="pdc-icon"><i class="fa fa-undo"/></span><span class="pdc-title">Returned / Bounced</span><field name="returned_value" widget="monetary" options="{'currency_field':'currency_id'}"/><small><field name="returned_count"/> Cheques</small></div>
+                            <div class="pdc-kpi-card yellow"><span class="pdc-icon"><i class="fa fa-pause"/></span><span class="pdc-title">On Hold</span><field name="hold_value" widget="monetary" options="{'currency_field':'currency_id'}"/><small><field name="hold_count"/> Cheques</small></div>
+                            <div class="pdc-kpi-card cyan"><span class="pdc-icon"><i class="fa fa-shield"/></span><span class="pdc-title">Cheque Guarantee Exposure</span><field name="guarantee_value" widget="monetary" options="{'currency_field':'currency_id'}"/><small><field name="guarantee_count"/> Cheques</small></div>
+                        </div>
+                        <div class="pdc-status-strip">
+                            <div><b>Registered</b><strong><field name="registered_count"/></strong><span><field name="registered_value" widget="monetary" options="{'currency_field':'currency_id'}"/></span></div>
+                            <div><b>Under Clearance</b><strong><field name="clearance_count"/></strong><span><field name="clearance_value" widget="monetary" options="{'currency_field':'currency_id'}"/></span></div>
+                            <div><b>On Hold</b><strong><field name="hold_count"/></strong><span><field name="hold_value" widget="monetary" options="{'currency_field':'currency_id'}"/></span></div>
+                            <div><b>Returned</b><strong><field name="returned_count"/></strong><span><field name="returned_value" widget="monetary" options="{'currency_field':'currency_id'}"/></span></div>
+                            <div><b>Cancelled</b><strong><field name="cancelled_count"/></strong><span><field name="cancelled_value" widget="monetary" options="{'currency_field':'currency_id'}"/></span></div>
+                        </div>
+                        <div class="pdc-dashboard-note">Use Receivable PDC and Payable PDC menus for detailed operational control. KPIs are calculated directly from PDC records, not invoice payment widgets.</div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_pdc_executive_dashboard_server" model="ir.actions.server">
+        <field name="name">PDC Executive Dashboard</field>
+        <field name="model_id" ref="model_pdc_executive_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">action = env['pdc.executive.dashboard'].get_dashboard_action()</field>
+    </record>
+    <menuitem id="menu_pdc_executive_dashboard" name="PDC Executive Dashboard" parent="account.menu_finance" action="action_pdc_executive_dashboard_server" sequence="6"/>
+</odoo>

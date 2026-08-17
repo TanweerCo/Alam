@@ -1,0 +1,1261 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* financial_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-10 10:42+0000\n"
+"PO-Revision-Date: 2026-07-10 10:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: financial_reports
+#: model:ir.actions.report,print_report_name:financial_reports.action_account_statement_pdf
+msgid "'Account Statement'"
+msgstr "'كشف الحساب'"
+
+#. module: financial_reports
+#: model:ir.actions.report,print_report_name:financial_reports.action_report_exact_balance_sheet_pdf
+msgid "'Balance Sheet'"
+msgstr "'الميزانية العمومية'"
+
+#. module: financial_reports
+#: model:ir.actions.report,print_report_name:financial_reports.action_report_profit_loss
+msgid "'Profit and Loss - %s - %s' % (object.date_from, object.date_to)"
+msgstr "'الأرباح والخسائر - %s - %s' % (object.date_from, object.date_to)"
+
+#. module: financial_reports
+#: model:ir.actions.report,print_report_name:financial_reports.action_report_trial_balance_2
+msgid "'Trial Balance - %s - %s' % (object.date_from, object.date_to)"
+msgstr "'ميزان المراجعة - %s - %s' % (object.date_from, object.date_to)"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.statement_document
+msgid "0.00"
+msgstr "0.00"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_filter__zoom_percent__100
+msgid "100%"
+msgstr "100%"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_filter__zoom_percent__125
+msgid "125%"
+msgstr "125%"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_filter__zoom_percent__75
+msgid "75%"
+msgstr "75%"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_filter__zoom_percent__90
+msgid "90%"
+msgstr "90%"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_profit_loss_document
+msgid "<span class=\"pl_icon\">■</span>"
+msgstr "<span class=\"pl_icon\">■</span>"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.statement_document
+msgid "<strong>Adjustments to reconcile Net Income</strong>"
+msgstr "<strong>التسويات لمطابقة صافي الدخل</strong>"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.statement_document
+msgid "<strong>Cash at beginning of period</strong>"
+msgstr "<strong>النقد في بداية الفترة</strong>"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.statement_document
+msgid "<strong>Cash at end of period</strong>"
+msgstr "<strong>النقد في نهاية الفترة</strong>"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.statement_document
+msgid "<strong>FINANCING ACTIVITIES</strong>"
+msgstr "<strong>الأنشطة التمويلية</strong>"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.statement_document
+msgid "<strong>INVESTING ACTIVITIES</strong>"
+msgstr "<strong>الأنشطة الاستثمارية</strong>"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.statement_document
+msgid "<strong>Net Income</strong>"
+msgstr "<strong>صافي الدخل</strong>"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.statement_document
+msgid "<strong>Net cash increase for period</strong>"
+msgstr "<strong>صافي الزيادة النقدية خلال الفترة</strong>"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.statement_document
+msgid "<strong>Net cash provided by Financing Activities</strong>"
+msgstr "<strong>صافي النقد الناتج عن الأنشطة التمويلية</strong>"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.statement_document
+msgid "<strong>Net cash provided by Investing Activities</strong>"
+msgstr "<strong>صافي النقد الناتج عن الأنشطة الاستثمارية</strong>"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.statement_document
+msgid "<strong>Net cash provided by Operating Activities</strong>"
+msgstr "<strong>صافي النقد الناتج عن الأنشطة التشغيلية</strong>"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.statement_document
+msgid "<strong>OPERATING ACTIVITIES</strong>"
+msgstr "<strong>الأنشطة التشغيلية</strong>"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_trial_balance_2_template
+#: model_terms:ir.ui.view,arch_db:financial_reports.statement_document
+msgid "<strong>User:</strong>"
+msgstr "<strong>المستخدم:</strong>"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.statement_document
+msgid "<strong>to net cash provided by operations:</strong>"
+msgstr "<strong>للوصول إلى صافي النقد الناتج عن العمليات:</strong>"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report_line__account_id
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_line__account_id
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__account_id
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__account_id
+#: model:ir.model.fields.selection,name:financial_reports.selection__profit_loss_line__line_type__account
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_filter__sort_by__account
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_line__line_type__account
+msgid "Account"
+msgstr "الحساب"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__account_code_id
+msgid "Account Code"
+msgstr "رمز الحساب"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_line__account_code
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__account_code
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_trial_balance_2_template
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_trial_balance_2_filter_form
+msgid "Account ID"
+msgstr "معرّف الحساب"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__account_name
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_trial_balance_2_template
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_trial_balance_2_filter_form
+msgid "Account Name"
+msgstr "اسم الحساب"
+
+#. module: financial_reports
+#: model:ir.actions.act_window,name:financial_reports.action_account_statement
+#: model:ir.actions.report,name:financial_reports.action_account_statement_pdf
+#: model:ir.ui.menu,name:financial_reports.menu_account_statement
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_account_statement_form
+msgid "Account Statement"
+msgstr "كشف الحساب"
+
+#. module: financial_reports
+#: model:ir.model,name:financial_reports.model_account_statement_report
+msgid "Account Statement Report"
+msgstr "تقرير كشف الحساب"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__report_basis
+msgid "Accounting Method"
+msgstr "الطريقة المحاسبية"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_account_statement_report__account_filter
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__account_ids
+msgid "Accounts"
+msgstr "الحسابات"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_filter__report_basis__accrual
+msgid "Accrual"
+msgstr "الاستحقاق"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#, python-format
+msgid "Adjustments to reconcile Net Income"
+msgstr "التسويات لمطابقة صافي الدخل"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_filter__display_mode__all
+msgid "All"
+msgstr "الكل"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_trial_balance_2_filter_form
+msgid "All Account Codes"
+msgstr "جميع رموز الحسابات"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__account_statement_report__account_filter__all
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_trial_balance_2_filter_form
+msgid "All Accounts"
+msgstr "جميع الحسابات"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__customer_statement_summary__customer_mode__all
+msgid "All Customers"
+msgstr "جميع العملاء"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__qb_cash_flow_statement__target_move__all
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_filter__target_move__all
+msgid "All Entries"
+msgstr "جميع القيود"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__vendor_statement_summary__customer_mode__all
+msgid "All Vendors"
+msgstr "جميع الموردين"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report_line__amount
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_line__display_balance
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_line__final_balance
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__balance
+msgid "Balance"
+msgstr "الرصيد"
+
+#. module: financial_reports
+#: model:ir.actions.act_window,name:financial_reports.action_exact_balance_sheet_report
+#: model:ir.actions.report,name:financial_reports.action_report_exact_balance_sheet_pdf
+#: model:ir.ui.menu,name:financial_reports.menu_exact_balance_sheet_report
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_exact_balance_sheet_report_form
+msgid "Balance Sheet"
+msgstr "الميزانية العمومية"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_filter__report_basis__cash
+msgid "Cash"
+msgstr "النقدي"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#, python-format
+msgid "Cash Flow"
+msgstr "التدفقات النقدية"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_qb_cash_flow_statement_tree
+msgid "Cash Flow Statements"
+msgstr "قوائم التدفقات النقدية"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#, python-format
+msgid "Cash at beginning of period"
+msgstr "النقد في بداية الفترة"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#, python-format
+msgid "Cash at end of period"
+msgstr "النقد في نهاية الفترة"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_account_statement_report__account_ids
+msgid "Choose Accounts"
+msgstr "اختيار الحسابات"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__closing_balance
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_trial_balance_2_template
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_trial_balance_2_filter_form
+msgid "Closing Balance"
+msgstr "الرصيد الختامي"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__is_collapsed
+msgid "Collapsed"
+msgstr "مطوي"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report__company_id
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_filter__company_id
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_line__company_id
+#: model:ir.model.fields,field_description:financial_reports.field_qb_cash_flow_statement__company_id
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__company_id
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_account_statement_report__create_uid
+#: model:ir.model.fields,field_description:financial_reports.field_customer_statement_summary__create_uid
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report__create_uid
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report_line__create_uid
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_filter__create_uid
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_line__create_uid
+#: model:ir.model.fields,field_description:financial_reports.field_qb_cash_flow_statement__create_uid
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__create_uid
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__create_uid
+#: model:ir.model.fields,field_description:financial_reports.field_vendor_statement_summary__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_account_statement_report__create_date
+#: model:ir.model.fields,field_description:financial_reports.field_customer_statement_summary__create_date
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report__create_date
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report_line__create_date
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_filter__create_date
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_line__create_date
+#: model:ir.model.fields,field_description:financial_reports.field_qb_cash_flow_statement__create_date
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__create_date
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__create_date
+#: model:ir.model.fields,field_description:financial_reports.field_vendor_statement_summary__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__credit
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_trial_balance_2_template
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_trial_balance_2_filter_form
+msgid "Credit"
+msgstr "دائن"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report_line__company_currency_id
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_line__currency_id
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_filter__date_preset__custom
+msgid "Custom"
+msgstr "مخصص"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_customer_statement_summary__partner_id
+msgid "Customer"
+msgstr "العميل"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__partner_id
+msgid "Customer / Vendor"
+msgstr "العميل / المورد"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_line__doc_type__refund
+msgid "Customer Credit Note"
+msgstr "إشعار دائن للعميل"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__partner_code
+msgid "Customer ID"
+msgstr "معرّف العميل"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_line__doc_type__invoice
+msgid "Customer Invoice"
+msgstr "فاتورة العميل"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_customer_statement_summary__customer_mode
+msgid "Customer Mode"
+msgstr "وضع العميل"
+
+#. module: financial_reports
+#: model:ir.actions.report,name:financial_reports.action_cs_pdf
+#: model:ir.ui.menu,name:financial_reports.menu_customer_statement
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_customer_statement_form
+msgid "Customer Statement"
+msgstr "كشف حساب العميل"
+
+#. module: financial_reports
+#: model:ir.model,name:financial_reports.model_customer_statement_summary
+msgid "Customer Statement Summary"
+msgstr "ملخص كشف حساب العميل"
+
+#. module: financial_reports
+#: model:ir.actions.act_window,name:financial_reports.action_customer_statement
+msgid "Customer Summary"
+msgstr "ملخص العميل"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__move_date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_account_statement_report__date_from
+#: model:ir.model.fields,field_description:financial_reports.field_customer_statement_summary__date_from
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report__date_from
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_filter__date_from
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__date_from
+#: model:ir.model.fields,field_description:financial_reports.field_vendor_statement_summary__date_from
+msgid "Date From"
+msgstr "من تاريخ"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/balance_sheet_report.py:0
+#, python-format
+msgid "Date From cannot be greater than Date To."
+msgstr "لا يمكن أن يكون تاريخ البداية أكبر من تاريخ النهاية."
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_profit_loss_document
+msgid "Date From:"
+msgstr "من تاريخ:"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_account_statement_report__date_to
+#: model:ir.model.fields,field_description:financial_reports.field_customer_statement_summary__date_to
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report__date_to
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_filter__date_to
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__date_to
+#: model:ir.model.fields,field_description:financial_reports.field_vendor_statement_summary__date_to
+msgid "Date To"
+msgstr "إلى تاريخ"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_profit_loss_document
+msgid "Date To:"
+msgstr "إلى تاريخ:"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__date_preset
+msgid "Dates"
+msgstr "التواريخ"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__debit
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_trial_balance_2_template
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_trial_balance_2_filter_form
+msgid "Debit"
+msgstr "مدين"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_filter__sort_by__default
+msgid "Default"
+msgstr "افتراضي"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report_line__name
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__description
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_profit_loss_document
+msgid "Description"
+msgstr "الوصف"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_line__line_type__detail
+msgid "Detail"
+msgstr "التفاصيل"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__customer_statement_summary__report_type__details
+#: model:ir.model.fields.selection,name:financial_reports.selection__vendor_statement_summary__report_type__details
+msgid "Details"
+msgstr "التفاصيل"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__display_mode
+msgid "Display Accounts"
+msgstr "عرض الحسابات"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_account_statement_report__display_name
+#: model:ir.model.fields,field_description:financial_reports.field_customer_statement_summary__display_name
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report__display_name
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report_line__display_name
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_filter__display_name
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_line__display_name
+#: model:ir.model.fields,field_description:financial_reports.field_qb_cash_flow_statement__display_name
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__display_name
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__display_name
+#: model:ir.model.fields,field_description:financial_reports.field_vendor_statement_summary__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: financial_reports
+#: model:ir.model.fields,help:financial_reports.field_profit_loss_filter__show_previous_year
+msgid ""
+"Enable to show last year Profit and Loss as an extra comparison column."
+msgstr "قم بالتمكين لعرض أرباح وخسائر السنة السابقة كعمود مقارنة إضافي."
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__ending_credit
+msgid "Ending Credit"
+msgstr "الرصيد الدائن الختامي"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__ending_debit
+msgid "Ending Debit"
+msgstr "الرصيد المدين الختامي"
+
+#. module: financial_reports
+#: model:ir.model,name:financial_reports.model_exact_balance_sheet_report
+msgid "Exact Balance Sheet Report"
+msgstr "تقرير الميزانية العمومية التفصيلي"
+
+#. module: financial_reports
+#: model:ir.model,name:financial_reports.model_exact_balance_sheet_report_line
+msgid "Exact Balance Sheet Report Line"
+msgstr "سطر تقرير الميزانية العمومية التفصيلي"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_account_statement_report__excel_file
+#: model:ir.model.fields,field_description:financial_reports.field_customer_statement_summary__excel_file
+#: model:ir.model.fields,field_description:financial_reports.field_qb_cash_flow_statement__excel_file
+#: model:ir.model.fields,field_description:financial_reports.field_vendor_statement_summary__excel_file
+msgid "Excel File"
+msgstr "ملف Excel"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_account_statement_report__excel_filename
+#: model:ir.model.fields,field_description:financial_reports.field_customer_statement_summary__excel_filename
+#: model:ir.model.fields,field_description:financial_reports.field_qb_cash_flow_statement__excel_filename
+#: model:ir.model.fields,field_description:financial_reports.field_vendor_statement_summary__excel_filename
+msgid "Excel Filename"
+msgstr "اسم ملف Excel"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_account_statement_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_customer_statement_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_exact_balance_sheet_report_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_profit_loss_filter_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_qb_cash_flow_statement_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_trial_balance_2_filter_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_vendor_statement_form
+msgid "Export Excel"
+msgstr "تصدير إلى Excel"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#, python-format
+msgid "FINANCING ACTIVITIES"
+msgstr "الأنشطة التمويلية"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_line__filter_id
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__filter_id
+msgid "Filter"
+msgstr "تصفية"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_exact_balance_sheet_report_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_profit_loss_filter_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_trial_balance_2_filter_form
+msgid "Filters"
+msgstr "عوامل التصفية"
+
+#. module: financial_reports
+#: model:ir.ui.menu,name:financial_reports.menu_financial_reports_root
+msgid "Financial Reports"
+msgstr "التقارير المالية"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_qb_cash_flow_statement__date_from
+msgid "From Date"
+msgstr "من تاريخ"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#, python-format
+msgid "From Date cannot be greater than To Date."
+msgstr "لا يمكن أن يكون تاريخ البداية أكبر من تاريخ النهاية."
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__group_by_type
+msgid "Group By Accounting Type"
+msgstr "تجميع حسب النوع المحاسبي"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__is_group
+msgid "Group Header"
+msgstr "رأس المجموعة"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__profit_loss_line__line_type__section
+msgid "Heading"
+msgstr "العنوان"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__hide_zero_sections
+msgid "Hide Zero Sections"
+msgstr "إخفاء الأقسام ذات القيمة الصفرية"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_account_statement_report__id
+#: model:ir.model.fields,field_description:financial_reports.field_customer_statement_summary__id
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report__id
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report_line__id
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_filter__id
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_line__id
+#: model:ir.model.fields,field_description:financial_reports.field_qb_cash_flow_statement__id
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__id
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__id
+#: model:ir.model.fields,field_description:financial_reports.field_vendor_statement_summary__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#, python-format
+msgid "INVESTING ACTIVITIES"
+msgstr "الأنشطة الاستثمارية"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__initial_credit
+msgid "Initial Credit"
+msgstr "الرصيد الدائن الافتتاحي"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__initial_debit
+msgid "Initial Debit"
+msgstr "الرصيد المدين الافتتاحي"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__move_id
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_line__doc_type__entry
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__move_line_id
+msgid "Journal Item"
+msgstr "بند اليومية"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__journal_ids
+msgid "Journals"
+msgstr "دفاتر اليومية"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_filter__date_preset__last_year
+msgid "Last Fiscal Year"
+msgstr "السنة المالية السابقة"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__last_generated_on
+msgid "Last Generated On"
+msgstr "آخر إنشاء في"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_filter__date_preset__last_month
+msgid "Last Month"
+msgstr "الشهر الماضي"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_account_statement_report__write_uid
+#: model:ir.model.fields,field_description:financial_reports.field_customer_statement_summary__write_uid
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report__write_uid
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report_line__write_uid
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_filter__write_uid
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_line__write_uid
+#: model:ir.model.fields,field_description:financial_reports.field_qb_cash_flow_statement__write_uid
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__write_uid
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__write_uid
+#: model:ir.model.fields,field_description:financial_reports.field_vendor_statement_summary__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_account_statement_report__write_date
+#: model:ir.model.fields,field_description:financial_reports.field_customer_statement_summary__write_date
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report__write_date
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report_line__write_date
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_filter__write_date
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_line__write_date
+#: model:ir.model.fields,field_description:financial_reports.field_qb_cash_flow_statement__write_date
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__write_date
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__write_date
+#: model:ir.model.fields,field_description:financial_reports.field_vendor_statement_summary__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report_line__level
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__level
+msgid "Level"
+msgstr "المستوى"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__exact_balance_sheet_report_line__line_type__line
+msgid "Line"
+msgstr "السطر"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report_line__line_type
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_line__line_type
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__line_type
+msgid "Line Type"
+msgstr "نوع السطر"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_account_statement_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_customer_statement_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_vendor_statement_form
+msgid "Load Preview"
+msgstr "تحميل المعاينة"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_qb_cash_flow_statement__name
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_filter__sort_by__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#, python-format
+msgid "Net Income"
+msgstr "صافي الدخل"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#, python-format
+msgid "Net cash increase for period"
+msgstr "صافي الزيادة النقدية خلال الفترة"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#, python-format
+msgid "Net cash provided by Financing Activities"
+msgstr "صافي النقد الناتج عن الأنشطة التمويلية"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#, python-format
+msgid "Net cash provided by Investing Activities"
+msgstr "صافي النقد الناتج عن الأنشطة الاستثمارية"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#, python-format
+msgid "Net cash provided by Operating Activities"
+msgstr "صافي النقد الناتج عن الأنشطة التشغيلية"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_profit_loss_document
+msgid "No data found."
+msgstr "لم يتم العثور على بيانات."
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#: model_terms:ir.ui.view,arch_db:financial_reports.statement_document
+#, python-format
+msgid "No records"
+msgstr "لا توجد سجلات"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#, python-format
+msgid "OPERATING ACTIVITIES"
+msgstr "الأنشطة التشغيلية"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_trial_balance_2_filter_form
+msgid "Open General Ledger for this account and period"
+msgstr "فتح دفتر الأستاذ العام لهذا الحساب والفترة"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__opening_balance
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_trial_balance_2_template
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_trial_balance_2_filter_form
+msgid "Opening Balance"
+msgstr "الرصيد الافتتاحي"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_line__account_name
+msgid "Particulars"
+msgstr "البيان"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__partner_ids
+msgid "Partners"
+msgstr "الشركاء"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_line__doc_type__payment
+msgid "Payment"
+msgstr "الدفع"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__period_title
+msgid "Period Title"
+msgstr "عنوان الفترة"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/balance_sheet_report.py:0
+#, python-format
+msgid "Please select Date To."
+msgstr "يرجى تحديد تاريخ النهاية."
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__qb_cash_flow_statement__target_move__posted
+msgid "Posted Entries"
+msgstr "القيود المرحلة"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_filter__target_move__posted
+msgid "Posted Only"
+msgstr "المرحلة فقط"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_account_statement_report__preview_html
+#: model:ir.model.fields,field_description:financial_reports.field_customer_statement_summary__preview_html
+#: model:ir.model.fields,field_description:financial_reports.field_vendor_statement_summary__preview_html
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_account_statement_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_customer_statement_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_trial_balance_2_filter_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_vendor_statement_form
+msgid "Preview"
+msgstr "معاينة"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report__previous_year
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_filter__show_previous_year
+msgid "Previous Year"
+msgstr "السنة السابقة"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report_line__previous_year_amount
+msgid "Previous Year Amount"
+msgstr "مبلغ السنة السابقة"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_account_statement_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_customer_statement_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_exact_balance_sheet_report_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_profit_loss_filter_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_qb_cash_flow_statement_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_trial_balance_2_filter_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_vendor_statement_form
+msgid "Print PDF"
+msgstr "طباعة PDF"
+
+#. module: financial_reports
+#: model:ir.actions.report,name:financial_reports.action_report_profit_loss
+#: model:ir.actions.server,name:financial_reports.action_profit_loss_open
+#: model:ir.ui.menu,name:financial_reports.menu_profit_loss_report
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_profit_loss_document
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_profit_loss_filter_form
+msgid "Profit and Loss"
+msgstr "الأرباح والخسائر"
+
+#. module: financial_reports
+#: model:ir.actions.act_window,name:financial_reports.action_profit_loss_general_ledger_lines
+msgid "Profit and Loss General Ledger"
+msgstr "دفتر الأستاذ العام للأرباح والخسائر"
+
+#. module: financial_reports
+#: model:ir.model,name:financial_reports.model_profit_loss_line
+msgid "Profit and Loss Line"
+msgstr "سطر الأرباح والخسائر"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_filter__line_ids
+msgid "Profit and Loss Lines"
+msgstr "سطور الأرباح والخسائر"
+
+#. module: financial_reports
+#: model:ir.model,name:financial_reports.model_profit_loss_filter
+msgid "Profit and Loss Report"
+msgstr "تقرير الأرباح والخسائر"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#, python-format
+msgid "Python package xlsxwriter is required to export Excel."
+msgstr "حزمة Python المسماة xlsxwriter مطلوبة للتصدير إلى Excel."
+
+#. module: financial_reports
+#: model:ir.model,name:financial_reports.model_report_financial_reports_statement
+msgid "QB Cash Flow Statement PDF Report"
+msgstr "تقرير PDF لقائمة التدفقات النقدية بنمط QuickBooks"
+
+#. module: financial_reports
+#: model:ir.model,name:financial_reports.model_qb_cash_flow_statement
+msgid "QuickBooks Style Cash Flow Statement"
+msgstr "قائمة التدفقات النقدية بنمط QuickBooks"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_qb_cash_flow_statement__report_html
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__report_html
+msgid "Report"
+msgstr "التقرير"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__report_basis_label
+msgid "Report Basis Label"
+msgstr "تسمية أساس التقرير"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__report_date
+msgid "Report Date"
+msgstr "تاريخ التقرير"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__report_header_html
+msgid "Report Header"
+msgstr "رأس التقرير"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report__line_ids
+msgid "Report Lines"
+msgstr "سطور التقرير"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report__preview_html
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_filter__report_html
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_exact_balance_sheet_report_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_profit_loss_filter_form
+msgid "Report Preview"
+msgstr "معاينة التقرير"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__report_time
+msgid "Report Time"
+msgstr "وقت التقرير"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_customer_statement_summary__report_type
+#: model:ir.model.fields,field_description:financial_reports.field_vendor_statement_summary__report_type
+msgid "Report Type"
+msgstr "نوع التقرير"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_exact_balance_sheet_report_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_profit_loss_filter_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_qb_cash_flow_statement_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_trial_balance_2_filter_form
+msgid "Reset"
+msgstr "إعادة تعيين"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__line_ids
+msgid "Result Lines"
+msgstr "سطور النتائج"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_exact_balance_sheet_report_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_profit_loss_filter_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_qb_cash_flow_statement_form
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_trial_balance_2_filter_form
+msgid "Search"
+msgstr "بحث"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__search_text
+msgid "Search Account / Partner / Reference"
+msgstr "البحث بالحساب / الشريك / المرجع"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__exact_balance_sheet_report_line__line_type__section
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_line__line_type__section
+msgid "Section"
+msgstr "القسم"
+
+#. module: financial_reports
+#: model:ir.model.fields,help:financial_reports.field_trial_balance_2_filter__account_code_id
+msgid ""
+"Select by account code. The Account field will be filled automatically."
+msgstr "اختر حسب رمز الحساب. سيتم تعبئة حقل الحساب تلقائيًا."
+
+#. module: financial_reports
+#: model:ir.model.fields,help:financial_reports.field_trial_balance_2_filter__account_id
+msgid ""
+"Select by account name. The Account Code field will be filled automatically."
+msgstr "اختر حسب اسم الحساب. سيتم تعبئة حقل رمز الحساب تلقائيًا."
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__account_statement_report__account_filter__selected
+msgid "Selected Accounts"
+msgstr "الحسابات المحددة"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__customer_statement_summary__customer_mode__selected
+msgid "Selected Customer"
+msgstr "العميل المحدد"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__vendor_statement_summary__customer_mode__selected
+msgid "Selected Vendor"
+msgstr "المورد المحدد"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report_line__sequence
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_line__sequence
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_trial_balance_2_filter_form
+msgid "Show Accounts"
+msgstr "إظهار الحسابات"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__show_filters
+msgid "Show Filters"
+msgstr "إظهار عوامل التصفية"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__header_visible
+msgid "Show Header"
+msgstr "إظهار رأس التقرير"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_qb_cash_flow_statement__show_previous_year
+msgid "Show Previous Year"
+msgstr "إظهار السنة السابقة"
+
+#. module: financial_reports
+#: model:ir.model.fields,help:financial_reports.field_trial_balance_2_filter__group_by_type
+msgid ""
+"Show QuickBooks-style sections such as Assets, Liabilities, Equity, Income, "
+"and Expenses."
+msgstr "إظهار الأقسام بنمط QuickBooks مثل الأصول والالتزامات وحقوق الملكية والإيرادات والمصروفات."
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__show_detail_lines
+msgid "Show Transaction Detail"
+msgstr "إظهار تفاصيل المعاملات"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_profit_loss_line__sl_no
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__sl_no
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_trial_balance_2_template
+#: model_terms:ir.ui.view,arch_db:financial_reports.statement_document
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_trial_balance_2_filter_form
+msgid "Sl No"
+msgstr "الرقم التسلسلي"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__sort_by
+msgid "Sort By"
+msgstr "ترتيب حسب"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#: model:ir.actions.act_window,name:financial_reports.action_qb_cash_flow_statement
+#: model:ir.actions.report,name:financial_reports.action_report_qb_cash_flow
+#: model:ir.ui.menu,name:financial_reports.menu_qb_cash_flow_statement
+#: model_terms:ir.ui.view,arch_db:financial_reports.statement_document
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_qb_cash_flow_statement_form
+#, python-format
+msgid "Statement of Cash Flows"
+msgstr "قائمة التدفقات النقدية"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__exact_balance_sheet_report_line__line_type__subsection
+msgid "Subsection"
+msgstr "القسم الفرعي"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__exact_balance_sheet_report_line__line_type__subtotal
+msgid "Subtotal"
+msgstr "المجموع الفرعي"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__customer_statement_summary__report_type__summary
+#: model:ir.model.fields.selection,name:financial_reports.selection__vendor_statement_summary__report_type__summary
+msgid "Summary"
+msgstr "الملخص"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_trial_balance_2_template
+msgid "TOTAL"
+msgstr "الإجمالي"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_qb_cash_flow_statement__target_move
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__target_move
+msgid "Target Moves"
+msgstr "القيود المستهدفة"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_filter__date_preset__this_year
+msgid "This Fiscal Year"
+msgstr "هذه السنة المالية"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_filter__date_preset__this_month
+msgid "This Month"
+msgstr "هذا الشهر"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_qb_cash_flow_statement__date_to
+msgid "To Date"
+msgstr "إلى تاريخ"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__exact_balance_sheet_report_line__line_type__total
+#: model:ir.model.fields.selection,name:financial_reports.selection__profit_loss_line__line_type__total
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_line__line_type__total
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__move_name
+msgid "Transaction ID"
+msgstr "معرّف المعاملة"
+
+#. module: financial_reports
+#: model:ir.actions.report,name:financial_reports.action_report_trial_balance_2
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_trial_balance_2_template
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_trial_balance_2_filter_form
+msgid "Trial Balance"
+msgstr "ميزان المراجعة"
+
+#. module: financial_reports
+#: model:ir.actions.server,name:financial_reports.action_trial_balance_2_open
+#: model:ir.model,name:financial_reports.model_trial_balance_2_filter
+#: model:ir.ui.menu,name:financial_reports.menu_trial_balance_2
+msgid "Trial Balance 2"
+msgstr "ميزان المراجعة 2"
+
+#. module: financial_reports
+#: model:ir.model,name:financial_reports.model_trial_balance_2_line
+msgid "Trial Balance 2 Line"
+msgstr "سطر ميزان المراجعة 2"
+
+#. module: financial_reports
+#: model:ir.model.fields,help:financial_reports.field_trial_balance_2_filter__report_basis
+msgid ""
+"Trial Balance is normally reviewed on accrual basis. Cash basis is provided "
+"as a management-style option and limits invoice/bill lines to paid/partly "
+"paid documents."
+msgstr "تتم مراجعة ميزان المراجعة عادةً على أساس الاستحقاق. ويتوفر الأساس النقدي كخيار إداري يقتصر فيه عرض سطور الفواتير وفواتير الموردين على المستندات المدفوعة أو المدفوعة جزئيًا."
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_line__doc_type
+msgid "Type"
+msgstr "النوع"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_profit_loss_document
+msgid "User ID:"
+msgstr "معرّف المستخدم:"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_profit_loss_document
+msgid "User Name:"
+msgstr "اسم المستخدم:"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#, python-format
+msgid "User:"
+msgstr "المستخدم:"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_vendor_statement_summary__partner_id
+msgid "Vendor"
+msgstr "المورد"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_line__doc_type__bill
+msgid "Vendor Bill"
+msgstr "فاتورة المورد"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_vendor_statement_summary__customer_mode
+msgid "Vendor Mode"
+msgstr "وضع المورد"
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_line__doc_type__bill_refund
+msgid "Vendor Refund"
+msgstr "استرداد المورد"
+
+#. module: financial_reports
+#: model:ir.actions.act_window,name:financial_reports.action_vendor_statement
+#: model:ir.actions.report,name:financial_reports.action_vs_pdf
+#: model:ir.ui.menu,name:financial_reports.menu_vendor_statement
+#: model_terms:ir.ui.view,arch_db:financial_reports.view_vendor_statement_form
+msgid "Vendor Statement"
+msgstr "كشف حساب المورد"
+
+#. module: financial_reports
+#: model:ir.model,name:financial_reports.model_vendor_statement_summary
+msgid "Vendor Statement Summary"
+msgstr "ملخص كشف حساب المورد"
+
+#. module: financial_reports
+#: model:ir.model.fields,help:financial_reports.field_trial_balance_2_filter__show_detail_lines
+msgid "When enabled, journal item details are available under each account."
+msgstr "عند التمكين، تتوفر تفاصيل بنود اليومية أسفل كل حساب."
+
+#. module: financial_reports
+#: model:ir.model.fields.selection,name:financial_reports.selection__trial_balance_2_filter__display_mode__not_zero
+msgid "With balance not zero"
+msgstr "برصيد غير صفري"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_exact_balance_sheet_report_line__wizard_id
+msgid "Wizard"
+msgstr "المعالج"
+
+#. module: financial_reports
+#: model:ir.model.fields,field_description:financial_reports.field_trial_balance_2_filter__zoom_percent
+msgid "Zoom"
+msgstr "تكبير"
+
+#. module: financial_reports
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_profit_loss_document
+#: model_terms:ir.ui.view,arch_db:financial_reports.report_trial_balance_2_template
+#: model_terms:ir.ui.view,arch_db:financial_reports.statement_document
+msgid "through"
+msgstr "حتى"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/qb_cash_flow_statement.py:0
+#, python-format
+msgid "to net cash provided by operations:"
+msgstr "للوصول إلى صافي النقد الناتج عن العمليات:"
+
+#. module: financial_reports
+#. odoo-python
+#: code:addons/financial_reports/models/balance_sheet_report.py:0
+#, python-format
+msgid "xlsxwriter library is required to export Excel."
+msgstr "مكتبة xlsxwriter مطلوبة للتصدير إلى Excel."

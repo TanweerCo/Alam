@@ -1,0 +1,9 @@
+<odoo>
+    <record id="seq_account_fiscal_year_closing" model="ir.sequence">
+        <field name="name">Fiscal Year Closing</field>
+        <field name="code">account.fiscal.year.closing</field>
+        <field name="prefix">FYC/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

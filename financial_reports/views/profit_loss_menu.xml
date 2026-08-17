@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_profit_loss_report"
+              name="Profit and Loss"
+              parent="menu_financial_reports_root"
+              action="action_profit_loss_open"
+              sequence="25"
+              groups="account.group_account_user"/>
+</odoo>

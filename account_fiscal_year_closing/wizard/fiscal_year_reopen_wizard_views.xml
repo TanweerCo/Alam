@@ -1,0 +1,24 @@
+<odoo>
+    <record id="view_account_fiscal_year_reopen_wizard_form" model="ir.ui.view">
+        <field name="name">account.fiscal.year.reopen.wizard.form</field>
+        <field name="model">account.fiscal.year.reopen.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reopen Fiscal Year">
+                <group>
+                    <field name="closing_id" readonly="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="reason" placeholder="Explain why this fiscal year must be reopened..."/>
+                    <field name="confirm_reopen"/>
+                </group>
+                <div class="alert alert-info" role="alert">
+                    This will only reopen the fiscal year. It will not create a reversal journal or adjustment journal.
+                    After corrections are posted, use Update &amp; Post Closing Entry to update the same original closing journal.
+                </div>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm Reopen" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

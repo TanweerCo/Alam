@@ -1,0 +1,68 @@
+<odoo>
+    <!-- Action for Petty Cash Account -->
+    <record id="action_petty_cash_account" model="ir.actions.act_window">
+        <field name="name">Petty Cash Accounts</field>
+        <field name="res_model">petty.cash.account</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+    </record>
+
+    <!-- Petty Cash Account Tree View -->
+    <record id="view_petty_cash_account_tree" model="ir.ui.view">
+        <field name="name">petty.cash.account.tree</field>
+        <field name="model">petty.cash.account</field>
+        <field name="arch" type="xml">
+            <tree string="Petty Cash Accounts">
+                <field name="name"/>
+                <field name="balance"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Petty Cash Account Form View -->
+    <record id="view_petty_cash_account_form" model="ir.ui.view">
+        <field name="name">petty.cash.account.form</field>
+        <field name="model">petty.cash.account</field>
+        <field name="arch" type="xml">
+            <form string="Petty Cash Account">
+                <group>
+                    <field name="name"/>
+                    <field name="balance" readonly="1"/>
+                </group>
+                <notebook>
+                    <page name="transactions" string="Transactions">
+                        <group>
+                            <field name="transactions"/>
+                        </group>
+                    </page>
+                </notebook>
+            </form>
+        </field>
+    </record>
+
+    <!-- Petty Cash Request Tree View -->
+    <record id="view_petty_cash_request_tree" model="ir.ui.view">
+        <field name="name">petty.cash.request.tree</field>
+        <field name="model">petty.cash.request</field>
+        <field name="arch" type="xml">
+            <tree string="Petty Cash Requests">
+                <field name="employee_petty"/>
+                <field name="request_amount"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Petty Cash Management Menu -->
+    <menuitem id="menu_petty_cash_accounting"
+              name="Petty Cash Management"
+              parent="account.menu_finance"
+              sequence="16"/>
+
+<!--    &lt;!&ndash; Petty Cash Submenu linked to the Action &ndash;&gt;-->
+<!--    <menuitem id="menu_petty_cash_form"-->
+<!--              name="Petty Cash"-->
+<!--              parent="menu_petty_cash_accounting"-->
+<!--              sequence="2"-->
+<!--              action="action_petty_cash_account"/>-->
+</odoo>

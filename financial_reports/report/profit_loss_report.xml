@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_profit_loss" model="ir.actions.report">
+        <field name="name">Profit and Loss</field>
+        <field name="model">profit.loss.filter</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">financial_reports.report_profit_loss_document</field>
+        <field name="report_file">financial_reports.report_profit_loss_document</field>
+        <field name="print_report_name">'Profit and Loss - %s - %s' % (object.date_from, object.date_to)</field>
+    </record>
+
+    <template id="report_profit_loss_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <style>
+                            .pl_pdf_report { font-family: Arial, sans-serif; color: #222222; width: 100%; margin: 0; padding: 0; }
+                            .pl_pdf_header { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 18px; }
+                            .pl_pdf_header td { border: none !important; padding: 0; vertical-align: top; }
+                            .pl_header_left { width: 34%; text-align: left; }
+                            .pl_header_center { width: 34%; text-align: center; }
+                            .pl_header_right { width: 32%; text-align: left; }
+                            .pl_company_name { font-size: 13px; font-weight: 700; text-transform: uppercase; color: #111111; line-height: 1.15; margin: 0 0 8px 0; }
+                            .pl_logo { max-height: 54px; max-width: 170px; display: block; }
+                            .pl_title { color: #174a7c; font-size: 23px; font-weight: 700; line-height: 1.15; margin: 0 0 8px 0; text-align: center; }
+                            .pl_period { font-size: 11px; font-weight: 700; color: #222222; line-height: 1.25; text-align: center; }
+                            .pl_meta { font-size: 10px; font-weight: 700; line-height: 1.45; color: #111111; white-space: nowrap; }
+                            .pl_table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 10.5px; margin-top: 8px; }
+                            .pl_table thead th { border: 1px solid #7b8790; background: #f4f4f4; padding: 6px 8px; font-weight: 700; color: #222222; vertical-align: middle; }
+                            .pl_table thead th.pl_desc { text-align: left; }
+                            .pl_table thead th.pl_amount { text-align: right; }
+                            .pl_table tbody td { border-bottom: 1px solid #dddddd; padding: 5px 8px; vertical-align: middle; overflow: hidden; }
+                            .pl_desc { text-align: left; word-wrap: break-word; overflow-wrap: break-word; }
+                            .pl_amount { text-align: right; white-space: nowrap; }
+                            .pl_negative { color: #d62727; }
+                            .pl_section td { background: #d9d9d9; font-weight: 700; border-bottom: 1px solid #cccccc; }
+                            .pl_total_grey td { background: #eaf2f8; font-weight: 700; }
+                            .pl_bold td { font-weight: 700; }
+                            .pl_group_label { padding-left: 28px !important; }
+                            .pl_account_label { padding-left: 48px !important; color: #4b6475; }
+                            .pl_icon { font-size: 9px; color: #5590b5; margin-right: 6px; }
+                            .pl_no_data { text-align: center; color: #777777; padding: 24px; }
+                            table { page-break-inside: auto; }
+                            tr { page-break-inside: avoid; page-break-after: auto; }
+                            thead { display: table-header-group; }
+                        </style>
+
+                        <div class="pl_pdf_report">
+                            <table class="pl_pdf_header">
+                                <tr>
+                                    <td class="pl_header_left">
+                                        <div class="pl_company_name" t-esc="o.company_id.name"/>
+                                        <div t-if="o.company_id.logo">
+                                            <img class="pl_logo" t-att-src="image_data_uri(o.company_id.logo)"/>
+                                        </div>
+                                    </td>
+                                    <td class="pl_header_center">
+                                        <div class="pl_title">Profit and Loss</div>
+                                        <div class="pl_period">
+                                            <span t-esc="o.date_from"/> through <span t-esc="o.date_to"/>
+                                        </div>
+                                    </td>
+                                    <td class="pl_header_right">
+                                        <div class="pl_meta">
+                                            <div>Date From: <span t-esc="o.date_from"/></div>
+                                            <div>Date To: <span t-esc="o.date_to"/></div>
+                                            <div>User ID: <span t-esc="o.env.user.login"/></div>
+                                            <div>User Name: <span t-esc="o.env.user.name"/></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <table class="pl_table">
+                                <colgroup>
+                                    <col t-att-style="'width:62%;' if o.show_previous_year else 'width:72%;'"/>
+                                    <col t-att-style="'width:19%;' if o.show_previous_year else 'width:28%;'"/>
+                                    <col t-if="o.show_previous_year" style="width:19%;"/>
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                        <th class="pl_desc">Description</th>
+                                        <th class="pl_amount">
+                                            <span t-esc="o.date_from.year if o.date_from else 'Current Year'"/>
+                                        </th>
+                                        <th t-if="o.show_previous_year" class="pl_amount">
+                                            <span t-esc="(o.date_from.year - 1) if o.date_from else 'Previous Year'"/>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="not o._get_report_display_rows()">
+                                        <tr>
+                                            <td t-att-colspan="3 if o.show_previous_year else 2" class="pl_no_data">No data found.</td>
+                                        </tr>
+                                    </t>
+                                    <tr t-foreach="o._get_report_display_rows()" t-as="row"
+                                        t-att-class="'pl_section' if row.get('kind') in ['top_total','section'] else ('pl_total_grey' if row.get('kind') == 'bold_grey' else ('pl_bold' if row.get('kind') == 'bold' else ''))">
+                                        <td t-att-class="'pl_desc ' + ('pl_group_label' if row.get('kind') == 'group' else ('pl_account_label' if row.get('kind') == 'account' else ''))">
+                                            <t t-if="row.get('kind') == 'group'">&#9660; </t>
+                                            <t t-if="row.get('kind') == 'account'"><span class="pl_icon">&#9632;</span></t>
+                                            <t t-if="row.get('kind') == 'account' and row.get('code')"><span t-esc="row.get('code')"/> - </t>
+                                            <span t-esc="row.get('label')"/>
+                                        </td>
+                                        <td t-att-class="'pl_amount ' + ('pl_negative' if row.get('amount') not in [False, None] and row.get('amount') &lt; 0 else '')">
+                                            <t t-if="row.get('amount') is not False"><span t-esc="'{:,.2f}'.format(row.get('amount') or 0.0)"/></t>
+                                        </td>
+                                        <td t-if="o.show_previous_year" t-att-class="'pl_amount ' + ('pl_negative' if row.get('previous_amount') not in [False, None] and row.get('previous_amount') &lt; 0 else '')">
+                                            <t t-if="row.get('previous_amount') is not False"><span t-esc="'{:,.2f}'.format(row.get('previous_amount') or 0.0)"/></t>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

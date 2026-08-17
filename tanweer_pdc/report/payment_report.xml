@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!--    &lt;!&ndash; Paper Format Definition &ndash;&gt;-->
+<!--    <record id="paperformat_receipt_voucher" model="report.paperformat">-->
+<!--        <field name="name">Receipt Voucher Format</field>-->
+<!--        <field name="default" eval="False"/>-->
+<!--        <field name="format">custom</field>-->
+<!--        <field name="page_height">180</field>-->
+<!--        <field name="page_width">140</field>-->
+<!--        <field name="orientation">Portrait</field>-->
+<!--        <field name="margin_top">10</field>-->
+<!--        <field name="margin_bottom">10</field>-->
+<!--        <field name="margin_left">8</field>-->
+<!--        <field name="margin_right">8</field>-->
+<!--        <field name="header_line" eval="False"/>-->
+<!--        <field name="header_spacing">5</field>-->
+<!--        <field name="dpi">96</field>-->
+<!--    </record>-->
+
+    <!-- Report Definition -->
+    <record id="action_report_receipt_voucher" model="ir.actions.report">
+        <field name="name">Receipt Voucher</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">tanweer_pdc.receipt_voucher_document</field>
+        <field name="report_file">tanweer_pdc.receipt_voucher_document</field>
+<!--        <field name="paperformat_id" ref="paperformat_receipt_voucher"/>-->
+        <field name="print_report_name">'Receipt Voucher - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="account.model_account_payment"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- QWeb Template -->
+    <template id="receipt_voucher_document">
+        <t t-call="web.external_layout">
+            <div style="border-top: 1px solid #cfcfcf; margin: 8px 0 12px 0;"></div>
+            <main>
+
+                <t t-foreach="docs" t-as="o">
+                    <div class="page">
+
+
+
+
+                            <h4>
+                                <center>
+                                RECEIPT VOUCHER
+                                </center>
+                            </h4>
+
+                        <!-- Voucher Info -->
+             <!-- Voucher No & Date -->
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+    <div>
+        <strong style="color: #4a6fa5;">No:</strong>
+        <span t-field="o.name" style="color: #4a6fa5;"/>
+    </div>
+
+    <div>
+        <strong>Date:</strong>
+        <span t-field="o.date" t-options="{'widget': 'date'}"/>
+    </div>
+</div>
+
+
+<!-- Amount -->
+<div style="width: 45%; margin-bottom: 10px; display: flex;">
+<!--    <div style="padding: 4px; font-weight: bold;">-->
+<!--        Amount:-->
+<!--    </div>-->
+    <div style="flex: 1; padding: 4px; text-align: center; font-weight: bold;">
+
+    </div>
+</div>
+
+<!-- Received From -->
+<div style="display: flex; margin-bottom: 8px;">
+    <div style="width: 35%; font-weight: bold;">
+        Received from Mr./Ms.
+    </div>
+    <div style="flex: 1; border-bottom: 1px solid #000;">
+        <span t-field="o.partner_id.name"/>
+    </div>
+</div>
+
+<!-- Amount in Words -->
+<div style="display: flex; margin-bottom: 8px;">
+    <div style="width: 35%; font-weight: bold;">
+        Amount
+    </div>
+    <div style="flex: 1; border-bottom: 1px solid #000;">
+        <span t-field="o.amount"
+              t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+
+<span style="margin: 0 8px;">|</span>
+        <t t-set="amount_words"
+           t-value="o.currency_id.amount_to_text(o.amount)"/>
+        <span t-esc="amount_words"/>
+    </div>
+</div>
+
+<!-- Cash / Cheque -->
+<div style="display: flex; margin-bottom: 8px;">
+    <div style="width: 35%; font-weight: bold;">
+        Cash / Cheque No
+    </div>
+    <div style="flex: 1; border-bottom: 1px solid #000;">
+        <span t-field="o.ref"/>
+    </div>
+</div>
+
+<!-- Being -->
+<div style="display: flex; margin-bottom: 15px;">
+    <div style="width: 35%; font-weight: bold;">
+        Being
+    </div>
+    <div style="flex: 1; border-bottom: 1px solid #000; height: 35px;">
+    </div>
+</div>
+
+<!-- Signatures -->
+<div style="display: flex; margin-top: 25px; font-size: 10px;">
+
+    <!-- Accountant -->
+<!--    <div style="width: 50%;">-->
+<!--        <div style="border-top: 1px solid #000; width: 80%; padding-top: 2px;">-->
+<!--            <strong>Accountant</strong>-->
+<!--        </div>-->
+<!--    </div>-->
+
+    <!-- Receiver -->
+    <div style="width: 50%; position: relative;">
+<!--        <div style="border-top: 1px solid #000; width: 80%; padding-top: 2px;">-->
+<!--            <strong>Receiver Sign.</strong>-->
+<!--        </div>-->
+
+        <img t-if="o.company_id.stamp"
+             t-att-src="'data:image/png;base64,%s' % o.company_id.stamp.decode('utf-8')"
+             style="position: absolute;
+                    top: -20px;
+                    right: 10px;
+                    width: 70px;
+                    height: 70px;
+                    opacity: 0.8;"
+             alt="Stamp"/>
+    </div>
+
+</div>
+
+
+                    </div>
+                </t>
+            </main>
+        </t>
+    </template>
+
+</odoo>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="account_journal_misc" model="account.journal">
+            <field name="name">Miscellaneous Deposit To Bank</field>
+            <field name="code">MI-DTB</field>
+            <field name="type">general</field> <!-- 'general' = Miscellaneous -->
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+    </data>
+</odoo>

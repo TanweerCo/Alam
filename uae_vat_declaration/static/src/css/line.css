@@ -1,0 +1,73 @@
+
+/* Target the entire one2many table */
+.o_list_view.vat_one2many_tree {
+    border-collapse: collapse;  /* Ensures borders collapse into a single line */
+    width: 100%;
+}
+
+/* Target the header of the one2many table */
+.o_list_view.vat_one2many_tree thead {
+    background-color: #d7dbdd; /* Light gray header background */
+    color: #333; /* Dark text color for readability */
+    font-weight: bold;
+    border-bottom: 2px solid #0056b3; /* Darker blue underline for the header */
+}
+
+/* Style individual header columns */
+.o_list_view.vat_one2many_tree thead th {
+    padding: 10px;
+    text-align: left; /* Align text to the left */
+    border-right: 2px solid #0056b3; /* Dark blue border between columns */
+    font-weight: bold ! important;
+}
+
+/* Add borders between rows */
+.o_list_view.vat_one2many_tree tbody tr {
+    border-top: 1px solid #ddd;  /* Light gray border between rows */
+}
+
+/* Add borders to individual cells */
+.o_list_view.vat_one2many_tree td {
+    padding: 8px 10px;
+    border-right: 1px solid #ddd; /* Light gray border between cells */
+}
+
+/* Remove the last column's right border */
+.o_list_view.vat_one2many_tree td:last-child {
+    border-right: none;
+}
+
+.o_list_view .highlight-zero {
+    background-color: #ffe6e6 !important; /* Light red */
+    font-weight: bold;
+}
+
+.o_list_view .highlight-four {
+    background-color: #d7dbdd !important; /* Light green */
+    font-style: italic;
+}
+
+.o_list_view .highlight-nonzero {
+    background-color: #f0f8ff !important; /* Light blue */
+    font-weight: bold;
+}
+
+
+/* Base reset */
+.vat_one2many_tree .line_name {
+    padding-left: 0px !important;
+}
+
+/* Subline styling */
+.o_list_view .o_data_row:has(td[data-field="type_style"]:has(.o_field_widget:contains("subline"))) .line_name {
+    padding-left: 30px !important;
+    font-style: italic;
+    color: #6c757d;
+}
+
+/* Optional: bold lines */
+.o_list_view .o_data_row:has(td[data-field="type_style"]:has(.o_field_widget:contains("line"))) .line_name {
+    font-weight: bold;
+}
+
+

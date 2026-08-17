@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_profit_loss_general_ledger_lines" model="ir.actions.act_window">
+        <field name="name">Profit and Loss General Ledger</field>
+        <field name="res_model">account.move.line</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False}</field>
+        <field name="target">current</field>
+    </record>
+
+    <record id="view_profit_loss_filter_form" model="ir.ui.view">
+        <field name="name">profit.loss.filter.form</field>
+        <field name="model">profit.loss.filter</field>
+        <field name="arch" type="xml">
+            <form string="Profit and Loss" create="false" delete="false">
+                <sheet>
+                    <div style="width:100%; margin-bottom:12px;">
+                        <div style="font-weight:bold; font-size:14px; text-transform:uppercase;"><field name="company_id" readonly="1" nolabel="1"/></div>
+                        <h2 style="text-align:center; color:#111111; font-weight:bold; margin:8px 0 4px 0;">Profit and Loss</h2>
+                    </div>
+                    <group string="Filters"><group><field name="date_from" required="1"/><field name="date_to" required="1"/><field name="show_previous_year"/><field name="company_id" invisible="1"/></group></group>
+                    <div class="oe_button_box" style="margin-bottom:12px;">
+                        <button name="action_generate" string="Search" type="object" class="btn btn-primary"/>
+                        <button name="action_reset_search" string="Reset" type="object" class="btn btn-secondary"/>
+                        <button name="action_print_pdf" string="Print PDF" type="object" class="btn btn-secondary"/>
+                        <button name="action_export_xlsx" string="Export Excel" type="object" class="btn btn-secondary"/>
+                    </div>
+                    <separator string="Report Preview"/>
+                    <field name="report_html" nolabel="1" readonly="1" widget="html"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_profit_loss_open" model="ir.actions.server">
+        <field name="name">Profit and Loss</field>
+        <field name="model_id" ref="model_profit_loss_filter"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_report()</field>
+    </record>
+</odoo>
