@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_journal_entries" model="ir.actions.report">
+        <field name="name">Journal Entries</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">tamadoo_print_journal_entries.report_journal_entries</field>
+        <field name="report_file">tamadoo_print_journal_entries.report_journal_entries</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Journal Entries'</field>
+    </record>
+
+    <template id="report_journal_entries">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="move">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Journal Entry <span t-field="move.name"/></h2>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Date:</strong> <span t-field="move.date"/><br/>
+                                <strong>Journal:</strong> <span t-field="move.journal_id.name"/><br/>
+                                <strong>Reference:</strong> <span t-field="move.ref"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Partner:</strong> <span t-field="move.partner_id.name"/><br/>
+                                <strong>Status:</strong> <span t-field="move.state"/>
+                            </div>
+                        </div>
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Account</th>
+                                    <th>Label</th>
+                                    <th>Partner</th>
+                                    <th class="text-end">Debit</th>
+                                    <th class="text-end">Credit</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="move.line_ids" t-as="line">
+                                    <td>
+                                        <span t-field="line.account_id.code"/>
+                                        <span t-field="line.account_id.name"/>
+                                    </td>
+                                    <td><span t-field="line.name"/></td>
+                                    <td><span t-field="line.partner_id.name"/></td>
+                                    <td class="text-end"><span t-field="line.debit"/></td>
+                                    <td class="text-end"><span t-field="line.credit"/></td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" class="text-end"><strong>Total</strong></td>
+                                    <td class="text-end">
+                                        <strong>
+                                            <span t-esc="sum(move.line_ids.mapped('debit'))"
+                                                  t-options="{'widget': 'monetary', 'display_currency': move.company_id.currency_id}"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-end">
+                                        <strong>
+                                            <span t-esc="sum(move.line_ids.mapped('credit'))"
+                                                  t-options="{'widget': 'monetary', 'display_currency': move.company_id.currency_id}"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

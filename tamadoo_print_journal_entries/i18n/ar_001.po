@@ -1,0 +1,98 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* tamadoo_print_journal_entries
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-05 10:31+0000\n"
+"PO-Revision-Date: 2026-10-05 10:31+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tamadoo_print_journal_entries
+#: model:ir.actions.report,print_report_name:tamadoo_print_journal_entries.action_report_journal_entries
+msgid "'Journal Entries'"
+msgstr "'قيود اليومية'"
+
+#. module: tamadoo_print_journal_entries
+#: model_terms:ir.ui.view,arch_db:tamadoo_print_journal_entries.report_journal_entries
+msgid ""
+"<br/>\n"
+"                                <strong>Journal:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>دفتر اليومية:</strong>"
+
+#. module: tamadoo_print_journal_entries
+#: model_terms:ir.ui.view,arch_db:tamadoo_print_journal_entries.report_journal_entries
+msgid ""
+"<br/>\n"
+"                                <strong>Reference:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>المرجع:</strong>"
+
+#. module: tamadoo_print_journal_entries
+#: model_terms:ir.ui.view,arch_db:tamadoo_print_journal_entries.report_journal_entries
+msgid ""
+"<br/>\n"
+"                                <strong>Status:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>الحالة:</strong>"
+
+#. module: tamadoo_print_journal_entries
+#: model_terms:ir.ui.view,arch_db:tamadoo_print_journal_entries.report_journal_entries
+msgid "<strong>Date:</strong>"
+msgstr "<strong>التاريخ:</strong>"
+
+#. module: tamadoo_print_journal_entries
+#: model_terms:ir.ui.view,arch_db:tamadoo_print_journal_entries.report_journal_entries
+msgid "<strong>Partner:</strong>"
+msgstr "<strong>الشريك:</strong>"
+
+#. module: tamadoo_print_journal_entries
+#: model_terms:ir.ui.view,arch_db:tamadoo_print_journal_entries.report_journal_entries
+msgid "<strong>Total</strong>"
+msgstr "<strong>الإجمالي</strong>"
+
+#. module: tamadoo_print_journal_entries
+#: model_terms:ir.ui.view,arch_db:tamadoo_print_journal_entries.report_journal_entries
+msgid "Account"
+msgstr "الحساب"
+
+#. module: tamadoo_print_journal_entries
+#: model_terms:ir.ui.view,arch_db:tamadoo_print_journal_entries.report_journal_entries
+msgid "Credit"
+msgstr "دائن"
+
+#. module: tamadoo_print_journal_entries
+#: model_terms:ir.ui.view,arch_db:tamadoo_print_journal_entries.report_journal_entries
+msgid "Debit"
+msgstr "مدين"
+
+#. module: tamadoo_print_journal_entries
+#: model:ir.actions.report,name:tamadoo_print_journal_entries.action_report_journal_entries
+msgid "Journal Entries"
+msgstr "قيود اليومية"
+
+#. module: tamadoo_print_journal_entries
+#: model_terms:ir.ui.view,arch_db:tamadoo_print_journal_entries.report_journal_entries
+msgid "Journal Entry"
+msgstr "قيد يومية"
+
+#. module: tamadoo_print_journal_entries
+#: model_terms:ir.ui.view,arch_db:tamadoo_print_journal_entries.report_journal_entries
+msgid "Label"
+msgstr "البيان"
+
+#. module: tamadoo_print_journal_entries
+#: model_terms:ir.ui.view,arch_db:tamadoo_print_journal_entries.report_journal_entries
+msgid "Partner"
+msgstr "الشريك"
